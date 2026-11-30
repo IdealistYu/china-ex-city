@@ -90,6 +90,16 @@
 - **直辖市不细分区县**：去过北京任何一个区，都算去过北京。
 - **行政区划以数据采集时为准**：边界数据来自阿里 DataV GeoAtlas，行政区划此后如有调整，会在后续更新中同步。
 
+## 本地运行
+
+纯静态网站，需要 Node.js 22.12 或以上版本：
+
+```bash
+npm ci
+npm run dev
+npm run build
+```
+
 ## 其他
 
 灵感来自 [itorr/china-ex](https://github.com/itorr/china-ex)。代码以 [MIT](LICENSE) 许可证开源，字体与地图数据的授权见 [NOTICE](NOTICE)。
