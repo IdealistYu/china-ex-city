@@ -3,11 +3,32 @@
 import { currentView, stopAnimation, svgRect } from './map.js';
 
 const DRAG_THRESHOLD = 6; // 像素，超过才算拖动，否则仍是点击
+// 缩到最小后继续往外缩，累计到这个倍数就触发 onZoomOutLimit（省视图回全国）
+const OVERSCROLL = Math.log(1.5);
+// 滚轮：到底后要停顿这么久再滚才开始累计，触控板惯性和一口气滚到底的余量不算
+const WHEEL_GAP = 250;
+// 滚轮：累计期间停顿超过这么久就作废，重新累计
+const WHEEL_STALE = 1000;
 
-export const attachGestures = (svg, { getHome, maxZoom, onStart, onChange }) => {
+// onZoomOutLimit：缩到最小后继续往外缩时调用，返回 true 表示已处理（如切换了视图），之后吞掉这次手势的余下输入
+export const attachGestures = (svg, { getHome, maxZoom, onStart, onChange, onZoomOutLimit }) => {
   const pointers = new Map();
   let moved = false;
   let suppressClick = false;
+
+  // ---------- 缩到底后继续缩：回到上一级 ----------
+  // armed：这次手势是在缩到底的状态下开始的，才累计 overscroll（取对数，便于直接相加）
+  let armed = false;
+  let overscroll = 0;
+  const atLimit = view => view[2] >= getHome()[2] * (1 - 1e-6);
+  const disarm = () => { armed = false; overscroll = 0; };
+  // factor < 1 是往外缩；累计够了返回 true，表示已经切换视图
+  const pushOut = factor => {
+    overscroll += -Math.log(factor);
+    if (overscroll < OVERSCROLL) return false;
+    disarm();
+    return !!onZoomOutLimit?.();
+  };
 
   const toMap = (view, x, y) => {
     const r = svgRect(svg);
@@ -67,6 +88,8 @@ export const attachGestures = (svg, { getHome, maxZoom, onStart, onChange }) => 
       suppressClick = false;
       startPoint = { x: e.clientX, y: e.clientY };
     }
+    // 第二根手指落下时已经缩到底，这次捏合才可能触发回到上一级
+    if (pointers.size === 2) { disarm(); armed = atLimit(currentView(svg)); }
     last = center();
   });
 
@@ -80,7 +103,18 @@ export const attachGestures = (svg, { getHome, maxZoom, onStart, onChange }) => 
       onStart?.();
     }
     let view = currentView(svg);
-    if (pointers.size >= 2 && last.d && now.d) view = zoomAt(now.x, now.y, now.d / last.d, view);
+    if (pointers.size >= 2 && last.d && now.d) {
+      const factor = now.d / last.d;
+      if (armed && factor < 1 && atLimit(view)) {
+        if (pushOut(factor)) {
+          // 视图已切换：丢掉这次手势，余下的移动不再平移地图，松手也不算点击
+          pointers.clear();
+          suppressClick = true;
+          return;
+        }
+      } else if (factor > 1) disarm();
+      view = zoomAt(now.x, now.y, factor, view);
+    }
     const k = view[2] / svgRect(svg).width;
     view[0] -= (now.x - last.x) * k;
     view[1] -= (now.y - last.y) * k;
@@ -104,12 +138,33 @@ export const attachGestures = (svg, { getHome, maxZoom, onStart, onChange }) => 
   }, true);
 
   // 滚轮缩放。触控板双指捏合会以 ctrlKey + 小幅 deltaY 的 wheel 事件发出，灵敏度要调高
+  let lastWheel = 0;
+  let swallow = false; // 刚切换了视图：吞掉这串滚动的余下事件（含惯性），停顿后才恢复
   svg.addEventListener('wheel', e => {
     e.preventDefault();
+    const now = e.timeStamp, gap = now - lastWheel;
+    lastWheel = now;
+    if (swallow) {
+      if (gap < WHEEL_GAP) return;
+      swallow = false;
+    }
+    const delta = e.deltaMode === 1 ? e.deltaY * 20 : e.deltaY;
+    const factor = Math.exp(-delta * (e.ctrlKey ? 0.01 : 0.0025));
+    const view = currentView(svg);
+    if (factor < 1 && atLimit(view)) {
+      // 到底后停顿再滚才开始累计；一直连着滚（包括把地图缩到底的那一串）不算
+      if (gap >= WHEEL_GAP) {
+        if (!armed || gap >= WHEEL_STALE) overscroll = 0;
+        armed = true;
+      }
+      if (armed && pushOut(factor)) {
+        swallow = true;
+        return;
+      }
+    } else if (factor > 1 || !atLimit(view)) disarm();
     stopAnimation();
     onStart?.();
-    const delta = e.deltaMode === 1 ? e.deltaY * 20 : e.deltaY;
-    apply(zoomAt(e.clientX, e.clientY, Math.exp(-delta * (e.ctrlKey ? 0.01 : 0.0025))));
+    apply(zoomAt(e.clientX, e.clientY, factor, view));
   }, { passive: false });
 
   // Safari（含 iOS）的捏合走私有的 gesture 事件：在页面任何位置都拦下，否则会把整个页面放大、固定布局错乱
