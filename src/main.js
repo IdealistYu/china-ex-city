@@ -480,6 +480,12 @@ attachGestures(svg, {
   getHome: () => home,
   maxZoom: () => MAX_ZOOM[activeProvince ? 'province' : 'country'],
   onStart: () => { closePicker(); locator.close(); },
+  // 省视图缩到底后继续往外缩：回到全国
+  onZoomOutLimit: () => {
+    if (!activeProvince) return false;
+    goBack();
+    return true;
+  },
   onChange: view => {
     syncLabels(view);
     syncScale(view);
