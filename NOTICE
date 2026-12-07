@@ -7,6 +7,12 @@ own terms:
 - public/fonts/cityex-sans.woff2: a subset of Smiley Sans (得意黑) by
   atelierAnchor, renamed to "CityEx Sans" as required by its Reserved Font Name
   clause. Licensed under the SIL Open Font License 1.1; see public/fonts/OFL.txt.
+- i18n/en/fonts/*.woff2: subsets of Barlow Semi Condensed by The Barlow Project
+  Authors, renamed to "CityEx EN". SIL OFL 1.1; see public/fonts/OFL-Barlow-Semi-Condensed.txt.
+- i18n/ja/fonts/*.woff2: subsets of BIZ UDPGothic by The BIZ UDGothic Project
+  Authors (Morisawa), renamed to "CityEx JA". SIL OFL 1.1; see public/fonts/OFL-BIZ-UDPGothic.txt.
+- i18n/ko/fonts/*.woff2: subsets of Gothic A1 by HanYang I&C, renamed to
+  "CityEx KO". SIL OFL 1.1; see public/fonts/OFL-Gothic-A1.txt.
 - src/map-data.json, src/map-fine.json: derived from boundary data published by
   Alibaba DataV GeoAtlas (https://datav.aliyun.com/portal/school/atlas/area_selector),
   which remains subject to its provider's terms.

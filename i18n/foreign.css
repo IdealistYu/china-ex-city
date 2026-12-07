@@ -1,0 +1,47 @@
+/* 各外文版共用的样式（各语言的 style.css 引入）：结构与中文版不同的部分 */
+
+/* 外文版没有打赏，面板底栏只剩访客数；非正式域名不显示访客数时，底栏整个不显示（免得留一条空虚线） */
+.panel-foot:not(:has(*)) { display: none; }
+
+/* 总分叫「等级」（对齐 JapanEx 的「レベル：36」）：单位写在数字前面，Lv 36 */
+.score { display: inline-flex; align-items: baseline; }
+.score span { order: -1; margin: 0 5px 0 0; }
+.score-line { flex-wrap: wrap; row-gap: 2px; }
+#visited { white-space: nowrap; } /* 放不下时整块换到下一行，不从中间折断 */
+
+/* 分享：手机上用系统分享面板（中文版是复制并打开微信 / QQ） */
+.share-apps .native { background: var(--l3); }
+
+/* 手机省视图：外文品牌名太长，会把省名挤成省略号。品牌名收成返回箭头（读屏仍读完整名称），省名完整显示 */
+@media (width <= 700px) {
+  [data-view="province"] .crumb-root { font-size: 0; letter-spacing: 0; }
+  [data-view="province"] .crumb-root::before { content: '‹'; font-size: 28px; line-height: 1; }
+  [data-view="province"] #crumb-province .sep { display: none; }
+}
+
+/* 平板宽度的省视图：外文的「保存〇〇地图」按钮很长，会把省名挤成省略号（如「内…」）。
+   保存按钮只留图标（读屏仍读完整名称），品牌名同手机一样收成返回箭头 */
+@media (701px <= width <= 1200px) {
+  [data-view="province"] #crumb { flex: none; } /* 省名完整显示，由搜索框让出宽度 */
+  [data-view="province"] #save { justify-content: center; width: 38px; padding: 0; }
+  [data-view="province"] #save span { display: none; }
+  [data-view="province"] .crumb-root { font-size: 0; letter-spacing: 0; }
+  [data-view="province"] .crumb-root::before { content: '‹'; font-size: 30px; line-height: 1; }
+  [data-view="province"] #crumb-province .sep { display: none; }
+}
+
+/* 弹窗底部按钮：外文按钮文字长，窄屏一行放不下时换行（不挤出弹窗） */
+dialog .actions { flex-wrap: wrap; }
+
+/* 未解锁成就卡片底栏：外文稀有度（シルバー、Silver…）与「0/1000」较长，中间的进度条会被挤成一个小椭圆。
+   进度条改成底栏上方横贯卡片的一条细线，底栏只留稀有度与数字（中文版仍是行内进度条） */
+.ach-card.locked .ach-foot { position: relative; justify-content: space-between; }
+.ach-card.locked .ach-progress {
+  position: absolute; left: calc(var(--k) * 10); right: calc(var(--k) * 10); top: calc(var(--k) * 1);
+  height: calc(var(--k) * 6); border-width: calc(var(--k) * 1.2);
+}
+
+/* 别国用户的昵称（src/i18n.js 的 markNameLang 标上 lang）：本语言字体子集没有这些字，用该语言的系统字体，汉字字形随语言 */
+:is(#view-title b, .share-name input)[lang="zh-Hans"] { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif; }
+:is(#view-title b, .share-name input)[lang="ja"] { font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', Meiryo, 'Noto Sans JP', sans-serif; }
+:is(#view-title b, .share-name input)[lang="ko"] { font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif; }

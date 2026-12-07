@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:china.loveyou.moe:china-city-footprint:skill",
+      "displayName": "China city footprint map (城市制霸 / CN City Level)",
+      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
+      "url": "https://china.loveyou.moe/.well-known/agent-skills/china-city-footprint/SKILL.md",
+      "description": "Turn the list of Chinese cities a user has been to into a backup file for china.loveyou.moe, a free map of China's 370 cities colored by how well the user knows each one, so they can import it and export or share their footprint map.",
+      "representativeQueries": [
+        "Make a map of the Chinese cities I have visited",
+        "Color the cities I've been to on a map of China",
+        "生成我去过的中国城市足迹地图",
+        "中国で行った都市を地図に塗りたい"
+      ],
+      "tags": ["travel", "map", "China", "cities visited", "足迹地图", "城市制霸"],
+      "updatedAt": "2026-12-07T00:00:00Z"
+    }
+  ]
+}

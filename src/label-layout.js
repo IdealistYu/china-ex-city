@@ -8,8 +8,11 @@
 
 const overlaps = (a, b) => a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;
 
-export const labelBox = (x, y, text, s) => {
-  const w = text.length * s * 0.92 + 8, h = s + 6;
+// 中文：每个字约 0.92 个字号宽（得意黑是窄体）。外文版传入 measure(text, size) 按实际字宽量
+const zhWidth = (text, s) => text.length * s * 0.92;
+
+export const labelBox = (x, y, text, s, measure = zhWidth) => {
+  const w = measure(text, s) + 8, h = s + 6;
   return { x0: x - w / 2, x1: x + w / 2, y0: y - h / 2, y1: y + h / 2 };
 };
 
@@ -21,10 +24,12 @@ export const labelBox = (x, y, text, s) => {
  * @param base    基准字号（像素）
  * @param scales  逐级缩小的比例，最后一级也用于引线文字
  * @param avoid   文字不能压住的区域（像素矩形 { x0, y0, x1, y1 }，如地图上的浮动卡片）
+ * @param measure (text, size) → 文字宽度（像素）；省略时按中文估算
  * @returns { labels: [{ u, x, y, s, leader?: [ax, ay] }], missing: [城市简称], offscreen: [城市] }
  *   标注点在 bounds 之外的城市（放大后移出屏幕）不参与布局，列入 offscreen
  */
-export const layoutLabels = ({ units, pathOf, view: { vx, vy, k }, bounds, base, scales = [1, 0.82, 0.7], avoid = [] }) => {
+export const layoutLabels = ({ units, pathOf, view: { vx, vy, k }, bounds, base, scales = [1, 0.82, 0.7], avoid = [], measure = zhWidth }) => {
+  const box = (x, y, text, s) => labelBox(x, y, text, s, measure);
   const placed = [...avoid], labels = [], missing = [];
   const inBounds = b => b.x0 > bounds.x0 && b.x1 < bounds.x1 && b.y0 > bounds.y0 && b.y1 < bounds.y1;
   const area = u => (u.bbox[2] - u.bbox[0]) * (u.bbox[3] - u.bbox[1]);
@@ -47,7 +52,7 @@ export const layoutLabels = ({ units, pathOf, view: { vx, vy, k }, bounds, base,
     const step = Math.max(6, Math.min(x1 - x0, y1 - y0) / 14);
     const out = [];
     for (let px = x0; px <= x1; px += step) for (let py = y0; py <= y1; py += step) {
-      if (fitsIn(u.code, labelBox(px, py, u.short, sz), px, py)) out.push({ px, py, d: Math.hypot(px - x, py - y) });
+      if (fitsIn(u.code, box(px, py, u.short, sz), px, py)) out.push({ px, py, d: Math.hypot(px - x, py - y) });
     }
     return out.sort((a, b) => a.d - b.d).slice(0, 40);
   };
@@ -57,9 +62,9 @@ export const layoutLabels = ({ units, pathOf, view: { vx, vy, k }, bounds, base,
     sizes: for (const sc of scales) {
       const sz = base * sc;
       for (const c of [{ px: x, py: y }, ...candidates(u, x, y, sz)]) {
-        const box = labelBox(c.px, c.py, u.short, sz);
-        if (fitsIn(u.code, box, c.px, c.py) && free(box, u.code)) {
-          placed.push(box);
+        const b = box(c.px, c.py, u.short, sz);
+        if (fitsIn(u.code, b, c.px, c.py) && free(b, u.code)) {
+          placed.push(b);
           labels.push({ u, x: c.px, y: c.py, s: sz });
           done = true;
           break sizes;
@@ -72,9 +77,9 @@ export const layoutLabels = ({ units, pathOf, view: { vx, vy, k }, bounds, base,
       for (let i = 0; i < 8; i++) {
         const ang = (i / 8) * Math.PI * 2 + Math.PI / 8;
         const tx = x + Math.cos(ang) * dist * 1.4, ty = y + Math.sin(ang) * dist;
-        const box = labelBox(tx, ty, u.short, sz);
-        if (free(box, u.code)) {
-          placed.push(box);
+        const b = box(tx, ty, u.short, sz);
+        if (free(b, u.code)) {
+          placed.push(b);
           labels.push({ u, x: tx, y: ty, s: sz, leader: [x, y] });
           done = true;
           break search;

@@ -1,0 +1,29 @@
+/* 日文版样式：字体与日文排版微调。只在日文页面加载，中文版不受影响 */
+@import '../foreign.css';
+
+/* BIZ UDPゴシック子集（改名 CityEx JA，见 scripts/build-locale-fonts.mjs）：森泽 UD 黑体，小字号也清楚 */
+@font-face {
+  font-family: 'CityEx JA';
+  src: url('./fonts/cityex-ja.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'CityEx JA';
+  src: url('./fonts/cityex-ja-bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --font-system: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Meiryo', 'Noto Sans JP', sans-serif;
+  --font: 'CityEx JA', var(--font-system);
+  --font-name: var(--font);
+}
+
+/* 日文按词组折行（支持的浏览器），避免把片假名地名拆开 */
+body { line-break: strict; word-break: auto-phrase; }
+.crumb-root { letter-spacing: 0; }
+
+/* 总分单位「レベル」较长，缩小一点，给右边的「訪問 n / 370 都市」留出一行 */
+.score span { font-size: 12px; margin-right: 4px; }

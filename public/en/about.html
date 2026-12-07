@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to use – CN City Level: map every Chinese city you’ve been to</title>
+  <meta name="description" content="CN City Level is a free online tool: mark the 370 cities of China you’ve been to, color them in five levels — lived, stayed, visited, alighted, passed through — level up and export a map of China or of any province.">
+  <link rel="canonical" href="https://china.loveyou.moe/en/about.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://china.loveyou.moe/about.html">
+  <link rel="alternate" hreflang="en" href="https://china.loveyou.moe/en/about.html">
+  <link rel="alternate" hreflang="ja" href="https://china.loveyou.moe/ja/about.html">
+  <link rel="alternate" hreflang="ko" href="https://china.loveyou.moe/ko/about.html">
+  <link rel="alternate" hreflang="x-default" href="https://china.loveyou.moe/about.html">
+  <meta name="theme-color" content="#f3efe6">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/icon-96.png" sizes="96x96" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/en/site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CN City Level">
+  <meta property="og:url" content="https://china.loveyou.moe/en/about.html">
+  <meta property="og:title" content="How to use – CN City Level">
+  <meta property="og:description" content="Mark the 370 Chinese cities you’ve been to and create your own map of China.">
+  <meta property="og:image" content="https://china.loveyou.moe/en/og.jpg">
+  <meta property="og:locale" content="en_US">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is CN City Level?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "CN City Level is a free online tool for marking every Chinese city you’ve been to on a map, coloring them in five levels — lived, stayed, visited, alighted, passed through — and creating a shareable map of China or of a single province."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How are the 370 cities counted?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "333 prefecture-level divisions (293 prefecture-level cities, 30 autonomous prefectures, 7 prefectures and 3 leagues), 30 county-level units directly under a province, plus Beijing, Tianjin, Shanghai, Chongqing, Hong Kong, Macao and Taiwan, each counted as one — 370 in total."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Where is my data stored?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Only in your own browser — nothing is uploaded to any server. Before switching devices or clearing browser data, export a JSON backup and import it again later."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use it like an app on my phone?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Add the site to your home screen: on iPhone, open it in Safari, tap Share and choose “Add to Home Screen”; on Android, choose “Add to Home screen” or “Install app” from the browser menu. On iPhone the home-screen app and Safari don’t share data, so export first and import again."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need to sign up or pay?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. CN City Level is completely free, with no sign-up."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Found a bug, or have an idea?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Open an issue on GitHub (github.com/IdealistYu/china-ex-city) or email info@loveyou.moe."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root { --bg: #f3efe6; --ink: #222; --muted: #6b665c; --card: #fff; --line: #d8d2c4; }
+    * { box-sizing: border-box; }
+    html { scrollbar-width: none; }
+    html::-webkit-scrollbar { display: none; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font: 16px/1.75 system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+    main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .brand { font-size: 26px; font-weight: 800; color: var(--ink); text-decoration: none; letter-spacing: 0; }
+    .cta {
+      display: inline-block; padding: 8px 18px; border: 2px solid var(--ink); border-radius: 8px;
+      background: var(--ink); color: #fff; text-decoration: none; font-weight: 600; box-shadow: 3px 4px 0 rgba(0,0,0,.14);
+    }
+    h1 { font-size: 30px; line-height: 1.3; margin: 32px 0 8px; }
+    .lead { color: var(--muted); font-size: 17px; margin: 0 0 24px; }
+    h2 { font-size: 24px; margin: 48px 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--ink); }
+    h3 { font-size: 18px; margin: 28px 0 8px; }
+    h2 + h3 { margin-top: 12px; }
+    p, li { margin: 6px 0; }
+    img { display: block; width: 100%; height: auto; border: 3px solid var(--ink); border-radius: 14px; box-shadow: 5px 7px 0 rgba(0,0,0,.12); margin: 20px 0; }
+    table { width: 100%; border-collapse: collapse; background: var(--card); border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; margin: 12px 0; font-size: 15px; }
+    th, td { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: #f7f4ee; white-space: nowrap; }
+    tr:last-child td { border-bottom: 0; }
+    .dot { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--ink); border-radius: 4px; vertical-align: -2px; margin-right: 6px; }
+    .shots { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; align-items: start; margin: 16px 0 8px; }
+    .shots figure { margin: 0; }
+    .shots img { margin: 0 0 8px; border-width: 2px; border-radius: 10px; box-shadow: 3px 4px 0 rgba(0,0,0,.12); }
+    .shots figcaption { font-size: 14px; line-height: 1.6; color: var(--muted); }
+    .shots figcaption strong { color: var(--ink); }
+    @media (max-width: 520px) { .shots { grid-template-columns: 1fr; gap: 24px; } .shots figure:last-child img { width: 78%; } }
+    .ico { display: inline-block; width: 1.5em; height: 1.5em; margin: 0 .25em; vertical-align: -.35em; border: 1.5px solid var(--ink); border-radius: 5px; background: #fff; box-shadow: 1.5px 2px 0 rgba(0,0,0,.12); }
+    .ico svg { display: block; margin: calc(.25em - 1.5px) auto 0; width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    .ico.dark { background: var(--ink); color: #fff; }
+    img.pay-code { width: 180px; border-width: 2px; border-radius: 10px; box-shadow: 3px 4px 0 rgba(0,0,0,.12); margin: 12px 0; }
+    footer { margin-top: 48px; padding-top: 16px; border-top: 1.5px dashed var(--line); color: var(--muted); font-size: 14px; }
+    footer a, main a { color: var(--ink); }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <a class="brand" href="./">CN City Level</a>
+    <a class="cta" href="./">Start marking my cities →</a>
+  </header>
+
+  <h1>CN City Level: map every Chinese city you’ve been to</h1>
+  <p class="lead">CN City Level is a free online travel map. Color in the cities of China you’ve been to — lived, stayed, visited, alighted or passed through — watch your Lv go up, and create a map you can share in one click. No sign-up; works in any browser on phone or computer.</p>
+
+  <img fetchpriority="high" src="/en/og.jpg" srcset="/en/images/og-720w.jpg 720w, /en/og.jpg 1200w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" alt="CN City Level: an example map of China with visited cities colored in" width="1200" height="630">
+
+  <h2>How to use</h2>
+
+  <h3>Mark cities</h3>
+  <ol>
+    <li><strong>Pick a province</strong>: tap a province on the map of China. The map zooms in and shows all its cities.</li>
+    <li><strong>Mark a city</strong>: tap a city and choose how well you know it.</li>
+    <li><strong>Paint quickly</strong>: in the province view, pick a level from the “Brush” first, then tap city after city to paint them all at once.</li>
+  </ol>
+  <p>Can’t find a city? Type its name in the search box at the top (e.g. “Shenzhen”, “Guangdong”) to jump straight to it. Chinese characters and pinyin work too.</p>
+
+  <h3>Levels and your Lv</h3>
+  <p>Each city gets one of five levels, each with its own color and points:</p>
+  <table>
+    <thead><tr><th>Level</th><th>Meaning</th><th>Points</th></tr></thead>
+    <tbody>
+      <tr><td><span class="dot" style="background:#FF7E7E"></span>Lived</td><td>Lived there</td><td>5</td></tr>
+      <tr><td><span class="dot" style="background:#FFB57E"></span>Stayed</td><td>Stayed there overnight</td><td>4</td></tr>
+      <tr><td><span class="dot" style="background:#FFE57E"></span>Visited</td><td>Visited and walked around</td><td>3</td></tr>
+      <tr><td><span class="dot" style="background:#A8FFBE"></span>Alighted</td><td>Set foot there (a rest stop, a transfer)</td><td>2</td></tr>
+      <tr><td><span class="dot" style="background:#88AEFF"></span>Passed</td><td>Passed through</td><td>1</td></tr>
+    </tbody>
+  </table>
+  <p>The points of all your cities add up to your Lv. Your Lv, the number of cities visited and the count for each level update as you go, and each province shows how many of its cities you’ve lit up. The theoretical maximum is 370 × 5 = Lv 1,850 — but to get there you’d have to live in every single city, so you’d probably need to live to 370 first.</p>
+
+  <h3>Save a map image</h3>
+  <p>The save button at the top right<span class="ico dark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19h14"/></svg></span>creates a different image depending on where you are:</p>
+  <div class="shots">
+    <figure>
+      <img src="/en/images/export-country.jpg" srcset="/en/images/export-country-720w.jpg 720w, /en/images/export-country.jpg 1440w" sizes="(max-width: 520px) calc(100vw - 40px), 410px" alt="Example China map: visited cities colored by level, with the city count and Lv at the top left" width="720" height="668" loading="lazy">
+      <figcaption><strong>China map</strong>: tap “Save China map” in the country view. Every marked city is colored by level, with your city count, Lv and level breakdown.</figcaption>
+    </figure>
+    <figure>
+      <img src="/en/images/export-province.jpg" srcset="/en/images/export-province-540w.jpg 540w, /en/images/export-province.jpg 1080w" sizes="(max-width: 520px) calc(78vw - 31px), 300px" alt="Example province map: every city of Jiangsu lit up, with an all-clear stamp" width="540" height="730" loading="lazy">
+      <figcaption><strong>Province map</strong>: open a province and tap “Save … map” for a portrait “Conquer …” image with every city named and the share of the province you’ve lit up. Light up every city in the province and it gets an “ALL CLEAR” stamp.</figcaption>
+    </figure>
+  </div>
+  <p>The image downloads as a PNG and a preview pops up. In in-app browsers that can’t download files, long-press the preview to save it to your photos.</p>
+
+  <h3>Share with friends</h3>
+  <p>Tap the share button at the top right<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 3.5 21 10.5 13 17.5V13.6c-5 0-8.1 2-10 6.4.5-7.5 4-11.6 10-12.1z"/></svg></span>, optionally enter a nickname, and copy the link for your friends. They’ll see your map and achievements (view only — their own data isn’t touched) and can create their own map in one tap. The link is a snapshot: cities you mark later need a new link.</p>
+
+  <h3>Collect achievements</h3>
+  <p>Tap the trophy button at the top right<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 14v4M8 20h8"/></svg></span>to open your achievements. 33 achievements in five groups — footprints, provinces, levels, geography and Level Up — such as “Century Club”, “All the Capitals” or “Four Corners” (visit the cities at China’s four extremes), shown as cards in four rarities: bronze, silver, gold and legend. They unlock automatically as you mark cities; new ones carry a NEW tag, and you can tap a card to see it up close.</p>
+
+  <h2>FAQ</h2>
+
+  <h3>How are the 370 cities counted?</h3>
+  <p>A “city” here means a <strong>prefecture-level division</strong>, plus the units treated as a “place” at the same level, following China’s official administrative divisions — 370 in total:</p>
+  <table>
+    <thead><tr><th>Type</th><th>Count</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Prefecture-level cities</td><td>293</td><td>e.g. Hangzhou, Suzhou, Sansha</td></tr>
+      <tr><td>Autonomous prefectures</td><td>30</td><td>e.g. Yanbian, Dali, Ili</td></tr>
+      <tr><td>Prefectures</td><td>7</td><td>Daxing’anling, Ngari, Aksu, Kashgar, Hotan, Tacheng, Altay</td></tr>
+      <tr><td>Leagues</td><td>3</td><td>Hinggan, Xilingol, Alxa</td></tr>
+      <tr><td><strong>Prefecture-level total</strong></td><td><strong>333</strong></td><td></td></tr>
+      <tr><td>County-level units directly under a province</td><td>30</td><td>Jiyuan (Henan); Xiantao, Qianjiang, Tianmen, Shennongjia (Hubei); Wuzhishan, Qionghai, Wenchang, Wanning, Dongfang, Ding’an, Tunchang, Chengmai, Lingao, Baisha, Changjiang, Ledong, Lingshui, Baoting, Qiongzhong (Hainan); Shihezi, Aral, Tumxuk, Wujiaqu, Beitun, Tiemenguan, Shuanghe, Kokdala, Kunyu, Huyanghe (Xinjiang)</td></tr>
+      <tr><td>Municipalities, SARs and Taiwan</td><td>7</td><td>Beijing, Tianjin, Shanghai, Chongqing, Hong Kong, Macao and Taiwan count as one each, not divided further</td></tr>
+      <tr><td><strong>Total</strong></td><td><strong>370</strong></td><td></td></tr>
+    </tbody>
+  </table>
+  <p>County-level cities aren’t counted separately: Kunshan belongs to Suzhou and Yiwu to Jinhua, so mark the prefecture-level city they belong to. Municipalities aren’t divided either — any district of Beijing counts as Beijing.</p>
+  <p>The list follows China’s official administrative divisions, while the names follow English usage — for example, Tibet and Inner Mongolia rather than the pinyin Xizang and Nei Mongol. Official pinyin names, historical spellings such as Peking or Canton, and the Chinese names all work in the search box too.</p>
+
+  <h3>Where is my data stored?</h3>
+  <p>Only in your own browser — nothing is uploaded to any server. Before switching devices or clearing browser data, tap “Export” in the stats panel to save a JSON file, then tap “Import” on the new device. Backups work across language versions.</p>
+
+  <h3>Can I use it like an app on my phone?</h3>
+  <p>Add the site to your home screen and it opens full-screen, just like an app:</p>
+  <ul>
+    <li><strong>iPhone / iPad</strong>: open the site in Safari, tap the Share button and choose “Add to Home Screen”.</li>
+    <li><strong>Android</strong>: open the site in Chrome, Edge or the built-in browser, open the menu and choose “Add to Home screen” or “Install app” (the wording varies).</li>
+  </ul>
+  <p>Note: on iPhone, the home-screen app and Safari <strong>don’t share data</strong>. If you’ve already marked cities in Safari, tap “Export” there and “Import” in the home-screen app.</p>
+
+  <h3>Do I need to sign up or pay?</h3>
+  <p>No. CN City Level is completely free, with no sign-up.</p>
+
+  <h3>Found a bug, or have an idea?</h3>
+  <p>Open an issue on <a href="https://github.com/IdealistYu/china-ex-city/issues">GitHub</a> or email <a href="mailto:info@loveyou.moe">info@loveyou.moe</a>.</p>
+
+  <p><a class="cta" href="./">Start marking my cities →</a></p>
+
+  <footer>
+    <p>CN City Level · <a href="https://china.loveyou.moe/en/">china.loveyou.moe</a> · <a href="https://github.com/IdealistYu/china-ex-city">GitHub</a> · <a href="/about.html" hreflang="zh-Hans" lang="zh-Hans">中文</a> · <a href="/ja/about.html" hreflang="ja" lang="ja">日本語</a> · <a href="/ko/about.html" hreflang="ko" lang="ko">한국어</a></p>
+    <p>Inspired by itorr/china-ex. Map boundaries from Alibaba DataV GeoAtlas; administrative divisions as of the time of data collection.</p>
+  </footer>
+</main>
+</body>
+</html>

@@ -4,21 +4,23 @@
 import { allLevels, viewing, hasOwnData } from './store.js';
 import { evaluate, TIERS } from './achievements.js';
 import { $, esc } from './dom.js';
+import { L, markNameLang, t } from './i18n.js';
 
 const SHOW_BADGES = 5; // 缩略统计里展示几枚徽章
 const TIER_ORDER = ['legend', 'gold', 'silver', 'bronze'];
 
 if (viewing) {
-  const who = viewing.name || 'TA';
+  const who = viewing.name || t('TA');
   document.documentElement.dataset.mode = 'view';
-  document.title = `${who}的城市制霸图 - 城市制霸`;
+  document.title = t('{0}的城市制霸图 - 城市制霸', who);
 
   // 标题。昵称用完整版得意黑分块（只下载昵称用到的字所在的块）
   $('#view-title b').textContent = who;
-  if (viewing.name) import('./fonts/name.css').catch(() => { /* 失败时昵称用系统字体 */ });
+  markNameLang($('#view-title b'), who);
+  if (viewing.name && !L) import('./fonts/name.css').catch(() => { /* 失败时昵称用系统字体 */ });
 
   // 入口：自己已经有标记时写"查看"，否则"创建"
-  $('#view-cta .cta-text').textContent = hasOwnData() ? '查看我的城市制霸图' : '创建我的城市制霸图';
+  $('#view-cta .cta-text').textContent = hasOwnData() ? t('查看我的城市制霸图') : t('创建我的城市制霸图');
 
 
   // 成就缩略统计：解锁数（彩蛋不计入）、各稀有度数量、最高稀有度的几枚徽章（彩蛋解锁了排最前）
@@ -30,13 +32,13 @@ if (viewing) {
   const box = $('#view-ach');
   box.innerHTML = `<div class="va-head">
   <svg class="va-cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z" fill="#ffd95e"/><path d="M7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 14v4M8 20h8" fill="none"/></svg>
-  <span>成就</span><b>${got}</b><span class="va-of">/ ${counted.length}</span>
+  <span>${t('成就')}</span><b>${got}</b><span class="va-of">/ ${counted.length}</span>
 </div>
 ${got ? `<div class="va-tiers">${TIER_ORDER.map(t => {
     const n = counted.filter(a => a.done && a.tier === t).length;
     return n ? `<span class="va-tier" data-tier="${t}">${TIERS[t]} ${n}</span>` : '';
   }).join('')}</div>
-<div class="va-badges"></div>` : '<p class="va-none">还没有解锁成就</p>'}`;
+<div class="va-badges"></div>` : `<p class="va-none">${t('还没有解锁成就')}</p>`}`;
 
   // 徽章图案在单独的模块里，按需加载（普通访问首页不会下载）
   if (done.length) {

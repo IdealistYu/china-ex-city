@@ -7,6 +7,7 @@ import { units } from './map.js';
 import { evaluate } from './achievements.js';
 import { $ } from './dom.js';
 import { toast } from './toast.js';
+import { L, markNameLang, t } from './i18n.js';
 
 const NAME_KEY = 'china-ex-city:share-name'; // 上次填的昵称（只是方便，不属于标记数据）
 const button = $('#share');
@@ -15,12 +16,14 @@ const nameInput = dialog.querySelector('.share-name input');
 const linkInput = dialog.querySelector('.share-link input');
 const copyButton = dialog.querySelector('.copy');
 const apps = dialog.querySelector('.share-apps');
+const native = apps.querySelector('.native'); // 外文版：系统分享面板（代替微信 / QQ 按钮）
 const isMobile = matchMedia('(hover: none) and (pointer: coarse)').matches || /android|iphone|ipad|mobile/i.test(navigator.userAgent);
 
 const url = () => `${location.origin}${location.pathname}${encodeShare(allLevels(), nameInput.value)}`;
 
 const refresh = () => {
   linkInput.value = url();
+  markNameLang(nameInput, nameInput.value);
   try { localStorage.setItem(NAME_KEY, cleanName(nameInput.value)); } catch { /* 忽略 */ }
 };
 
@@ -36,22 +39,22 @@ const copy = async () => {
   }
 };
 
-// 昵称字体（完整版得意黑分块）的声明：打开分享弹窗时才加载，首页不受影响
-const loadNameFont = () => import('./fonts/name.css').catch(() => { /* 失败时昵称用系统字体 */ });
+// 昵称字体（完整版得意黑分块）的声明：打开分享弹窗时才加载，首页不受影响。外文版昵称用本语言字体 + 系统字体
+const loadNameFont = () => L || import('./fonts/name.css').catch(() => { /* 失败时昵称用系统字体 */ });
 
 const open = () => {
   loadNameFont();
   const levels = allLevels();
-  const t = tally(levels, units);
+  const sum = tally(levels, units);
   const list = evaluate(levels).filter(a => !a.egg);
   const got = list.filter(a => a.done).length;
-  const empty = !t.visited;
+  const empty = !sum.visited;
   dialog.querySelector('.share-sum').textContent = empty
-    ? '还没有标记任何城市，先去点亮几座再来分享吧！'
-    : `已去 ${t.visited} 座城市 · ${t.score} 分 · 成就 ${got} / ${list.length}。对方打开链接即可查看你的制霸图。`;
+    ? t('还没有标记任何城市，先去点亮几座再来分享吧！')
+    : t('已去 {0} 座城市 · {1} 分 · 成就 {2} / {3}。对方打开链接即可查看你的制霸图。', sum.visited, sum.score, got, list.length);
   try { nameInput.value = localStorage.getItem(NAME_KEY) ?? ''; } catch { nameInput.value = ''; }
   for (const el of [nameInput, linkInput, copyButton, ...apps.querySelectorAll('button')]) el.disabled = empty;
-  apps.hidden = !isMobile;
+  apps.hidden = !isMobile || !!(native && !navigator.share);
   refresh();
   dialog.showModal();
 };
@@ -64,19 +67,23 @@ if (viewing) {
   linkInput.addEventListener('focus', () => linkInput.select());
   copyButton.addEventListener('click', async () => {
     if (await copy()) {
-      toast('链接已复制，发给朋友吧');
-      copyButton.textContent = '已复制';
-      setTimeout(() => { copyButton.textContent = '复制链接'; }, 2000);
+      toast(t('链接已复制，发给朋友吧'));
+      copyButton.textContent = t('已复制');
+      setTimeout(() => { copyButton.textContent = t('复制链接'); }, 2000);
     } else {
-      toast('复制失败，请长按链接手动复制');
+      toast(t('复制失败，请长按链接手动复制'));
     }
   });
-  // 网页无法直接发给微信 / QQ 好友：复制链接后打开 App，由用户粘贴发送
+  // 网页无法直接发给微信 / QQ 好友：复制链接后打开 App，由用户粘贴发送（外文版没有这两个按钮，见下）
   for (const [cls, scheme, name] of [['.wechat', 'weixin://', '微信'], ['.qq', 'mqq://', 'QQ']]) {
-    apps.querySelector(cls).addEventListener('click', async () => {
+    apps.querySelector(cls)?.addEventListener('click', async () => {
       const ok = await copy();
       toast(ok ? `链接已复制，正在打开${name}…` : '复制失败，请长按链接手动复制');
       if (ok) setTimeout(() => { location.href = scheme; }, 400);
     });
   }
+  native?.addEventListener('click', async () => {
+    refresh();
+    try { await navigator.share({ title: document.title, url: linkInput.value }); } catch { /* 用户取消或不支持 */ }
+  });
 }

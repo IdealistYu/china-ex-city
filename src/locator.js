@@ -3,9 +3,10 @@ import { levelOf } from './levels.js';
 import { getLevel } from './store.js';
 import { provinces, provinceByCode, units, unitsOf } from './map.js';
 import { esc, narrowScreen } from './dom.js';
+import { L, t } from './i18n.js';
 
 const REGIONS = [
-  ['华北', '1'], ['东北', '2'], ['华东', '3'], ['中南', '4'], ['西南', '5'], ['西北', '6'], ['港澳台', '78'],
+  [t('华北'), '1'], [t('东北'), '2'], [t('华东'), '3'], [t('中南'), '4'], [t('西南'), '5'], [t('西北'), '6'], [t('港澳台'), '78'],
 ];
 const MAX_RESULTS = 30;
 
@@ -13,7 +14,7 @@ const color = code => levelOf(getLevel(code)).color;
 
 // 搜索：中文名 / 简称，或拼音（全拼、首字母，如 shenzhen、sz）。得分越小越靠前：
 // 中文完全匹配 0、中文包含 1、全拼完全匹配 2、全拼开头 3、首字母开头 4、全拼包含 5
-const score = (item, q) => {
+const zhScore = (item, q) => {
   if (/[\u4e00-\u9fff]/.test(q)) {
     if (item.short === q || item.name === q) return 0;
     return item.name.includes(q) || item.short.includes(q) ? 1 : -1;
@@ -25,6 +26,8 @@ const score = (item, q) => {
   if (item.pi.startsWith(a)) return 4;
   return item.py.includes(a) ? 5 : -1;
 };
+// 外文版：先按本语言的地名、别名匹配，再退回中文名与拼音（见语言包的 score）
+const score = L ? (item, q) => L.score(item, q, zhScore) : zhScore;
 const search = q => [
   ...units.map(u => ({ item: u, s: score(u, q) })),
   ...provinces.filter(p => !p.single).map(p => ({ item: { province: p.code, isProvince: true, name: p.name }, s: score(p, q) })),
@@ -53,9 +56,9 @@ export const createLocator = ({ box, panel, onCity, onProvince, getActiveProvinc
   const renderCities = code => {
     const p = provinceByCode.get(code);
     body.innerHTML = `<div class="loc-head">
-        <button data-back aria-label="返回省份列表">‹ 省份</button>
+        <button data-back aria-label="${esc(t('返回省份列表'))}">${esc(t('‹ 省份'))}</button>
         <b>${esc(p.name)}</b>
-        <button data-view-province="${code}">查看全省</button>
+        <button data-view-province="${code}">${esc(t('查看全省'))}</button>
       </div>
       <div class="loc-grid">${unitsOf(code).map(u =>
         `<button data-city="${u.code}" style="--c:${color(u.code)}" title="${esc(u.name)}">${esc(u.short)}</button>`).join('')}</div>`;
@@ -65,9 +68,9 @@ export const createLocator = ({ box, panel, onCity, onProvince, getActiveProvinc
     const hits = search(q).slice(0, MAX_RESULTS);
     body.innerHTML = hits.length
       ? `<div class="loc-list">${hits.map(h => h.isProvince
-        ? `<button data-province="${h.province}"><b>${esc(h.name)}</b><small>省份</small></button>`
+        ? `<button data-province="${h.province}"><b>${esc(h.name)}</b><small>${esc(t('省份'))}</small></button>`
         : `<button data-city="${h.code}" style="--c:${color(h.code)}"><b>${esc(h.name)}</b><small>${esc(provinceByCode.get(h.province).short)}</small></button>`).join('')}</div>`
-      : '<p class="loc-empty">没有找到，试试城市名、简称或拼音（如 shenzhen、sz）</p>';
+      : `<p class="loc-empty">${esc(t('没有找到，试试城市名、简称或拼音（如 shenzhen、sz）'))}</p>`;
   };
 
   const render = () => {

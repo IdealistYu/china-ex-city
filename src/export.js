@@ -4,10 +4,12 @@ import CARD_STYLE from './card.css?raw';
 import { buildMap, paint, setDetail, hasFine, units, FULL_VIEW } from './map.js';
 import { canDownload, download } from './download.js';
 import { esc } from './dom.js';
+import { L, t } from './i18n.js';
 
 const SCALE = 2;
-// 导出图的字体（单省图 export-province.js 共用）
-export const FONT = `'CityEx Sans','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif`;
+// 导出图的字体（单省图 export-province.js 共用）；FAMILY 是网站字体本身，画字前要确保它已加载
+export const FAMILY = L?.font.family ?? 'CityEx Sans';
+export const FONT = L?.font.canvas ?? `'CityEx Sans','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif`;
 
 export const BG = '#f3efe6';
 // 外框：图片整体做成一张卡片（深色描边、圆角、硬投影），外面留一圈白色底，放在浅色界面里几乎看不出来
@@ -109,7 +111,8 @@ const roundRect = (ctx, x, y, w, h, r) => {
 // padding：卡片内侧留白（SVG 单位）。图片总尺寸保持 W×H，内容按比例缩小放进卡片
 export const rasterize = async (text, W, H, scale, filename, { padding = 0 } = {}) => {
   const { svg, ops, chars } = extractText(text);
-  await document.fonts.load(`16px 'CityEx Sans'`, chars); // 确保页面字体已就绪
+  await document.fonts.load(`16px '${FAMILY}'`, chars); // 确保页面字体已就绪
+  if (L?.font.bold) await document.fonts.load(`bold 16px '${FAMILY}'`, chars);
   const img = new Image();
   const svgUrl = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
   await new Promise((resolve, reject) => {
@@ -164,8 +167,8 @@ export const exportImage = async levels => {
 
   // 标题放在左上角（新疆以北的空白处），图例放在左下角（西藏以南的空白处）
   const [, , W, H] = FULL_VIEW;
-  let overlay = `<text x="28" y="62" font-size="44" font-weight="bold">城市制霸</text>
-<text x="30" y="98" font-size="20">${visited} / ${units.length} 城 · ${score} 分</text>`;
+  let overlay = `<text x="28" y="62" font-size="44" font-weight="bold">${esc(t('城市制霸'))}</text>
+<text x="30" y="98" font-size="20">${esc(t('{0} / {1} 城 · {2} 分', visited, units.length, score))}</text>`;
   LEVELS.filter(l => l.value).forEach((l, i) => {
     const y = H - 30 - (LEVELS.length - 2 - i) * 26;
     overlay += `<rect x="30" y="${y - 15}" width="30" height="18" rx="3" fill="${l.color}" stroke="#222" stroke-width="1"/>
@@ -176,5 +179,5 @@ export const exportImage = async levels => {
   const text = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${FULL_VIEW.join(' ')}" width="${W}" height="${H}" style="--k:${1 / SCALE}">`
     + `<style>${STYLE}${CARD_STYLE}</style>${svg.innerHTML}${overlay}</svg>`;
 
-  return rasterize(text, W, H, SCALE, '城市制霸.png', { padding: 16 }); // 地图铺得很满，和边框之间留点空
+  return rasterize(text, W, H, SCALE, t('城市制霸.png'), { padding: 16 }); // 地图铺得很满，和边框之间留点空
 };

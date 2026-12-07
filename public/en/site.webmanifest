@@ -1,0 +1,25 @@
+{
+  "name": "CN City Level",
+  "short_name": "CN City Level",
+  "description": "Mark every Chinese city you’ve been to and create your own map of China",
+  "lang": "en",
+  "start_url": "/en/",
+  "display": "standalone",
+  "background_color": "#f3efe6",
+  "theme_color": "#f3efe6",
+  "icons": [
+    { "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    { "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    { "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "scope": "/en/"
+}

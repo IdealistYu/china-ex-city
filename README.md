@@ -1,5 +1,7 @@
 # 城市制霸
 
+<p align="center"><b>简体中文</b> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a></p>
+
 标记你去过的每一座中国城市，生成属于你的城市足迹地图。
 
 **在线使用：[china.loveyou.moe](https://china.loveyou.moe)**
@@ -101,5 +103,7 @@ npm run build
 ```
 
 ## 其他
+
+网站另有英文、日文、韩文版（[/en/](https://china.loveyou.moe/en/)、[/ja/](https://china.loveyou.moe/ja/)、[/ko/](https://china.loveyou.moe/ko/)），各语言单独构建，译文在 `i18n/<语言>/`。
 
 灵感来自 [itorr/china-ex](https://github.com/itorr/china-ex)。代码以 [MIT](LICENSE) 许可证开源，字体与地图数据的授权见 [NOTICE](NOTICE)。

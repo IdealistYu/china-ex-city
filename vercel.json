@@ -2,13 +2,30 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
   "installCommand": "npm ci",
-  "buildCommand": "npx vite build",
+  "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "git": {
     "deploymentEnabled": {
       "dev": false
     }
   },
+  "redirects": [
+    {
+      "source": "/en",
+      "destination": "/en/",
+      "permanent": true
+    },
+    {
+      "source": "/ja",
+      "destination": "/ja/",
+      "permanent": true
+    },
+    {
+      "source": "/ko",
+      "destination": "/ko/",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -50,7 +67,16 @@
       ]
     },
     {
-      "source": "/images/(.*)",
+      "source": "/(en|ja|ko)/(site\\.webmanifest|og\\.jpg)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    },
+    {
+      "source": "/(en/|ja/|ko/)?images/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
