@@ -1,9 +1,12 @@
 // SVG 地图：构建 DOM、按等级上色、viewBox 缩放动画
 // 地图下方垫一层全国外轮廓做卡片投影（样式见 card.css），偏移按 CSS 变量 --k 换算成固定像素，见 setScale
 import data from './map-data.json';
+import { localizePlaces, t } from './i18n.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const INSET_RADIUS = 6; // 南海插图卡片圆角（viewBox 单位，全国视图下约 5～8px）
+
+localizePlaces(data); // 外文版：地名换成当前语言
 
 export const units = data.units;
 export const provinces = data.provinces;
@@ -104,7 +107,7 @@ export const buildMap = (svg, { withLabels = true } = {}) => {
   el('path', { class: 'line-country', d: data.inset.country }, clipped);
   el('path', { class: 'jd', d: data.inset.jd }, clipped);
   el('rect', { class: 'inset-frame', ...box }, inset);
-  el('text', { class: 'inset-title', x: bx + bw - 7, y: by + bh - 7 }, inset).textContent = '南海诸岛';
+  el('text', { class: 'inset-title', x: bx + bw - 7, y: by + bh - 7 }, inset).textContent = t('南海诸岛');
 
   return svg;
 };

@@ -9,6 +9,7 @@ import { allLevels, onChange, viewing } from './store.js';
 import { $ } from './dom.js';
 import { toast } from './toast.js';
 import { openLayer, closeLayer, layerOpen } from './layers.js';
+import { t } from './i18n.js';
 
 const SEEN_KEY = 'china-ex-city:achievements-seen';
 const KNOWN_KEY = 'china-ex-city:achievements-known';
@@ -42,7 +43,7 @@ if (!viewing) remember(unlocked);
 const syncBadge = () => {
   const has = [...unlocked].some(id => !seen.has(id));
   button.classList.toggle('has-new', has);
-  button.setAttribute('aria-label', has ? '成就（有新解锁）' : '成就');
+  button.setAttribute('aria-label', has ? t('成就（有新解锁）') : t('成就'));
 };
 // 记为看过：点开卡片展示时记一张；"全部标为已看"时记全部已解锁的
 export const markSeen = ids => {
@@ -105,8 +106,8 @@ if (viewing) {
     syncBadge();
     // 只提示第一次达成的；导入备份、其他标签页同步（code 为 null）时不逐个提示
     if (code === null || !first.length) return;
-    const names = evaluate(levels).filter(a => first.includes(a.id)).map(a => `「${a.name}」`);
-    toast(names.length === 1 ? `解锁成就${names[0]}` : `解锁 ${names.length} 个成就：${names.join('')}`, 4000);
+    const names = evaluate(levels).filter(a => first.includes(a.id)).map(a => t('「{0}」', a.name));
+    toast(names.length === 1 ? t('解锁成就{0}', names[0]) : t('解锁 {0} 个成就：{1}', names.length, names.join('')), 4000);
   });
 
   // 多标签页：另一个标签页看过成就或记录变化，这里的红点同步

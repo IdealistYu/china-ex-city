@@ -1,0 +1,25 @@
+{
+  "name": "中国制覇レベル",
+  "short_name": "制覇レベル",
+  "description": "行ったことのある中国の都市を塗って、足あとマップを作ろう",
+  "lang": "ja",
+  "start_url": "/ja/",
+  "display": "standalone",
+  "background_color": "#f3efe6",
+  "theme_color": "#f3efe6",
+  "icons": [
+    { "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    { "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    { "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "scope": "/ja/"
+}

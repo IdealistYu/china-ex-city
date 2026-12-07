@@ -7,6 +7,15 @@
 - [城市制霸](https://china.loveyou.moe/)：在地图上标记城市（需要浏览器执行 JavaScript）
 - [使用说明](https://china.loveyou.moe/about.html)：玩法、五个等级与分数、370 座城市的统计口径、常见问题
 
+## Other languages
+
+The same tool in English, Japanese and Korean. Every version shares the same data, share links and backups. The foreign versions name the five levels after JapanEx (Lived / Stayed / Visited / Alighted / Passed, 5 to 1 points), and the total is shown as a level (Lv).
+
+- [CN City Level](https://china.loveyou.moe/en/) (English) · [How to use](https://china.loveyou.moe/en/about.html)
+- [中国制覇レベル](https://china.loveyou.moe/ja/) (日本語：住居・宿泊・訪問・接地・通過) · [使い方](https://china.loveyou.moe/ja/about.html)
+- [중국 도시 레벨](https://china.loveyou.moe/ko/) (한국어: 거주·숙박·방문·하차·통과) · [사용법](https://china.loveyou.moe/ko/about.html)
+
 ## 其他
 
 - [源代码](https://github.com/IdealistYu/china-ex-city)：MIT 许可证
+- [Agent skill](https://china.loveyou.moe/.well-known/agent-skills/china-city-footprint/SKILL.md)：帮用户把去过的城市写成可导入的备份文件（备份格式、等级含义），也列在 [/.well-known/ard.json](https://china.loveyou.moe/.well-known/ard.json)

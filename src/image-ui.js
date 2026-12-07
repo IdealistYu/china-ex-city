@@ -3,6 +3,7 @@ import { allLevels } from './store.js';
 import { provinceByCode } from './map.js';
 import { $ } from './dom.js';
 import { openLayer, closeLayer } from './layers.js';
+import { t } from './i18n.js';
 
 const output = $('#output');
 const saveButton = $('#save');
@@ -13,7 +14,7 @@ let target = null; // 当前省视图的省份代码；null 为全国
 // 按钮随视图切换：全国视图导出全国图，省视图导出当前省（手机只显示图标，文字写进无障碍标签与提示）
 export const setExportTarget = code => {
   target = code;
-  const label = code ? `保存${provinceByCode.get(code).short}图` : '保存全国图';
+  const label = code ? t('保存{0}图', provinceByCode.get(code).short) : t('保存全国图');
   saveButton.querySelector('span').textContent = label;
   saveButton.setAttribute('aria-label', label);
   saveButton.title = label;
@@ -36,7 +37,7 @@ saveButton.addEventListener('click', async () => {
     closeButton.focus();
   } catch (err) {
     console.error(err);
-    alert('图片生成失败，请重试');
+    alert(t('图片生成失败，请重试'));
   } finally {
     saveButton.disabled = false;
     delete document.documentElement.dataset.busy;

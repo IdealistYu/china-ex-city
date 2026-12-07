@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>사용법 - 중국 도시 레벨: 가 본 중국 도시를 칠하는 여행 지도</title>
+  <meta name="description" content="중국 도시 레벨은 무료 온라인 도구입니다. 중국 370개 도시 중 가 본 도시를 표시하고 거주·숙박·방문·하차·통과 5단계로 색칠하면 레벨이 계산되고, 전국 또는 성별 지도 이미지를 만들 수 있습니다.">
+  <link rel="canonical" href="https://china.loveyou.moe/ko/about.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://china.loveyou.moe/about.html">
+  <link rel="alternate" hreflang="en" href="https://china.loveyou.moe/en/about.html">
+  <link rel="alternate" hreflang="ja" href="https://china.loveyou.moe/ja/about.html">
+  <link rel="alternate" hreflang="ko" href="https://china.loveyou.moe/ko/about.html">
+  <link rel="alternate" hreflang="x-default" href="https://china.loveyou.moe/about.html">
+  <meta name="theme-color" content="#f3efe6">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/icon-96.png" sizes="96x96" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/ko/site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="중국 도시 레벨">
+  <meta property="og:url" content="https://china.loveyou.moe/ko/about.html">
+  <meta property="og:title" content="사용법 - 중국 도시 레벨">
+  <meta property="og:description" content="중국 370개 도시 중 가 본 곳을 칠해 나만의 여행 지도를 만들어 보세요.">
+  <meta property="og:image" content="https://china.loveyou.moe/ko/og.jpg">
+  <meta property="og:locale" content="ko_KR">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "중국 도시 레벨은 무엇인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "중국 지도에서 가 본 도시를 표시하고 거주·숙박·방문·하차·통과 5단계로 색칠해, 전국 또는 성별 여행 지도를 만들 수 있는 무료 온라인 도구입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "370개 도시는 어떻게 세나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "지급 행정구 333개(지급시 293, 자치주 30, 지구 7, 맹 3), 성 직할 현급 단위 30개, 그리고 베이징·톈진·상하이·충칭·홍콩·마카오·대만을 각각 하나로 세어 모두 370개입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "데이터는 어디에 저장되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "내 브라우저에만 저장되며 서버로 보내지 않습니다. 기기를 바꾸거나 브라우저 데이터를 지우기 전에 JSON 파일로 내보내 두면 나중에 가져와서 복원할 수 있습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "휴대폰에서 앱처럼 쓸 수 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "홈 화면에 추가할 수 있습니다. iPhone은 Safari에서 열고 공유 버튼에서 ‘홈 화면에 추가’, 안드로이드는 브라우저 메뉴에서 ‘홈 화면에 추가’ 또는 ‘앱 설치’를 고르세요. iPhone에서는 홈 화면 앱과 Safari의 데이터가 공유되지 않으니 내보낸 뒤 가져오세요."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "가입하거나 돈을 내야 하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "아니요. 완전히 무료이며 가입도 필요 없습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "버그를 찾았거나 제안이 있어요",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "GitHub(github.com/IdealistYu/china-ex-city)에 issue를 남기거나 info@loveyou.moe로 메일을 보내 주세요."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root { --bg: #f3efe6; --ink: #222; --muted: #6b665c; --card: #fff; --line: #d8d2c4; }
+    * { box-sizing: border-box; }
+    html { scrollbar-width: none; }
+    html::-webkit-scrollbar { display: none; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font: 16px/1.75 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+    }
+    main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .brand { font-size: 26px; font-weight: 800; color: var(--ink); text-decoration: none; letter-spacing: 0; }
+    .cta {
+      display: inline-block; padding: 8px 18px; border: 2px solid var(--ink); border-radius: 8px;
+      background: var(--ink); color: #fff; text-decoration: none; font-weight: 600; box-shadow: 3px 4px 0 rgba(0,0,0,.14);
+    }
+    h1 { font-size: 30px; line-height: 1.3; margin: 32px 0 8px; }
+    .lead { color: var(--muted); font-size: 17px; margin: 0 0 24px; }
+    h2 { font-size: 24px; margin: 48px 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--ink); }
+    h3 { font-size: 18px; margin: 28px 0 8px; }
+    h2 + h3 { margin-top: 12px; }
+    p, li { margin: 6px 0; }
+    img { display: block; width: 100%; height: auto; border: 3px solid var(--ink); border-radius: 14px; box-shadow: 5px 7px 0 rgba(0,0,0,.12); margin: 20px 0; }
+    table { width: 100%; border-collapse: collapse; background: var(--card); border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; margin: 12px 0; font-size: 15px; }
+    th, td { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: #f7f4ee; white-space: nowrap; }
+    tr:last-child td { border-bottom: 0; }
+    .dot { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--ink); border-radius: 4px; vertical-align: -2px; margin-right: 6px; }
+    .shots { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; align-items: start; margin: 16px 0 8px; }
+    .shots figure { margin: 0; }
+    .shots img { margin: 0 0 8px; border-width: 2px; border-radius: 10px; box-shadow: 3px 4px 0 rgba(0,0,0,.12); }
+    .shots figcaption { font-size: 14px; line-height: 1.6; color: var(--muted); }
+    .shots figcaption strong { color: var(--ink); }
+    @media (max-width: 520px) { .shots { grid-template-columns: 1fr; gap: 24px; } .shots figure:last-child img { width: 78%; } }
+    .ico { display: inline-block; width: 1.5em; height: 1.5em; margin: 0 .25em; vertical-align: -.35em; border: 1.5px solid var(--ink); border-radius: 5px; background: #fff; box-shadow: 1.5px 2px 0 rgba(0,0,0,.12); }
+    .ico svg { display: block; margin: calc(.25em - 1.5px) auto 0; width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    .ico.dark { background: var(--ink); color: #fff; }
+    img.pay-code { width: 180px; border-width: 2px; border-radius: 10px; box-shadow: 3px 4px 0 rgba(0,0,0,.12); margin: 12px 0; }
+    footer { margin-top: 48px; padding-top: 16px; border-top: 1.5px dashed var(--line); color: var(--muted); font-size: 14px; }
+    footer a, main a { color: var(--ink); }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <a class="brand" href="./">중국 도시 레벨</a>
+    <a class="cta" href="./">내 도시 칠하러 가기 →</a>
+  </header>
+
+  <h1>중국 도시 레벨: 가 본 중국 도시를 모두 표시하세요</h1>
+  <p class="lead">중국 도시 레벨은 무료 온라인 여행 지도입니다. 중국 지도에서 가 본 도시를 거주·숙박·방문·하차·통과로 나눠 칠하면 레벨이 자동으로 계산되고, 공유할 수 있는 지도 이미지를 클릭 한 번으로 만들 수 있습니다. 가입 없이 휴대폰과 컴퓨터 브라우저에서 바로 쓸 수 있어요.</p>
+
+  <img fetchpriority="high" src="/ko/og.jpg" srcset="/ko/images/og-720w.jpg 720w, /ko/og.jpg 1200w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" alt="중국 도시 레벨: 가 본 도시를 칠한 중국 지도 예시" width="1200" height="630">
+
+  <h2>사용법</h2>
+
+  <h3>도시 표시하기</h3>
+  <ol>
+    <li><strong>성 고르기</strong>: 전국 지도에서 성을 누르면 그 성이 확대되고 모든 도시가 나타납니다.</li>
+    <li><strong>도시 표시하기</strong>: 도시를 누르고 얼마나 가 봤는지 고르세요.</li>
+    <li><strong>한꺼번에 칠하기</strong>: 성 화면에서 ‘붓’으로 등급을 먼저 골라 두면, 도시를 연달아 누르기만 해도 바로바로 칠해집니다.</li>
+  </ol>
+  <p>도시를 못 찾겠다면 위쪽 검색창에 도시 이름을 입력해 바로 이동하세요(예: ‘선전’, ‘하얼빈’, ‘광둥’). 중국어 간체자나 병음으로도 검색됩니다.</p>
+
+  <h3>등급과 레벨</h3>
+  <p>도시마다 다섯 등급이 있고, 등급마다 색과 점수가 정해져 있습니다:</p>
+  <table>
+    <thead><tr><th>등급</th><th>뜻</th><th>점수</th></tr></thead>
+    <tbody>
+      <tr><td><span class="dot" style="background:#FF7E7E"></span>거주</td><td>살았음</td><td>5</td></tr>
+      <tr><td><span class="dot" style="background:#FFB57E"></span>숙박</td><td>묵었음</td><td>4</td></tr>
+      <tr><td><span class="dot" style="background:#FFE57E"></span>방문</td><td>구경했음</td><td>3</td></tr>
+      <tr><td><span class="dot" style="background:#A8FFBE"></span>하차</td><td>내려 봤음(휴식·환승 등)</td><td>2</td></tr>
+      <tr><td><span class="dot" style="background:#88AEFF"></span>통과</td><td>지나갔음</td><td>1</td></tr>
+    </tbody>
+  </table>
+  <p>모든 도시의 점수를 더한 값이 나의 레벨입니다. 레벨, 가 본 도시 수, 등급별 개수는 표시할 때마다 자동으로 바뀌고, 성마다 몇 개 도시를 칠했는지도 보여 줍니다. 이론상 최고는 370 × 5 = 레벨 1850. 다만 만렙을 찍으려면 모든 도시에서 살아 봐야 하니, 우선 370살까지 장수부터 해야겠죠.</p>
+
+  <h3>이미지 저장하기</h3>
+  <p>오른쪽 위 저장 버튼<span class="ico dark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19h14"/></svg></span>을 누르면 지금 보고 있는 화면에 따라 이미지를 만듭니다:</p>
+  <div class="shots">
+    <figure>
+      <img src="/ko/images/export-country.jpg" srcset="/ko/images/export-country-720w.jpg 720w, /ko/images/export-country.jpg 1440w" sizes="(max-width: 520px) calc(100vw - 40px), 410px" alt="전국 지도 예시: 가 본 도시가 등급별로 칠해져 있고 왼쪽 위에 도시 수와 레벨" width="720" height="668" loading="lazy">
+      <figcaption><strong>전국 지도</strong>: 전국 화면에서 ‘전국 지도 저장’을 누르세요. 표시한 도시가 등급별로 칠해지고 방문 도시 수, 레벨, 등급별 개수가 들어갑니다.</figcaption>
+    </figure>
+    <figure>
+      <img src="/ko/images/export-province.jpg" srcset="/ko/images/export-province-540w.jpg 540w, /ko/images/export-province.jpg 1080w" sizes="(max-width: 520px) calc(78vw - 31px), 300px" alt="성 지도 예시: 장쑤성의 모든 도시가 칠해지고 도장이 찍혀 있음" width="540" height="730" loading="lazy">
+      <figcaption><strong>성 지도</strong>: 성을 열고 ‘○○ 지도 저장’을 누르면 세로형 ‘○○ 정복’ 이미지가 만들어집니다. 도시 이름과 달성률이 들어가고, 성의 모든 도시를 가 보면 ‘완전 정복’ 도장이 찍힙니다.</figcaption>
+    </figure>
+  </div>
+  <p>이미지는 PNG 파일로 저장되고 미리보기도 함께 뜹니다. 앱 안의 브라우저처럼 내려받기가 안 되는 곳에서는 미리보기를 길게 눌러 사진에 저장하세요.</p>
+
+  <h3>친구에게 공유하기</h3>
+  <p>오른쪽 위 공유 버튼<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 3.5 21 10.5 13 17.5V13.6c-5 0-8.1 2-10 6.4.5-7.5 4-11.6 10-12.1z"/></svg></span>을 누르고 닉네임을 적은 다음(선택) 링크를 복사해 친구에게 보내세요. 친구는 링크를 열어 내 지도와 업적을 볼 수 있고(보기만 가능, 친구 자신의 데이터는 바뀌지 않음), 한 번만 누르면 자기 지도도 만들 수 있습니다. 링크는 공유한 순간의 기록이라, 나중에 칠한 도시를 보여 주려면 새 링크를 보내야 합니다.</p>
+
+  <h3>업적 모으기</h3>
+  <p>오른쪽 위 트로피 버튼<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 14v4M8 20h8"/></svg></span>을 누르면 업적 페이지가 열립니다. 발자취·성·등급·지리·레벨 다섯 분류로 모두 33개의 업적이 있으며, ‘백 도시 돌파’, ‘성도 올클리어’, ‘땅끝 탐험가(동서남북 끝 도시 방문)’ 등을 브론즈·실버·골드·레전드 네 단계 카드로 보여 줍니다. 표시에 따라 자동으로 달성되고, 새 카드에는 NEW가 붙습니다. 카드를 누르면 크게 볼 수 있어요.</p>
+
+  <h2>자주 묻는 질문</h2>
+
+  <h3>370개 도시는 어떻게 세나요?</h3>
+  <p>여기서 ‘도시’는 <strong>지급 행정구</strong>와, 그와 같은 급의 ‘한 지역’으로 보는 단위를 말하며, 중국 행정구역에 따라 모두 370개입니다:</p>
+  <table>
+    <thead><tr><th>종류</th><th>수</th><th>설명</th></tr></thead>
+    <tbody>
+      <tr><td>지급시</td><td>293</td><td>항저우, 쑤저우, 싼사 등</td></tr>
+      <tr><td>자치주</td><td>30</td><td>옌볜, 다리, 이리 등</td></tr>
+      <tr><td>지구</td><td>7</td><td>다싱안링, 아리, 아커쑤, 카스, 허톈, 타청, 아러타이</td></tr>
+      <tr><td>맹</td><td>3</td><td>싱안맹, 시린궈러맹, 아라산맹</td></tr>
+      <tr><td><strong>지급 행정구 합계</strong></td><td><strong>333</strong></td><td></td></tr>
+      <tr><td>성 직할 현급 단위</td><td>30</td><td>허난성 지위안; 후베이성 셴타오, 첸장, 톈먼, 선눙자 임구; 하이난성 우즈산, 충하이, 원창, 완닝, 둥팡, 딩안, 툰창, 청마이, 린가오, 바이사, 창장, 러둥, 링수이, 바오팅, 충중; 신장 생산건설병단 스허쯔, 아라얼, 투무수커, 우자취, 베이툰, 톄먼관, 솽허, 커커다라, 쿤위, 후양허</td></tr>
+      <tr><td>직할시·특별행정구·대만</td><td>7</td><td>베이징, 톈진, 상하이, 충칭, 홍콩, 마카오, 대만을 각각 하나로 세고 구·현으로 나누지 않습니다</td></tr>
+      <tr><td><strong>합계</strong></td><td><strong>370</strong></td><td></td></tr>
+    </tbody>
+  </table>
+  <p>현급시는 따로 세지 않습니다. 쿤산은 쑤저우, 이우는 진화에 속하니 소속 지급시를 표시하세요. 직할시도 구로 나누지 않아서, 베이징의 어느 구에 가도 베이징에 간 것으로 칩니다.</p>
+  <p>도시 목록은 중국의 행정구역 구분을 따르지만, 이름은 한국어에서 익숙한 표기를 썼습니다(예: 티베트, 내몽골). 표준 표기(시짱), 한자음(북경·상해·장가계 등), 중국어 간체자와 병음으로도 검색할 수 있습니다.</p>
+
+  <h3>데이터는 어디에 저장되나요?</h3>
+  <p>내 브라우저에만 저장되며 서버로 보내지 않습니다. 기기를 바꾸거나 브라우저 데이터를 지우기 전에 통계 패널의 ‘내보내기’로 JSON 파일을 저장하고, 새 기기에서 ‘가져오기’를 누르면 복원됩니다. 다른 언어판 사이에서도 쓸 수 있어요.</p>
+
+  <h3>휴대폰에서 앱처럼 쓸 수 있나요?</h3>
+  <p>홈 화면에 추가하면 아이콘을 눌러 전체 화면으로 열 수 있어 앱처럼 쓸 수 있습니다:</p>
+  <ul>
+    <li><strong>iPhone / iPad</strong>: Safari로 사이트를 열고 공유 버튼에서 ‘홈 화면에 추가’를 고르세요.</li>
+    <li><strong>안드로이드</strong>: Chrome, Edge, 삼성 인터넷 등으로 사이트를 열고 메뉴에서 ‘홈 화면에 추가’ 또는 ‘앱 설치’를 고르세요(브라우저마다 이름이 조금 다릅니다).</li>
+  </ul>
+  <p>주의: iPhone에서는 홈 화면 아이콘으로 연 사이트와 Safari의 사이트가 <strong>데이터를 공유하지 않습니다</strong>. Safari에서 이미 표시해 두었다면 Safari에서 ‘내보내기’한 다음 홈 화면 쪽에서 ‘가져오기’하세요.</p>
+
+  <h3>가입하거나 돈을 내야 하나요?</h3>
+  <p>아니요. 중국 도시 레벨은 완전히 무료이며 가입도 필요 없습니다.</p>
+
+  <h3>버그를 찾았거나 제안이 있어요</h3>
+  <p><a href="https://github.com/IdealistYu/china-ex-city/issues">GitHub</a>에 issue를 남기거나 <a href="mailto:info@loveyou.moe">info@loveyou.moe</a>로 메일을 보내 주세요.</p>
+
+  <p><a class="cta" href="./">내 도시 칠하러 가기 →</a></p>
+
+  <footer>
+    <p>중국 도시 레벨 · <a href="https://china.loveyou.moe/ko/">china.loveyou.moe</a> · <a href="https://github.com/IdealistYu/china-ex-city">GitHub</a> · <a href="/about.html" hreflang="zh-Hans" lang="zh-Hans">中文</a> · <a href="/en/about.html" hreflang="en" lang="en">English</a> · <a href="/ja/about.html" hreflang="ja" lang="ja">日本語</a></p>
+    <p>itorr/china-ex에서 영감을 받았습니다. 지도 경계 데이터는 Alibaba DataV GeoAtlas, 행정구역은 데이터 수집 시점 기준입니다.</p>
+  </footer>
+</main>
+</body>
+</html>

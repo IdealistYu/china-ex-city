@@ -19,14 +19,18 @@ import { ACHIEVEMENTS_HASH } from './achievements-ui.js';
 import './share-ui.js';
 import './donate-ui.js';
 import './view-ui.js';
+import './lang-switch.js';
 import { initVisits } from './visits.js';
 import { $, narrowScreen } from './dom.js';
+import { L, num, t } from './i18n.js';
 
 const svg = $('#map');
 const root = document.documentElement;
 
-const LABEL_PX = 13;       // 省视图中城市名的屏幕字号
-const PROV_LABEL_PX = 14;  // 全国视图放大后省名的屏幕字号
+// 城市名、省名的字号与布局参数，外文版由语言包调整（地名长短、字体宽窄不同）
+const LAYOUT = L?.layout ?? {};
+const LABEL_PX = LAYOUT.labelPx ?? 13;          // 省视图中城市名的屏幕字号
+const PROV_LABEL_PX = LAYOUT.provLabelPx ?? 14; // 全国视图放大后省名的屏幕字号
 const PROV_LABEL_ZOOM = 2; // 全国视图放大到几倍后显示省名、换精细版
 const MAX_ZOOM = { country: 12, province: 4 }; // 相对 home 视图的最大放大倍数
 
@@ -57,13 +61,13 @@ let pendingFocus = null;   // 视图切换后要聚焦的城市
 const renderStats = () => {
   const levels = allLevels();
   const { counts, score, visited, total } = tally(levels, units);
-  $('#score-num').textContent = score;
-  $('#visited').innerHTML = `已去 <b>${visited}</b> / ${total} 城`;
+  $('#score-num').textContent = num(score);
+  $('#visited').innerHTML = t('已去 {0} / {1} 城', `<b>${visited}</b>`, total);
   $('#level-stats').innerHTML = LEVELS.filter(l => l.value).map(l => `<li style="--c:${l.color}">
       <i></i><span>${l.name}<small>${l.hint}</small></span><b>${counts[l.value]}</b></li>`).join('');
   if (activeProvince) {
-    const t = tally(levels, unitsOf(activeProvince));
-    $('#province-progress').textContent = `${t.visited} / ${t.total} 城 · ${t.score} 分`;
+    const sum = tally(levels, unitsOf(activeProvince));
+    $('#province-progress').textContent = t('{0} / {1} 城 · {2} 分', sum.visited, sum.total, sum.score);
   }
 };
 
@@ -128,7 +132,8 @@ const layoutProvinceLabels = (code, view) => {
     view: { vx: view[0], vy: view[1], k },
     bounds: { x0: left + 6, y0: top + 6, x1: width - right - 6, y1: height - bottom - 6 },
     base: LABEL_PX,
-    scales: [1, 0.85],
+    scales: LAYOUT.scales ?? [1, 0.85],
+    measure: LAYOUT.measure,
     avoid: [card, floatRect()].filter(Boolean).map(r => ({ x0: r.left - sx - 4, y0: r.top - sy - 4, x1: r.right - sx + 4, y1: r.bottom - sy + 4 })),
   });
   const leaders = g.querySelector('.leaders');
@@ -548,7 +553,7 @@ const PANEL_KEY = 'china-ex-city:panel-collapsed';
 const applyCollapsed = collapsed => {
   panel.classList.toggle('collapsed', collapsed);
   panelToggle.setAttribute('aria-expanded', !collapsed);
-  panelToggle.setAttribute('aria-label', collapsed ? '展开面板' : '收起面板');
+  panelToggle.setAttribute('aria-label', collapsed ? t('展开面板') : t('收起面板'));
   try { localStorage.setItem(PANEL_KEY, collapsed ? '1' : ''); } catch { /* 忽略 */ }
 };
 const setCollapsed = (collapsed, animate = true) => {
@@ -594,6 +599,9 @@ root.dataset.view = 'country';
 svg.setAttribute('viewBox', countryFit().join(' '));
 syncScale(currentView(svg));
 route();
+
+// 外文版的城市名按实际字宽布局：字体加载完成后重新布局一次（之前可能是按备用字体量的）
+if (LAYOUT.measure) document.fonts.ready.then(() => { if (activeProvince) layoutProvinceLabels(activeProvince, home); });
 
 // 首屏之后在后台加载精细版边界，加载完若已在省视图就立即换上
 const preloadFine = () => loadFine().then(syncDetail).catch(() => { /* 加载失败就一直用粗略版 */ });

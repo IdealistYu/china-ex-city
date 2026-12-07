@@ -6,6 +6,7 @@ import { $, esc } from './dom.js';
 import { openLayer, closeLayer } from './layers.js';
 import { isSeen, markSeen, unseenCount, getUnlocked } from './achievements-ui.js';
 import { badge, BADGE_DEFS } from './badges.js';
+import { num, t } from './i18n.js';
 import './achievements.css';
 
 const page = $('#achievements');
@@ -22,15 +23,15 @@ const card = (a, big = false) => {
   const pct = Math.round(a.value / a.goal * 100);
   const isNew = !big && a.done && !isSeen(a.id);
   // 已解锁的卡片可以点开展示，键盘也能操作
-  const attrs = a.done && !big ? ` tabindex="0" role="button" aria-label="查看成就：${esc(a.name)}"` : '';
+  const attrs = a.done && !big ? ` tabindex="0" role="button" aria-label="${esc(t('查看成就：{0}', a.name))}"` : '';
   return `<article class="ach-card ${a.done ? 'done' : 'locked'}${big ? ' big' : ''}" data-tier="${a.tier}" data-id="${a.id}"${attrs}>
   <div class="ach-art"><span class="ach-glyph">${badge(a, eggLocked)}</span>${isNew ? '<span class="ach-new">NEW</span>' : ''}</div>
   <div class="ach-info">
     <h3>${eggLocked ? '???' : esc(a.name)}</h3>
   </div>
   <div class="ach-foot">
-    <span class="ach-tier">${a.egg ? '彩蛋' : TIERS[a.tier]}</span>
-    ${a.done ? '<span class="ach-state">已解锁</span>' : eggLocked ? '<span class="ach-state">未解锁</span>' : `<span class="ach-progress"><i style="width:${pct}%"></i></span><span class="ach-count">${a.value}/${a.goal}</span>`}
+    <span class="ach-tier">${a.egg ? t('彩蛋') : TIERS[a.tier]}</span>
+    ${a.done ? `<span class="ach-state">${t('已解锁')}</span>` : eggLocked ? `<span class="ach-state">${t('未解锁')}</span>` : `<span class="ach-progress"><i style="width:${pct}%"></i></span><span class="ach-count">${num(a.value)}/${num(a.goal)}</span>`}
   </div>
 </article>`;
 };
@@ -51,7 +52,7 @@ export const render = () => {
     const got = counted.filter(a => a.cat === c.id && a.done).length;
     const total = counted.filter(a => a.cat === c.id).length;
     return `<section><h2>${esc(c.name)}<small>${got} / ${total}</small></h2><div class="ach-grid">${items.map(a => `<div class="ach-slot">${card(a)}</div>`).join('')}</div></section>`;
-  }).join('') || '<p class="ach-empty">这里还空空如也</p>';
+  }).join('') || `<p class="ach-empty">${t('这里还空空如也')}</p>`;
   for (const b of page.querySelectorAll('.ach-filter button')) b.setAttribute('aria-pressed', b.dataset.filter === filter);
 };
 
@@ -61,7 +62,7 @@ function syncReadButton() {
   const left = unseenCount();
   readButton.hidden = !left;
   readButton.querySelector('b').textContent = left;
-  readButton.setAttribute('aria-label', `全部标为已看（${left} 个）`);
+  readButton.setAttribute('aria-label', t('全部标为已看（{0} 个）', left));
 }
 readButton.addEventListener('click', () => {
   markSeen(getUnlocked());

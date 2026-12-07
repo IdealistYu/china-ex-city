@@ -7,6 +7,11 @@
   <meta name="description" content="城市制霸是一个免费的在线工具：在中国地图上标记你去过的 370 座城市，按居住、短居、游玩、出差、路过五个等级上色，自动统计分数，并生成全国或单省的足迹分享图。">
   <meta name="keywords" content="城市制霸,中国制霸,足迹地图,去过的城市,旅行足迹,城市打卡,中国地图涂色,旅行地图生成">
   <link rel="canonical" href="https://china.loveyou.moe/about.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://china.loveyou.moe/about.html">
+  <link rel="alternate" hreflang="en" href="https://china.loveyou.moe/en/about.html">
+  <link rel="alternate" hreflang="ja" href="https://china.loveyou.moe/ja/about.html">
+  <link rel="alternate" hreflang="ko" href="https://china.loveyou.moe/ko/about.html">
+  <link rel="alternate" hreflang="x-default" href="https://china.loveyou.moe/about.html">
   <meta name="theme-color" content="#f3efe6">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
@@ -123,7 +128,7 @@
   <h1>城市制霸：标记你去过的每一座中国城市</h1>
   <p class="lead">城市制霸是一个免费的在线足迹地图工具。在中国地图上给去过的城市涂色，按居住、短居、游玩、出差、路过区分，自动统计分数，一键生成可以分享的足迹地图。无需注册，手机和电脑的浏览器都能直接用。</p>
 
-  <img src="/og.jpg" alt="城市制霸：标记了去过城市的中国足迹地图示例" width="1200" height="630">
+  <img fetchpriority="high" src="/og.jpg" srcset="/images/og-720w.jpg 720w, /og.jpg 1200w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" alt="城市制霸：标记了去过城市的中国足迹地图示例" width="1200" height="630">
 
   <h2>怎么用</h2>
 
@@ -153,11 +158,11 @@
   <p>右上角的保存按钮<span class="ico dark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19h14"/></svg></span>会根据当前所在的视图，生成不同的图片：</p>
   <div class="shots">
     <figure>
-      <img src="/images/export-country.jpg" alt="全国足迹图示例：去过的城市按等级涂色，左上角是总城市数和分数" width="720" height="673" loading="lazy">
+      <img src="/images/export-country.jpg" srcset="/images/export-country-720w.jpg 720w, /images/export-country.jpg 1440w" sizes="(max-width: 520px) calc(100vw - 40px), 410px" alt="全国足迹图示例：去过的城市按等级涂色，左上角是总城市数和分数" width="720" height="668" loading="lazy">
       <figcaption><strong>全国足迹图</strong>：在全国视图点"保存全国图"。所有标记过的城市按等级上色，附带去过的城市数、总分和各等级数量。</figcaption>
     </figure>
     <figure>
-      <img src="/images/export-province.jpg" alt="单省制霸图示例：江苏省全部城市点亮，盖有全制霸印章" width="540" height="720" loading="lazy">
+      <img src="/images/export-province.jpg" srcset="/images/export-province-540w.jpg 540w, /images/export-province.jpg 1080w" sizes="(max-width: 520px) calc(78vw - 31px), 300px" alt="单省制霸图示例：江苏省全部城市点亮，盖有全制霸印章" width="540" height="730" loading="lazy">
       <figcaption><strong>单省制霸图</strong>：进入某个省后点"保存XX图"，生成竖版的"XX制霸"图，标出每座城市的名字和该省的点亮比例；全省城市都去过，还会盖上"全制霸"印章。</figcaption>
     </figure>
   </div>

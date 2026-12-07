@@ -1,0 +1,26 @@
+/* 韩文版样式：字体与韩文排版微调。只在韩文页面加载，中文版不受影响 */
+@import '../foreign.css';
+
+/* Gothic A1 子集（改名 CityEx KO，见 scripts/build-locale-fonts.mjs）：现代黑体，收全韩文音节 */
+@font-face {
+  font-family: 'CityEx KO';
+  src: url('./fonts/cityex-ko.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'CityEx KO';
+  src: url('./fonts/cityex-ko-bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --font-system: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+  --font: 'CityEx KO', var(--font-system);
+  --font-name: var(--font);
+}
+
+/* 韩文按词（空格）折行，不在音节中间断开 */
+body { word-break: keep-all; overflow-wrap: break-word; }
+.crumb-root { letter-spacing: 0; }

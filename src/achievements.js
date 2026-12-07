@@ -2,20 +2,21 @@
 // 每个成就：id、类别、名称、说明、稀有度（bronze / silver / gold / legend）、卡面文字、目标值、进度函数；
 // egg 为彩蛋：不计入总进度，解锁前名称、条件、进度都不透露
 import { units, provinces } from './map.js';
+import { t } from './i18n.js';
 
 export const TIERS = {
-  bronze: '铜',
-  silver: '银',
-  gold: '金',
-  legend: '传说',
+  bronze: t('铜'),
+  silver: t('银'),
+  gold: t('金'),
+  legend: t('传说'),
 };
 
 export const CATEGORIES = [
-  { id: 'count', name: '足迹' },
-  { id: 'province', name: '省份' },
-  { id: 'level', name: '等级' },
-  { id: 'geo', name: '地理' },
-  { id: 'score', name: '分数' },
+  { id: 'count', name: t('足迹') },
+  { id: 'province', name: t('省份') },
+  { id: 'level', name: t('等级') },
+  { id: 'geo', name: t('地理') },
+  { id: 'score', name: t('分数') },
 ];
 
 // 省会（不含直辖市、港澳台）
@@ -39,49 +40,49 @@ const provincesLit = codes => ctx => codes.filter(p => ctx.litProvinces.has(p)).
 
 const DEFS = [
   // 足迹：去过的城市数
-  { id: 'c1', cat: 'count', tier: 'bronze', name: '迈出第一步', desc: '点亮第一座城市', goal: 1, of: c => c.visited },
-  { id: 'c10', cat: 'count', tier: 'bronze', name: '小有足迹', desc: '去过 10 座城市', goal: 10, of: c => c.visited },
-  { id: 'c30', cat: 'count', tier: 'silver', name: '走南闯北', desc: '去过 30 座城市', goal: 30, of: c => c.visited },
-  { id: 'c50', cat: 'count', tier: 'silver', name: '见多识广', desc: '去过 50 座城市', goal: 50, of: c => c.visited },
-  { id: 'c100', cat: 'count', tier: 'gold', name: '百城之旅', desc: '去过 100 座城市', goal: 100, of: c => c.visited },
-  { id: 'c200', cat: 'count', tier: 'gold', name: '行万里路', desc: '去过 200 座城市', goal: 200, of: c => c.visited },
-  { id: 'c300', cat: 'count', tier: 'gold', name: '城市收藏家', desc: '去过 300 座城市', goal: 300, of: c => c.visited },
-  { id: 'c370', cat: 'count', tier: 'legend', name: '全国制霸', desc: '去过全部 370 座城市', goal: 370, of: c => c.visited },
+  { id: 'c1', cat: 'count', tier: 'bronze', name: t('迈出第一步'), desc: t('点亮第一座城市'), goal: 1, of: c => c.visited },
+  { id: 'c10', cat: 'count', tier: 'bronze', name: t('小有足迹'), desc: t('去过 10 座城市'), goal: 10, of: c => c.visited },
+  { id: 'c30', cat: 'count', tier: 'silver', name: t('走南闯北'), desc: t('去过 30 座城市'), goal: 30, of: c => c.visited },
+  { id: 'c50', cat: 'count', tier: 'silver', name: t('见多识广'), desc: t('去过 50 座城市'), goal: 50, of: c => c.visited },
+  { id: 'c100', cat: 'count', tier: 'gold', name: t('百城之旅'), desc: t('去过 100 座城市'), goal: 100, of: c => c.visited },
+  { id: 'c200', cat: 'count', tier: 'gold', name: t('行万里路'), desc: t('去过 200 座城市'), goal: 200, of: c => c.visited },
+  { id: 'c300', cat: 'count', tier: 'gold', name: t('城市收藏家'), desc: t('去过 300 座城市'), goal: 300, of: c => c.visited },
+  { id: 'c370', cat: 'count', tier: 'legend', name: t('全国制霸'), desc: t('去过全部 370 座城市'), goal: 370, of: c => c.visited },
 
   // 省份
-  { id: 'p10', cat: 'province', tier: 'bronze', name: '跨省旅行', desc: '在 10 个省级行政区留下足迹', goal: 10, of: c => c.litProvinces.size },
-  { id: 'p20', cat: 'province', tier: 'silver', name: '半壁江山', desc: '在 20 个省级行政区留下足迹', goal: 20, of: c => c.litProvinces.size },
-  { id: 'p34', cat: 'province', tier: 'gold', name: '神州漫游', desc: '在全部 34 个省级行政区留下足迹', goal: 34, of: c => c.litProvinces.size },
-  { id: 'f1', cat: 'province', tier: 'silver', name: '一省制霸', desc: '点亮一个省的全部城市', goal: 1, of: c => c.fullProvinces },
-  { id: 'f5', cat: 'province', tier: 'gold', name: '五省制霸', desc: '点亮五个省的全部城市', goal: 5, of: c => c.fullProvinces },
-  { id: 'f10', cat: 'province', tier: 'legend', name: '十省制霸', desc: '点亮十个省的全部城市', goal: 10, of: c => c.fullProvinces },
+  { id: 'p10', cat: 'province', tier: 'bronze', name: t('跨省旅行'), desc: t('在 10 个省级行政区留下足迹'), goal: 10, of: c => c.litProvinces.size },
+  { id: 'p20', cat: 'province', tier: 'silver', name: t('半壁江山'), desc: t('在 20 个省级行政区留下足迹'), goal: 20, of: c => c.litProvinces.size },
+  { id: 'p34', cat: 'province', tier: 'gold', name: t('神州漫游'), desc: t('在全部 34 个省级行政区留下足迹'), goal: 34, of: c => c.litProvinces.size },
+  { id: 'f1', cat: 'province', tier: 'silver', name: t('一省制霸'), desc: t('点亮一个省的全部城市'), goal: 1, of: c => c.fullProvinces },
+  { id: 'f5', cat: 'province', tier: 'gold', name: t('五省制霸'), desc: t('点亮五个省的全部城市'), goal: 5, of: c => c.fullProvinces },
+  { id: 'f10', cat: 'province', tier: 'legend', name: t('十省制霸'), desc: t('点亮十个省的全部城市'), goal: 10, of: c => c.fullProvinces },
 
   // 等级
-  { id: 'l5a', cat: 'level', tier: 'bronze', name: '安家落户', desc: '有一座标记为「居住」的城市', goal: 1, of: c => c.counts[5] },
-  { id: 'l5b', cat: 'level', tier: 'silver', name: '四海为家', desc: '在 3 座城市居住过', goal: 3, of: c => c.counts[5] },
-  { id: 'l4', cat: 'level', tier: 'silver', name: '候鸟', desc: '在 5 座城市短居过', goal: 5, of: c => c.counts[4] },
-  { id: 'l3a', cat: 'level', tier: 'silver', name: '旅行家', desc: '游玩过 30 座城市', goal: 30, of: c => c.counts[3] },
-  { id: 'l3b', cat: 'level', tier: 'gold', name: '职业游客', desc: '游玩过 100 座城市', goal: 100, of: c => c.counts[3] },
-  { id: 'l2', cat: 'level', tier: 'silver', name: '空中飞人', desc: '出差去过 20 座城市', goal: 20, of: c => c.counts[2] },
-  { id: 'l1', cat: 'level', tier: 'silver', name: '匆匆过客', desc: '路过 30 座城市', goal: 30, of: c => c.counts[1] },
+  { id: 'l5a', cat: 'level', tier: 'bronze', name: t('安家落户'), desc: t('有一座标记为「居住」的城市'), goal: 1, of: c => c.counts[5] },
+  { id: 'l5b', cat: 'level', tier: 'silver', name: t('四海为家'), desc: t('在 3 座城市居住过'), goal: 3, of: c => c.counts[5] },
+  { id: 'l4', cat: 'level', tier: 'silver', name: t('候鸟'), desc: t('在 5 座城市短居过'), goal: 5, of: c => c.counts[4] },
+  { id: 'l3a', cat: 'level', tier: 'silver', name: t('旅行家'), desc: t('游玩过 30 座城市'), goal: 30, of: c => c.counts[3] },
+  { id: 'l3b', cat: 'level', tier: 'gold', name: t('职业游客'), desc: t('游玩过 100 座城市'), goal: 100, of: c => c.counts[3] },
+  { id: 'l2', cat: 'level', tier: 'silver', name: t('空中飞人'), desc: t('出差去过 20 座城市'), goal: 20, of: c => c.counts[2] },
+  { id: 'l1', cat: 'level', tier: 'silver', name: t('匆匆过客'), desc: t('路过 30 座城市'), goal: 30, of: c => c.counts[1] },
 
   // 地理
-  { id: 'g-muni', cat: 'geo', tier: 'silver', name: '直辖市巡礼', desc: '去过北京、天津、上海、重庆', goal: 4, of: count(MUNICIPALITIES) },
-  { id: 'g-hmt', cat: 'geo', tier: 'gold', name: '港澳台之旅', desc: '去过香港、澳门、台湾', goal: 3, of: count(HMT) },
-  { id: 'g-cap10', cat: 'geo', tier: 'bronze', name: '省会打卡', desc: '去过 10 个省会城市', goal: 10, of: count(CAPITALS) },
-  { id: 'g-cap', cat: 'geo', tier: 'gold', name: '省会全收集', desc: '去过全部 27 个省会城市', goal: 27, of: count(CAPITALS) },
-  { id: 'g-ext', cat: 'geo', tier: 'gold', name: '东西南北', desc: '去过四极所在的城市：佳木斯、克孜勒苏、三沙、大兴安岭', goal: 4, of: count(EXTREMES) },
-  { id: 'g-region', cat: 'geo', tier: 'silver', name: '大区巡游', desc: '华北、东北、华东、中南、西南、西北、港澳台各去过至少一座城市', goal: REGIONS.length,
+  { id: 'g-muni', cat: 'geo', tier: 'silver', name: t('直辖市巡礼'), desc: t('去过北京、天津、上海、重庆'), goal: 4, of: count(MUNICIPALITIES) },
+  { id: 'g-hmt', cat: 'geo', tier: 'gold', name: t('港澳台之旅'), desc: t('去过香港、澳门、台湾'), goal: 3, of: count(HMT) },
+  { id: 'g-cap10', cat: 'geo', tier: 'bronze', name: t('省会打卡'), desc: t('去过 10 个省会城市'), goal: 10, of: count(CAPITALS) },
+  { id: 'g-cap', cat: 'geo', tier: 'gold', name: t('省会全收集'), desc: t('去过全部 27 个省会城市'), goal: 27, of: count(CAPITALS) },
+  { id: 'g-ext', cat: 'geo', tier: 'gold', name: t('东西南北'), desc: t('去过四极所在的城市：佳木斯、克孜勒苏、三沙、大兴安岭'), goal: 4, of: count(EXTREMES) },
+  { id: 'g-region', cat: 'geo', tier: 'silver', name: t('大区巡游'), desc: t('华北、东北、华东、中南、西南、西北、港澳台各去过至少一座城市'), goal: REGIONS.length,
     of: c => REGIONS.filter(r => [...c.litProvinces].some(p => r.includes(p[0]))).length },
-  { id: 'g-nw', cat: 'geo', tier: 'silver', name: '丝绸之路', desc: '西北五省区（陕、甘、宁、青、新）都留下足迹', goal: 5, of: provincesLit(NORTHWEST) },
-  { id: 'g-ne', cat: 'geo', tier: 'bronze', name: '闯关东', desc: '东北三省（辽、吉、黑）都留下足迹', goal: 3, of: provincesLit(NORTHEAST) },
-  { id: 'g-jn', cat: 'geo', tier: 'silver', name: '烟雨江南', desc: '去过上海、南京、苏州、无锡、常州、杭州、宁波、嘉兴、湖州、绍兴', goal: 10, of: count(JIANGNAN) },
+  { id: 'g-nw', cat: 'geo', tier: 'silver', name: t('丝绸之路'), desc: t('西北五省区（陕、甘、宁、青、新）都留下足迹'), goal: 5, of: provincesLit(NORTHWEST) },
+  { id: 'g-ne', cat: 'geo', tier: 'bronze', name: t('闯关东'), desc: t('东北三省（辽、吉、黑）都留下足迹'), goal: 3, of: provincesLit(NORTHEAST) },
+  { id: 'g-jn', cat: 'geo', tier: 'silver', name: t('烟雨江南'), desc: t('去过上海、南京、苏州、无锡、常州、杭州、宁波、嘉兴、湖州、绍兴'), goal: 10, of: count(JIANGNAN) },
 
   // 分数
-  { id: 's100', cat: 'score', tier: 'bronze', name: '百分选手', desc: '总分达到 100 分', goal: 100, of: c => c.score },
-  { id: 's500', cat: 'score', tier: 'silver', name: '高分玩家', desc: '总分达到 500 分', goal: 500, of: c => c.score },
-  { id: 's1000', cat: 'score', tier: 'gold', name: '千分大师', desc: '总分达到 1000 分', goal: 1000, of: c => c.score },
-  { id: 's1850', cat: 'score', tier: 'legend', name: '彭祖再世', desc: '恭喜您活到了370岁！', goal: 1850, of: c => c.score, egg: true }, // 与等级类成就互斥（全部居住时其他等级为 0），只作彩蛋
+  { id: 's100', cat: 'score', tier: 'bronze', name: t('百分选手'), desc: t('总分达到 100 分'), goal: 100, of: c => c.score },
+  { id: 's500', cat: 'score', tier: 'silver', name: t('高分玩家'), desc: t('总分达到 500 分'), goal: 500, of: c => c.score },
+  { id: 's1000', cat: 'score', tier: 'gold', name: t('千分大师'), desc: t('总分达到 1000 分'), goal: 1000, of: c => c.score },
+  { id: 's1850', cat: 'score', tier: 'legend', name: t('彭祖再世'), desc: t('恭喜您活到了370岁！'), goal: 1850, of: c => c.score, egg: true }, // 与等级类成就互斥（全部居住时其他等级为 0），只作彩蛋
 ];
 
 // 推算所需的汇总数据

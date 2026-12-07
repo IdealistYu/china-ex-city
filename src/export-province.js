@@ -1,17 +1,24 @@
 // 单省导出图：1080×1440（3:4 竖图），标题"XX制霸"、点亮率、带城市名的地图、全制霸印章、竖版全国位置小图
 import { LEVELS, tally } from './levels.js';
-import { units as allUnits, provinceByCode, unitsOf, loadFine } from './map.js';
+import { units as allUnits, unitByCode, provinceByCode, unitsOf, loadFine } from './map.js';
 import mapData from './map-data.json';
-import { rasterize, FONT } from './export.js';
+import { rasterize, FONT, FAMILY } from './export.js';
 import { esc } from './dom.js';
 import { layoutLabels, leaderEnd } from './label-layout.js';
+import { L, t } from './i18n.js';
 
 const W = 1080, H = 1440, PAD = 64, SCALE = 2;
 const INK = '#222', MUTED = '#6b665c', BG = '#f3efe6', PAPER = '#fbf9f4';
 const SANSHA = '460300';
 const MAP = { x: PAD, y: 330, w: W - PAD * 2, h: 900 };
 const STAMP = { w: 84, h: 200 };
+// 印章文字（竖排，每项一行）；外文版由语言包提供
+// 印章文字：竖排三个字。外文版可以改字数、字号，attrs 可加额外属性（如英文沿长边横写：旋转 -90°）
+const STAMP_TEXT = L?.exportImage?.stamp ?? { lines: ['全', '制', '霸'], size: 48, gap: 52 };
 const MINI_H = 250;
+
+// 统计行里突出显示的数字
+const big = v => `<tspan fill="${INK}" font-size="46">${v}</tspan>`;
 
 const colorOf = Object.fromEntries(LEVELS.map(l => [l.value, l.value ? l.color : '#fff']));
 
@@ -28,12 +35,14 @@ const viewOf = prov => {
 const layoutFor = (code, fine) => {
   const units = unitsOf(code).filter(u => u.d); // 三沙不在主图上
   const view = viewOf(provinceByCode.get(code));
-  const base = Math.max(22, Math.min(34, Math.sqrt((view.bw * view.bh * view.k * view.k) / units.length) * 0.16));
+  const base = Math.max(22, Math.min(34, Math.sqrt((view.bw * view.bh * view.k * view.k) / units.length) * 0.16)) * (L?.layout?.exportScale ?? 1);
   return {
     view,
     ...layoutLabels({
       units, pathOf: c => fine.units[c], view, base,
       bounds: { x0: 8, y0: 8, x1: MAP.w - 8, y1: MAP.h - 8 },
+      ...(L?.layout?.exportScales && { scales: L.layout.exportScales }),
+      measure: L?.layout?.measure,
     }),
   };
 };
@@ -49,9 +58,9 @@ const buildSvg = (code, levels, fine) => {
   const prov = provinceByCode.get(code);
   const all = unitsOf(code);
   const units = all.filter(u => u.d); // 三沙不在主图上
-  const t = tally(levels, all);
-  const full = t.visited === t.total;
-  const pct = Math.round(t.visited / t.total * 100);
+  const sum = tally(levels, all);
+  const full = sum.visited === sum.total;
+  const pct = Math.round(sum.visited / sum.total * 100);
 
   const { view: { k, vw, vh, vx, vy }, labels } = layoutFor(code, fine);
 
@@ -86,17 +95,17 @@ const buildSvg = (code, levels, fine) => {
 </g>`;
 
   const header = `
-<rect x="${PAD}" y="${PAD}" width="132" height="44" rx="10" fill="${INK}"/>
-<text x="${PAD + 66}" y="${PAD + 23}" font-size="26" fill="#fff" text-anchor="middle" dominant-baseline="central">城市制霸</text>
-<text id="title" x="${PAD - 4}" y="${PAD + 150}" font-size="92">${esc(prov.short)}制霸</text>
-<text id="stats" x="${PAD}" y="${PAD + 222}" font-size="38" fill="${MUTED}"><tspan fill="${INK}" font-size="46">${t.visited}</tspan> / ${t.total} 城 · ${t.score} 分 · 点亮 <tspan fill="${INK}" font-size="46">${pct}%</tspan></text>`;
+<rect id="tag-bg" x="${PAD}" y="${PAD}" width="132" height="44" rx="10" fill="${INK}"/>
+<text id="tag" x="${PAD + 66}" y="${PAD + 23}" font-size="26" fill="#fff" text-anchor="middle" dominant-baseline="central">${esc(t('城市制霸'))}</text>
+<text id="title" x="${PAD - 4}" y="${PAD + 150}" font-size="92">${esc(t('{0}制霸', prov.short))}</text>
+<text id="stats" x="${PAD}" y="${PAD + 222}" font-size="38" fill="${MUTED}">${t('{0} / {1} 城 · {2} 分 · 点亮 {3}', big(sum.visited), sum.total, sum.score, big(`${pct}%`))}</text>`;
 
   // 竖排长方形印章：全 / 制 / 霸（全省点亮时显示，位置在渲染后按标题宽度确定）
   const stamp = full ? `
 <g id="stamp">
   <rect x="${-STAMP.w / 2}" y="${-STAMP.h / 2}" width="${STAMP.w}" height="${STAMP.h}" rx="12" fill="#FF7E7E" stroke="${INK}" stroke-width="6"/>
   <rect x="${-STAMP.w / 2 + 9}" y="${-STAMP.h / 2 + 9}" width="${STAMP.w - 18}" height="${STAMP.h - 18}" rx="6" fill="none" stroke="${INK}" stroke-width="2.5" stroke-dasharray="6 7"/>
-  ${['全', '制', '霸'].map((c, i) => `<text y="${(i - 1) * 52}" font-size="48" text-anchor="middle" dominant-baseline="central">${c}</text>`).join('')}
+  ${STAMP_TEXT.lines.map((c, i, a) => `<text y="${(i - (a.length - 1) / 2) * STAMP_TEXT.gap}" font-size="${STAMP_TEXT.size}"${STAMP_TEXT.attrs ?? ''} text-anchor="middle" dominant-baseline="central">${esc(c)}</text>`).join('')}
 </g>` : '';
 
   // 海南：三沙在海南岛地图范围之外，右下角放南海诸岛插图
@@ -119,8 +128,8 @@ const buildSvg = (code, levels, fine) => {
   </svg></g>
   <rect width="${BW}" height="${BH}" rx="14" fill="none" stroke="${INK}" stroke-width="3"/>
   <rect x="${BW / 2 - 36}" y="${BH * 0.52}" width="72" height="34" rx="8" fill="${c}" stroke="${INK}" stroke-width="2.5"/>
-  <text x="${BW / 2}" y="${BH * 0.52 + 17}" font-size="24" text-anchor="middle" dominant-baseline="central">三沙</text>
-  <text x="${BW - 10}" y="${BH - 10}" font-size="16" text-anchor="end" fill="${MUTED}">南海诸岛</text>
+  <text x="${BW / 2}" y="${BH * 0.52 + 17}" font-size="24" text-anchor="middle" dominant-baseline="central">${esc(unitByCode.get(SANSHA).short)}</text>
+  <text x="${BW - 10}" y="${BH - 10}" font-size="16" text-anchor="end" fill="${MUTED}">${esc(t('南海诸岛'))}</text>
 </g>`;
   }
 
@@ -129,7 +138,7 @@ const buildSvg = (code, levels, fine) => {
   const legend = levelsShown.map((l, i) => `
 <g transform="translate(${PAD + i * LW} ${MAP.y + MAP.h + 58})">
   <rect width="34" height="34" rx="8" fill="${l.color}" stroke="${INK}" stroke-width="3"/>
-  <text x="46" y="18" font-size="30" dominant-baseline="central">${esc(l.name)} ${t.counts[l.value]}</text>
+  <text class="fit" data-max="${LW - 56}" x="46" y="18" font-size="30" dominant-baseline="central">${esc(l.name)} ${sum.counts[l.value]}</text>
 </g>`).join('');
 
   // 文字默认颜色写在根元素上（作为可继承的默认值）；写进 CSS 会压过各元素自己的 fill（如黑底白字的标签）
@@ -158,10 +167,15 @@ const finalize = svgText => {
     const svg = host.firstElementChild;
     const q = id => svg.querySelector(`#${id}`);
     const stamp = q('stamp');
-    if (stamp) {
-      const right = id => { const b = q(id).getBBox(); return b.x + b.width; };
-      const cx = Math.max(right('title'), right('stats')) + STAMP.w / 2 + 36;
-      stamp.setAttribute('transform', `translate(${cx} ${PAD + 130}) rotate(-8)`);
+    // 外文版文字长短不一：放不下的缩小字号，标签底色随文字加宽（中文版都放得下，不受影响）
+    for (const el of svg.querySelectorAll('.fit')) {
+      const w = el.getBBox().width, max = +el.dataset.max;
+      if (w > max) el.setAttribute('font-size', parseFloat(el.getAttribute('font-size')) * max / w);
+    }
+    const tag = q('tag').getBBox().width + 36;
+    if (tag > 132) {
+      q('tag-bg').setAttribute('width', tag);
+      q('tag').setAttribute('x', PAD + tag / 2);
     }
     const mini = q('mini-svg');
     const b = mini.getBBox();
@@ -170,6 +184,19 @@ const finalize = svgText => {
     const w = MINI_H * (b.width + pad * 2) / (b.height + pad * 2);
     mini.setAttribute('width', w);
     q('mini').setAttribute('transform', `translate(${W - PAD - w} ${PAD - 8})`);
+    // 标题与统计行不能伸进右侧的小图（外文省名可能很长）：留出印章的位置后仍放不下就缩小（中文版都放得下）
+    const limit = W - PAD - w - 24 - (stamp ? STAMP.w + 36 : 0);
+    for (const id of ['title', 'stats']) {
+      const el = q(id), r = el.getBBox();
+      if (r.x + r.width <= limit) continue;
+      const k = (limit - r.x) / r.width;
+      for (const n of [el, ...el.querySelectorAll('tspan')]) n.setAttribute('font-size', parseFloat(n.getAttribute('font-size')) * k);
+    }
+    if (stamp) {
+      const right = id => { const r = q(id).getBBox(); return r.x + r.width; };
+      const cx = Math.max(right('title'), right('stats')) + STAMP.w / 2 + 36;
+      stamp.setAttribute('transform', `translate(${cx} ${PAD + 130}) rotate(-8)`);
+    }
     return svg.outerHTML;
   } finally {
     host.remove();
@@ -179,7 +206,7 @@ const finalize = svgText => {
 export const exportProvinceImage = async (code, levels) => {
   const fine = await loadFine();
   const prov = provinceByCode.get(code);
-  await document.fonts.load(`92px 'CityEx Sans'`, `${prov.short}制霸全`);
+  await document.fonts.load(`92px '${FAMILY}'`, t('{0}制霸', prov.short) + STAMP_TEXT.lines.join(''));
   const text = finalize(buildSvg(code, levels, fine));
-  return rasterize(text, W, H, SCALE, `城市制霸-${prov.short}.png`);
+  return rasterize(text, W, H, SCALE, t('城市制霸-{0}.png', prov.short));
 };

@@ -28,6 +28,12 @@
   </script>
   <!-- 分享预览（微信、QQ、微博、Telegram、X 等读取；图片须为完整网址） -->
   <link rel="canonical" href="https://china.loveyou.moe/">
+  <!-- 其他语言版本（见 i18n/）：每个版本的页面都列出全部语言 -->
+  <link rel="alternate" hreflang="zh-Hans" href="https://china.loveyou.moe/">
+  <link rel="alternate" hreflang="en" href="https://china.loveyou.moe/en/">
+  <link rel="alternate" hreflang="ja" href="https://china.loveyou.moe/ja/">
+  <link rel="alternate" hreflang="ko" href="https://china.loveyou.moe/ko/">
+  <link rel="alternate" hreflang="x-default" href="https://china.loveyou.moe/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="城市制霸">
   <meta property="og:url" content="https://china.loveyou.moe/">
@@ -62,6 +68,10 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
       <input type="search" role="combobox" aria-expanded="false" aria-controls="locator" aria-autocomplete="list" placeholder="搜索城市、省份或拼音" aria-label="搜索城市或省份" autocomplete="off" enterkeyhint="go">
     </div>
+    <!-- 语言切换：菜单是普通链接（src/lang-switch.js 只负责开合与带上当前网址的 hash） -->
+    <button id="lang" class="btn icon-btn" type="button" aria-label="语言 Language" title="语言 Language" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M3.6 12h16.8M12 3.4c-2.5 2.4-3.7 5.3-3.7 8.6s1.2 6.2 3.7 8.6c2.5-2.4 3.7-5.3 3.7-8.6S14.5 5.8 12 3.4z"/></svg>
+    </button>
     <a id="help" class="btn icon-btn" href="about.html" aria-label="使用说明" title="使用说明">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 8.4a4.4 4.4 0 1 1 6.3 4c-1.1.5-1.9 1.4-1.9 2.6v.8" stroke-width="2.6"/><circle class="dot" cx="12" cy="19.6" r="1.6"/></svg>
     </a>
@@ -79,6 +89,8 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3.5 21 10.5 13 17.5V13.6c-5 0-8.1 2-10 6.4.5-7.5 4-11.6 10-12.1z"/></svg>
     </button>
   </header>
+
+  <div id="lang-menu" class="lang-menu" hidden><a href="./" hreflang="zh-Hans" lang="zh-Hans" aria-current="page">简体中文</a><a href="en/" hreflang="en" lang="en">English</a><a href="ja/" hreflang="ja" lang="ja">日本語</a><a href="ko/" hreflang="ko" lang="ko">한국어</a></div>
 
   <div id="locator" hidden>
     <div class="locator-body"></div>

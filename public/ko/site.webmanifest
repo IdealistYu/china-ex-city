@@ -1,0 +1,25 @@
+{
+  "name": "중국 도시 레벨",
+  "short_name": "도시 레벨",
+  "description": "가 본 중국 도시를 칠해 나만의 여행 지도를 만들어 보세요",
+  "lang": "ko",
+  "start_url": "/ko/",
+  "display": "standalone",
+  "background_color": "#f3efe6",
+  "theme_color": "#f3efe6",
+  "icons": [
+    { "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    { "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    { "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "scope": "/ko/"
+}

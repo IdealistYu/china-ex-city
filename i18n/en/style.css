@@ -1,0 +1,34 @@
+/* 英文版样式：字体与英文排版微调。只在英文页面加载，中文版不受影响 */
+@import '../foreign.css';
+
+
+/* Barlow Semi Condensed 子集（改名 CityEx EN，见 scripts/build-locale-fonts.mjs）。
+   斜体半窄体：与中文版得意黑的斜体气质一致，长地名也省空间 */
+@font-face {
+  font-family: 'CityEx EN';
+  src: url('./fonts/cityex-en.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'CityEx EN';
+  src: url('./fonts/cityex-en-bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+/* 字体下载完成前的替身：系统无衬线体压窄到与 Barlow Semi Condensed 字宽相近，换字体时不重新折行 */
+@font-face {
+  font-family: 'CityEx EN Fallback';
+  src: local('Arial'), local('Helvetica'), local('Roboto');
+  size-adjust: 88%;
+  ascent-override: 100%;
+}
+
+:root {
+  --font: 'CityEx EN', 'CityEx EN Fallback', 'Arial Narrow', Arial, sans-serif;
+  --font-name: 'CityEx EN', var(--font-system);
+}
+
+/* 英文单词不能在任意位置断开 */
+body { overflow-wrap: break-word; }
+.crumb-root { letter-spacing: 0; }
