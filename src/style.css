@@ -632,11 +632,11 @@ html:not([data-mode="view"]) :is(#view-head, #view-ach, #view-cta) { display: no
   margin: 0 2px; color: var(--visits-color); font-size: 15px; font-weight: bold; font-variant-numeric: tabular-nums;
 }
 /* 里程表：每位数字一列 0～9（重复三遍），从第一遍的 0 滚到第三遍的目标数字；个位最先停，高位依次延后。
-   列盒子隐藏溢出，浏览器以盒子底边对齐基线；下移一个字体下沉量（0.23em），数字基线才与文字基线重合（下端对齐）。
-   列宽至少 1ch（当前字体「0」的字宽）：中文 / 英文字体数字约 0.5em，0.54em 够用；日文 BIZ UDPゴシック数字宽 0.76em、
-   韩文 Gothic A1 宽 0.586em，固定 0.54em 会把每位数字的右半边裁掉 */
-.odo { display: inline-block; height: 1.2em; line-height: 1.2em; overflow: hidden; vertical-align: -.23em; }
-.odo-col { display: flex; flex-direction: column; width: max(.54em, 1ch); text-align: center; white-space: normal; word-break: break-all; line-height: 1.2em;
+   每位里放一个隐形的「0」（.odo-ph）撑出宽度与基线，滚动列绝对定位叠在上面、行高相同，数字自然落在文字基线上。
+   不写死下移量与列宽：中日韩英字体的下沉量（0.12～0.3em）与数字宽度（0.5～0.76em）各不相同，写死只适合一种字体 */
+.odo { position: relative; display: inline-block; line-height: 1.2em; clip-path: inset(0); } /* 用 clip-path 裁剪而非 overflow：overflow 不为 visible 的行内块以底边为基线，隐形「0」就不起作用了 */
+.odo-ph { visibility: hidden; }
+.odo-col { position: absolute; top: 0; left: 0; right: 0; display: flex; flex-direction: column; text-align: center; white-space: normal; word-break: break-all; line-height: 1.2em;
   transform: translateY(0); transition: transform calc(1.1s + var(--i) * .18s) cubic-bezier(.2, .7, .15, 1); }
 .visits b.done .odo-col { transform: translateY(calc((20 + var(--d)) * -1.2em)); }
 .visits b.wait { opacity: .55; } /* 数字到达前 / 请求失败时的占位符 */

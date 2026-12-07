@@ -107,9 +107,23 @@ export const buildMap = (svg, { withLabels = true } = {}) => {
   el('path', { class: 'line-country', d: data.inset.country }, clipped);
   el('path', { class: 'jd', d: data.inset.jd }, clipped);
   el('rect', { class: 'inset-frame', ...box }, inset);
-  el('text', { class: 'inset-title', x: bx + bw - 7, y: by + bh - 7 }, inset).textContent = t('南海诸岛');
+  // 每行单独一个 text（不用 tspan）：导出全国图时文字由 canvas 重画，只认 text 自己的坐标
+  insetTitleLines().forEach((line, i, a) => {
+    el('text', { class: 'inset-title', x: bx + bw - 7, y: by + bh - 7 - (a.length - 1 - i) * 13 }, inset).textContent = line;
+  });
 
   return svg;
+};
+
+// 插图标题「南海诸岛」放在右下角：英文 South China Sea Islands 太长，一行会压到九段线和岛礁上，
+// 在最靠近中间的空格处折成两行（中日文没有空格、韩文较短，仍是一行）
+export const insetTitleLines = () => {
+  const text = t('南海诸岛');
+  if (text.length <= 12) return [text];
+  const spaces = [...text.matchAll(/ /g)].map(m => m.index);
+  if (!spaces.length) return [text];
+  const at = spaces.reduce((a, b) => Math.abs(b - text.length / 2) < Math.abs(a - text.length / 2) ? b : a);
+  return [text.slice(0, at), text.slice(at + 1)];
 };
 
 // 三沙卡片（海南省视图用）：南海插图的内容，三沙按等级上色，周边陆地淡色

@@ -1,6 +1,6 @@
 // 单省导出图：1080×1440（3:4 竖图），标题"XX制霸"、点亮率、带城市名的地图、全制霸印章、竖版全国位置小图
 import { LEVELS, tally } from './levels.js';
-import { units as allUnits, unitByCode, provinceByCode, unitsOf, loadFine } from './map.js';
+import { units as allUnits, unitByCode, provinceByCode, unitsOf, loadFine, insetTitleLines } from './map.js';
 import mapData from './map-data.json';
 import { rasterize, FONT, FAMILY } from './export.js';
 import { esc } from './dom.js';
@@ -129,7 +129,8 @@ const buildSvg = (code, levels, fine) => {
   <rect width="${BW}" height="${BH}" rx="14" fill="none" stroke="${INK}" stroke-width="3"/>
   <rect x="${BW / 2 - 36}" y="${BH * 0.52}" width="72" height="34" rx="8" fill="${c}" stroke="${INK}" stroke-width="2.5"/>
   <text x="${BW / 2}" y="${BH * 0.52 + 17}" font-size="24" text-anchor="middle" dominant-baseline="central">${esc(unitByCode.get(SANSHA).short)}</text>
-  <text x="${BW - 10}" y="${BH - 10}" font-size="16" text-anchor="end" fill="${MUTED}">${esc(t('南海诸岛'))}</text>
+  ${insetTitleLines().map((line, i, a) => /* 每行单独一个 text：导出时文字由 canvas 重画，同一 text 里的 tspan 会连成一行 */
+    `<text x="${BW - 10}" y="${BH - 10 - (a.length - 1 - i) * 18}" font-size="16" text-anchor="end" fill="${MUTED}">${esc(line)}</text>`).join('')}
 </g>`;
   }
 
