@@ -186,6 +186,7 @@ export default {
   '没有读到轨迹点': 'No track points found',
   '压缩包损坏或格式不支持': 'The archive is damaged or not supported',
   '压缩包里没有世界迷雾的数据': 'No Fog of World data in this archive',
+  '网站刚更新过，请刷新页面后重试': 'The site was just updated. Please reload the page and try again.',
   '读取失败：{0}': 'Couldn’t read the file: {0}',
   '正在读取…': 'Reading…',
   '正在读取 {0}…': 'Reading {0}…',
