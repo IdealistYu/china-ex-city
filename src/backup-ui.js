@@ -51,6 +51,8 @@ const mergeText = mergeBtn.textContent;
 let pending = null; // 待导入：{ levels: () => {代码: 等级}, done: 成功提示（或返回提示的函数）, ms: 提示显示多久 }
 let track = null;
 const loadTrack = () => import('./track-ui.js').then(m => (track = m));
+// 按需加载的代码取不到（多半是网站刚更新、旧页面去取已不存在的旧文件）
+const loadFailed = () => showError(t('网站刚更新过，请刷新页面后重试'));
 
 const step = name => {
   importDialog.dataset.step = name;
@@ -86,7 +88,7 @@ const openImport = () => {
   setHelp(false);
   importDialog.returnValue = '';
   if (!importDialog.open) importDialog.showModal();
-  loadTrack(); // 预先加载，选完文件马上能开始分析
+  loadTrack().catch(() => {}); // 预先加载，选完文件马上能开始分析（失败时等选了文件再提示）
 };
 
 $('#import-data').addEventListener('click', openImport);
@@ -103,7 +105,11 @@ helpBtn.addEventListener('click', async () => {
   const open = helpEl.hidden;
   if (open) {
     helpScroll = importDialog.scrollTop;
-    (await loadTrack()).renderHelp(helpEl);
+    try {
+      (await loadTrack()).renderHelp(helpEl);
+    } catch {
+      return loadFailed();
+    }
   }
   setHelp(open);
   importDialog.scrollTop = open ? 0 : helpScroll;
@@ -150,7 +156,12 @@ const handleFiles = async files => {
     return importBackup(files[0]);
   }
   pending = null;
-  (await loadTrack()).start(files, {
+  try {
+    await loadTrack();
+  } catch {
+    return loadFailed();
+  }
+  track.start(files, {
     dialog: importDialog,
     step,
     error: showError,

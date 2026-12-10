@@ -43,11 +43,14 @@ const fmtHour = h => `${String(h % 24).padStart(2, '0')}:00`;
 let worker = null, workerReady = null;
 const getWorker = () => {
   if (!worker) {
-    worker = new Worker(new URL('./track/worker.js', import.meta.url), { type: 'module' });
-    workerReady = loadFine().then(fine => worker.postMessage({ type: 'init', fine: { proj: fine.proj, units: fine.units } }));
+    const w = worker = new Worker(new URL('./track/worker.js', import.meta.url), { type: 'module' });
+    workerReady = loadFine().then(fine => w.postMessage({ type: 'init', fine: { proj: fine.proj, units: fine.units } }));
   }
   return worker;
 };
+// 线程脚本或地图数据没能加载（多半是网站刚更新、旧页面去取已不存在的旧文件）：标上 stale，提示刷新页面
+const stale = () => Object.assign(new Error('stale'), { stale: true });
+const failText = err => (err?.stale ? t('网站刚更新过，请刷新页面后重试') : t('读取失败：{0}', err?.message ?? err));
 const call = (msg, onProgress) => new Promise((resolve, reject) => {
   const w = getWorker();
   w.onmessage = ({ data }) => {
@@ -55,8 +58,16 @@ const call = (msg, onProgress) => new Promise((resolve, reject) => {
     else if (data.type === 'result') resolve(data);
     else reject(new Error(data.message));
   };
-  w.onerror = e => { e.preventDefault(); reject(new Error(e.message || 'worker')); };
-  workerReady.then(() => w.postMessage(msg));
+  // 线程里未捕获的错误带 message；脚本加载失败的是不带 message 的普通 Event。出错的线程丢掉，下次重新建
+  w.onerror = e => {
+    e.preventDefault();
+    if (worker === w) { w.terminate(); worker = null; }
+    reject(e.message ? new Error(e.message) : stale());
+  };
+  workerReady.then(() => w.postMessage(msg), () => {
+    if (worker === w) { w.terminate(); worker = null; }
+    reject(stale());
+  });
 });
 
 // ---------- 状态 ----------
@@ -136,7 +147,7 @@ export const start = async (files, handlers) => {
   } catch (err) {
     if (my === job) {
       stopWaiting();
-      ui.error(t('读取失败：{0}', err.message));
+      ui.error(failText(err));
     }
   }
 };
@@ -165,7 +176,7 @@ const reanalyze = () => {
       analyzedWith = { ...params };
       refresh();
     } catch (err) {
-      if (my === job) ui.error(t('读取失败：{0}', err.message));
+      if (my === job) ui.error(failText(err));
     } finally {
       root.classList.remove('working');
       root.removeAttribute('aria-busy');
