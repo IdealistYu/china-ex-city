@@ -107,6 +107,172 @@ dialog textarea {
 }
 dialog .actions { display: flex; justify-content: flex-end; gap: 8px; }
 
+/* ============ 导入（src/backup-ui.js、src/track-ui.js） ============ */
+#import-dialog { width: min(460px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+#import-dialog::-webkit-scrollbar { display: none; } /* 不显示滚动条（滚轮、触摸照常滚动） */
+/* 说明展开时单独占一页：下面的步骤和按钮先收起 */
+#import-dialog.help-open :is(.imp-step, .imp-error, .actions button:not([value="cancel"])) { display: none !important; }
+#import-dialog[data-step="preview"] { width: min(600px, calc(100vw - 32px)); }
+.imp-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.imp-head h2 { margin: 0; }
+/* 小问号：本站如何处理你的数据 */
+.imp-help-toggle {
+  flex: none; width: 26px; height: 26px; padding: 0; border: 2px solid var(--ink); border-radius: 50%;
+  background: #fff; font-size: 14px; font-weight: bold; line-height: 1;
+}
+.imp-help-toggle[aria-expanded="true"] { background: var(--ink); color: #fff; }
+.imp-help { margin-bottom: 12px; padding: 10px 12px; border-radius: 8px; background: var(--soft); font-size: 13px; line-height: 1.6; color: var(--muted); }
+.imp-help h3 { margin: 0 0 4px; font-size: 14px; color: var(--ink); }
+.imp-help h4 { margin: 8px 0 2px; font-size: 13px; color: var(--ink); }
+.imp-help p { margin: 0; font-size: 13px; }
+.imp-help ul { margin: 0; padding-left: 18px; }
+.imp-help .help-levels { padding: 0; list-style: none; }
+.imp-help .help-levels li { display: flex; align-items: baseline; gap: 6px; }
+.imp-help .help-levels i { flex: none; width: 10px; height: 10px; border: 1.5px solid var(--ink); border-radius: 3px; background: var(--c); }
+.imp-help .help-levels b { flex: none; color: var(--ink); }
+.imp-help .help-note { margin-top: 8px; font-size: 12px; }
+.help-close { display: block; margin: 10px auto 0; padding: 4px 14px; border: 1.5px solid var(--ink); border-radius: 6px; background: #fff; font-size: 13px; }
+/* 「调参数」图标 */
+.i-tune { flex: none; width: 1.15em; height: 1.15em; fill: #fff; stroke: currentColor; stroke-width: 2; stroke-linecap: round; vertical-align: -.2em; }
+/* 说明里提到「自定义参数」的地方：和入口长得一样 */
+.adv-ref {
+  display: inline-flex; align-items: center; gap: 3px; margin: 0 2px; padding: 0 6px;
+  border: 1.5px solid var(--ink); border-radius: 5px; background: #fff; font: inherit; color: var(--ink); white-space: nowrap; vertical-align: baseline;
+}
+button.adv-ref { cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+/* 拖入框：整块可点，选择文件 */
+.drop {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 26px 16px 22px; border: 2px dashed var(--line-city-active); border-radius: 10px;
+  background: var(--soft); text-align: center; cursor: pointer; transition: border-color .15s, background-color .15s;
+}
+.drop input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.drop:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+.drop:focus-within:not(:has(:focus-visible)) { outline: none; }
+.drop.over { border-color: var(--ink); background: #fff; }
+.drop svg { width: 30px; height: 30px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.drop b { font-size: 16px; }
+.drop .formats { font-size: 12px; color: var(--muted); }
+.drop .formats i { margin: 0 6px; font-style: normal; opacity: .6; }
+@media (hover: hover) { .drop:hover { border-color: var(--ink); background: #fff; } }
+#import-dialog .imp-note { margin: 8px 0 0; font-size: 12px; color: var(--muted); text-align: center; }
+#import-dialog .imp-error { margin: 10px 0 0; color: var(--danger); font-size: 13px; white-space: pre-line; }
+/* 分析中 */
+#import-dialog .busy-text { margin: 4px 0 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#import-dialog .bar { height: 12px; margin-bottom: 14px; border: 2px solid var(--ink); border-radius: 6px; overflow: hidden; background: #fff; }
+#import-dialog .bar i { display: block; height: 100%; width: 0; background: var(--l3); transition: width .2s; }
+/* 各步骤显示哪些按钮：选文件、分析中只有「取消」；本机没有标记时只有「导入」，不用选合并还是替换 */
+#import-dialog:is([data-step="pick"], [data-step="busy"]) :is(.modes, .actions button:not([value="cancel"])),
+#import-dialog.empty :is(.modes, .actions button[value="replace"]) { display: none; }
+#import-dialog .modes { margin-top: 12px; }
+#import-dialog[data-step="preview"] .actions { position: sticky; bottom: -16px; margin: 0 -18px -16px; padding: 10px 18px 16px; background: #fff; border-top: 1.5px dashed var(--divider); }
+/* 分段按钮（同成就页的筛选） */
+.seg { display: inline-flex; border: 2px solid var(--ink); border-radius: 8px; overflow: hidden; background: #fff; }
+.seg button { padding: 3px 12px; border: 0; background: none; font-size: 13px; }
+.seg button + button { border-left: 2px solid var(--ink); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.seg.pv-stay button[aria-pressed="true"] { background: var(--c); color: var(--ink); font-weight: bold; }
+/* 预览 */
+.pv-sum { margin-bottom: 2px !important; }
+#import-dialog :is(.pv-skip, .pv-desc) { margin: 0; font-size: 12px; color: var(--muted); }
+#import-dialog .pv-warn { margin: 4px 0 0; font-size: 12px; color: var(--danger); white-space: pre-line; }
+#import-dialog .pv-busy { display: none; margin: 0; font-size: 12px; color: var(--muted); }
+.working .pv-busy { display: block; }
+.working :is(.pv-list, .pv-tiers) { opacity: .45; pointer-events: none; }
+.pv-rules { display: flex; flex-direction: column; gap: 8px; margin: 10px 0 12px; padding: 10px 12px; border-radius: 8px; background: var(--soft); }
+.pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.pv-label { font-size: 13px; color: var(--muted); }
+.pv-custom { padding: 1px 8px; border: 1.5px dashed var(--ink); border-radius: 5px; font-size: 12px; }
+.pv-adv summary {
+  display: flex; align-items: center; gap: 6px; width: fit-content; padding: 3px 10px 3px 8px; list-style: none;
+  border: 1.5px solid var(--ink); border-radius: 6px; background: #fff; font-size: 13px; font-weight: bold; cursor: pointer;
+}
+.pv-adv summary::-webkit-details-marker { display: none; }
+.pv-adv summary::after { content: ''; width: 6px; height: 6px; margin-left: 2px; border: solid var(--ink); border-width: 0 1.6px 1.6px 0; transform: translateY(-2px) rotate(45deg); transition: transform .15s; }
+.pv-adv[open] summary::after { transform: translateY(1px) rotate(-135deg); }
+.pv-adv[open] summary { background: var(--ink); color: #fff; }
+.pv-adv[open] summary::after { border-color: #fff; }
+.pv-adv[open] summary .i-tune { fill: var(--ink); }
+.pv-adv summary.flash { animation: adv-flash 1.2s ease-out; }
+@keyframes adv-flash { 0%, 40% { box-shadow: 0 0 0 4px var(--accent); } 100% { box-shadow: 0 0 0 0 transparent; } }
+@media (prefers-reduced-motion: reduce) { .pv-adv summary.flash { animation: none; outline: 3px solid var(--accent); } }
+.pv-adv fieldset { margin: 8px 0 0; padding: 8px 0 0; border: 0; border-top: 1.5px dashed var(--divider); min-width: 0; }
+.pv-adv legend { float: left; width: 100%; margin-bottom: 4px; padding: 0; font-size: 13px; font-weight: bold; } /* 浮动：标题放进虚线框内，而不是压在线上 */
+.pv-adv legend ~ * { clear: both; }
+.pv-adv legend small { margin-left: 8px; font-weight: normal; font-size: 12px; color: var(--muted); }
+/* 三列：说明 | 输入框 | 单位，输入框和单位上下对齐 */
+.adv-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 6px 6px; }
+.adv-field { display: contents; font-size: 13px; }
+.adv-field > span:first-child { font-size: 13px; }
+.adv-field > span:first-child small { display: block; font-size: 11px; color: var(--muted); }
+.adv-in, .adv-range { display: inline-flex; justify-self: end; align-items: center; gap: 5px; color: var(--muted); white-space: nowrap; font-size: 13px; }
+.adv-u { min-width: 2.6em; font-size: 13px; font-style: normal; color: var(--muted); white-space: nowrap; }
+.adv-grid .adv-check { grid-column: 1 / -1; }
+.pv-adv :is(input[type="number"], select) {
+  padding: 3px 6px; border: 1.5px solid var(--ink); border-radius: 5px; background: #fff; font: inherit; font-size: 13px; color: var(--ink);
+}
+.pv-adv input[type="number"] { width: 76px; text-align: right; }
+@media (max-width: 480px) { .pv-adv input[type="number"] { width: 62px; } .adv-u { min-width: 2em; } }
+.pv-adv select[data-key="coord"] { max-width: 210px; }
+.adv-check { display: flex; align-items: center; gap: 6px; padding: 3px 0; font-size: 13px; }
+.adv-check input { width: 16px; height: 16px; margin: 0; accent-color: var(--ink); }
+/* 与标准档不同的参数：标题前一个红点 */
+:is(.adv-field, .adv-check).changed > :first-child::before {
+  content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: var(--accent); vertical-align: middle;
+}
+.adv-check.changed > :first-child::before { display: none; }
+.adv-check.changed::before { content: ''; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.adv-foot { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.adv-foot .btn, .adv-import .btn { padding: 3px 10px; font-size: 13px; }
+.adv-import { margin-top: 8px; }
+.adv-import textarea { margin-bottom: 6px !important; }
+.adv-import-error { color: var(--danger); font-size: 12px !important; }
+.pv-tiers { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; padding: 0; list-style: none; font-size: 13px; }
+.pv-tiers button { display: flex; align-items: center; gap: 5px; padding: 2px 9px 2px 6px; border: 1.5px solid var(--divider); border-radius: 14px; background: #fff; font-size: 13px; color: var(--ink); cursor: pointer; }
+.pv-tiers button:disabled { cursor: default; opacity: .5; }
+.pv-tiers button[aria-pressed="true"] { border-color: var(--ink); background: var(--c); font-weight: bold; box-shadow: 1px 2px 0 var(--shadow); }
+.pv-tiers i { width: 12px; height: 12px; border: 1.5px solid var(--ink); border-radius: 3px; background: var(--c); }
+.pv-tiers .off i { background: repeating-linear-gradient(135deg, #fff 0 2px, var(--divider) 2px 3.5px); }
+.pv-tiers b { margin-left: 1px; }
+.pv-empty { margin: 10px 0 0 !important; font-size: 13px; color: var(--muted); text-align: center; }
+.pv-list { margin: 0; padding: 0; list-style: none; border-top: 1.5px dashed var(--divider); }
+.pv-list li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--dim-line); }
+.pv-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; min-width: 0; }
+.pv-name b { font-size: 14px; }
+.pv-name em { padding: 0 5px; border: 1px solid var(--ink); border-radius: 4px; font-size: 11px; font-style: normal; }
+.pv-name small { flex-basis: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: var(--muted); }
+.pv-list li.off b { color: var(--muted); text-decoration: line-through; }
+.pv-list li[hidden] { display: none; }
+/* 等级按钮 + 自己画的菜单（系统下拉框的选项在部分系统上全是同一个底色） */
+.pv-lv {
+  flex: none; min-width: 72px; padding: 3px 22px 3px 9px; text-align: left;
+  border: 1.5px solid var(--ink); border-radius: 5px; font: inherit; font-size: 13px; color: var(--ink); cursor: pointer;
+  background: var(--c) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23222' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 7px center / 9px;
+}
+.pv-lv[aria-expanded="true"] { box-shadow: 1px 2px 0 var(--shadow); }
+.pv-list li.off .pv-lv { background-color: #fff; border-style: dashed; }
+.pv-menu {
+  position: fixed; z-index: 5; width: 120px; overflow: hidden;
+  background: #fff; border: 2px solid var(--ink); border-radius: 8px; box-shadow: 3px 4px 0 var(--shadow);
+}
+.pv-menu[hidden] { display: none; }
+.pv-menu button { display: block; width: 100%; padding: 6px 10px 6px 14px; border: 0; background: var(--c); font-size: 13px; text-align: left; color: var(--ink); }
+.pv-menu button + button { border-top: 1px solid rgba(0, 0, 0, .12); }
+.pv-menu button.off { background: repeating-linear-gradient(135deg, #fff 0 4px, #f2f2f2 4px 8px); color: var(--muted); }
+.pv-menu button.current { font-weight: bold; box-shadow: inset 4px 0 0 var(--ink); }
+.pv-menu button:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
+@media (hover: hover) { .pv-menu button:hover, .pv-tiers button:not(:disabled):hover { filter: brightness(.95); } }
+@media (pointer: coarse) {
+  .pv-lv { min-height: 34px; min-width: 84px; }
+  .pv-menu { width: 150px; }
+  .pv-menu button { padding: 11px 12px 11px 16px; font-size: 15px; }
+  .pv-tiers button { padding: 5px 11px 5px 8px; }
+}
+.pv-again { margin-top: 10px; padding: 0; border: 0; background: none; font-size: 13px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 700px) {
+  #import-dialog { margin: max(16px, calc(env(safe-area-inset-top) + 8px)) auto auto; }
+}
+
 /* 提示条 */
 #toast {
   position: fixed; z-index: 30; left: 50%; bottom: max(24px, env(safe-area-inset-bottom));
@@ -505,7 +671,7 @@ dialog[open], dialog[open]::backdrop { animation: fade-in .18s ease-out; }
 
 /* 触屏：加大点击区域（接近 44px 的建议尺寸）；输入框至少 16px，否则 iOS 聚焦时会放大整个页面 */
 @media (pointer: coarse) {
-  .search input, dialog textarea { font-size: 16px; }
+  .search input, dialog textarea, #import-dialog :is(input, select) { font-size: 16px; }
   #picker { width: 150px; }
   #picker .options button { padding: 10px; }
   #brush button, #city-list button { padding: 6px 11px; }
