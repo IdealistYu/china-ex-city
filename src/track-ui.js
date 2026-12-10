@@ -73,6 +73,7 @@ let tier = null;        // 只看某一档（点等级统计切换），null 为
 // 关闭导入框、重新选文件时：停掉后台线程，释放读进内存的轨迹
 export const cancel = () => {
   job++;
+  stopWaiting();
   worker?.terminate();
   worker = null;
   result = null;
@@ -94,12 +95,24 @@ const fileError = f => ({
   'fwss-empty': t('压缩包里没有世界迷雾的数据'),
 }[f.error] ?? t('读取失败：{0}', f.detail || f.error));
 
+// 进度条延迟出现：小文件一般不到这么久就分析完，直接进预览，不让进度条一闪而过
+const BUSY_DELAY = 400;
+let busyTimer = 0;
+const stopWaiting = () => {
+  clearTimeout(busyTimer);
+  ui?.dialog.classList.remove('waiting');
+  ui?.dialog.removeAttribute('aria-busy');
+};
+
 export const start = async (files, handlers) => {
   cancel();
   ui = handlers;
   const my = job;
   overrides = new Map();
-  ui.step('busy');
+  // 等待期间留在选文件这一步，只把指针换成「处理中」
+  ui.dialog.classList.add('waiting');
+  ui.dialog.setAttribute('aria-busy', 'true');
+  busyTimer = setTimeout(() => { if (my === job) ui.step('busy'); }, BUSY_DELAY);
   const text = ui.dialog.querySelector('.busy-text'), bar = ui.dialog.querySelector('.bar i');
   const show = (msg, r) => { text.textContent = msg; bar.style.width = `${Math.round(r * 100)}%`; };
   show(t('正在读取…'), 0);
@@ -110,6 +123,7 @@ export const start = async (files, handlers) => {
       else show(t('正在分析…'), 0.85 + d.ratio * 0.15);
     });
     if (my !== job) return;
+    stopWaiting();
     analyzedWith = { ...params };
     result = res;
     if (!res.cities.length) {
@@ -120,7 +134,10 @@ export const start = async (files, handlers) => {
     ui.step('preview');
     ui.ready(finalLevels, () => t('已导入 {0} 个城市', Object.keys(finalLevels()).length));
   } catch (err) {
-    if (my === job) ui.error(t('读取失败：{0}', err.message));
+    if (my === job) {
+      stopWaiting();
+      ui.error(t('读取失败：{0}', err.message));
+    }
   }
 };
 

@@ -109,7 +109,8 @@ dialog .actions { display: flex; justify-content: flex-end; gap: 8px; }
 
 /* ============ 导入（src/backup-ui.js、src/track-ui.js） ============ */
 #import-dialog { width: min(460px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
-#import-dialog::-webkit-scrollbar { display: none; } /* 不显示滚动条（滚轮、触摸照常滚动） */
+#import-dialog::-webkit-scrollbar { display: none; }
+#import-dialog.waiting, #import-dialog.waiting * { cursor: progress; } /* 刚选完文件、进度条还没出现时 */ /* 不显示滚动条（滚轮、触摸照常滚动） */
 /* 说明展开时单独占一页：下面的步骤和按钮先收起 */
 #import-dialog.help-open :is(.imp-step, .imp-error, .actions button:not([value="cancel"])) { display: none !important; }
 #import-dialog[data-step="preview"] { width: min(600px, calc(100vw - 32px)); }

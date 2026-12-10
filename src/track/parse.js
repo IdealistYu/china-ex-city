@@ -374,7 +374,7 @@ export const parseCsv = async (file, pts, onBytes) => {
     const lines = (carry + text).split(/\r?\n/);
     carry = lines.pop();
     if (!schema) {
-      sample.push(...lines);
+      for (const l of lines) sample.push(l); // 一块有十几万行：不能用 push(...lines)，参数太多会栈溢出
       if (sample.length >= 60) decide();
       continue;
     }
