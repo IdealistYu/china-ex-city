@@ -55,6 +55,14 @@
       },
       {
         "@type": "Question",
+        "name": "ほかのサイトやアプリから移動履歴を取り込めますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "はい。統計パネルの「インポート」から、GPX、KML、FIT、CSV などの軌跡ファイル、Google マップのタイムライン、Fog of World の書き出しを選ぶと、宿泊と滞在の時間から都市ごとのレベルを自動で判定します。取り込む前に 1 都市ずつ変更できます。ファイルはブラウザの中だけで読み込んで計算し、アップロードしません。保存するのは都市とレベルだけで、軌跡は保存しません。"
+        }
+      },
+      {
+        "@type": "Question",
         "name": "スマホでアプリのように使えますか？",
         "acceptedAnswer": {
           "@type": "Answer",
@@ -120,11 +128,46 @@
     img.pay-code { width: 180px; border-width: 2px; border-radius: 10px; box-shadow: 3px 4px 0 rgba(0,0,0,.12); margin: 12px 0; }
     footer { margin-top: 48px; padding-top: 16px; border-top: 1.5px dashed var(--line); color: var(--muted); font-size: 14px; }
     footer a, main a { color: var(--ink); }
+    /* 浮动目录：宽屏固定在正文左侧，跟着滚动高亮当前小节；窄屏收进右下角的「目录」按钮 */
+    html { scroll-padding-top: 16px; }
+    @media (prefers-reduced-motion: no-preference) { html.smooth { scroll-behavior: smooth; } } /* 页面加载完才开：带 #锚点 打开时直接到位，不慢慢滚 */
+    .toc {
+      position: fixed; z-index: 20; box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
+      padding: 12px 10px 12px 12px; background: var(--card); border: 2px solid var(--ink); border-radius: 12px; box-shadow: 3px 4px 0 rgba(0,0,0,.12);
+      font-size: 14px; line-height: 1.45;
+    }
+    .toc::-webkit-scrollbar { display: none; }
+    .toc-title { margin: 0 0 6px; font-weight: 700; font-size: 15px; }
+    .toc ul { margin: 0; padding: 0; list-style: none; }
+    .toc li { margin: 0; }
+    .toc a { display: block; padding: 4px 8px; border-radius: 6px; color: var(--muted); text-decoration: none; }
+    .toc a:hover { color: var(--ink); background: var(--bg); }
+    .toc a.on { color: var(--ink); font-weight: 700; background: var(--bg); box-shadow: inset 3px 0 0 var(--ink); }
+    .toc .toc-h2 { margin-top: 8px; padding-top: 8px; border-top: 1.5px dashed var(--line); }
+    .toc .toc-h2 > a { color: var(--ink); font-weight: 700; }
+    .toc .toc-h2 ul a { padding-left: 16px; }
+    .toc-btn {
+      position: fixed; z-index: 21; right: max(16px, calc(env(safe-area-inset-right) + 12px)); bottom: max(16px, calc(env(safe-area-inset-bottom) + 12px));
+      display: none; align-items: center; gap: 6px; padding: 9px 14px; border: 2px solid var(--ink); border-radius: 22px;
+      background: var(--card); color: var(--ink); font: inherit; font-size: 15px; font-weight: 700; line-height: 1; cursor: pointer; box-shadow: 3px 4px 0 rgba(0,0,0,.14);
+    }
+    .toc-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+    .toc-btn[aria-expanded="true"] { background: var(--ink); color: #fff; }
+    @media (min-width: 1260px) {
+      .toc { top: 32px; right: calc(50% + 400px); width: 210px; max-height: calc(100vh - 64px); }
+    }
+    @media (max-width: 1259px) {
+      .js .toc-btn { display: inline-flex; }
+      .toc { display: none; right: max(16px, calc(env(safe-area-inset-right) + 12px)); bottom: calc(max(16px, calc(env(safe-area-inset-bottom) + 12px)) + 52px); width: min(280px, calc(100vw - 32px)); max-height: min(70vh, 560px); }
+      .toc-open .toc { display: block; }
+      footer { padding-bottom: 56px; } /* 别让按钮挡住页脚最后一行 */
+    }
+    @media print { .toc, .toc-btn { display: none !important; } }
   </style>
 </head>
 <body>
 <main>
-  <header>
+  <header id="top">
     <a class="brand" href="./">中国制覇レベル</a>
     <a class="cta" href="./">さっそく塗ってみる →</a>
   </header>
@@ -134,9 +177,9 @@
 
   <img fetchpriority="high" src="/ja/og.jpg" srcset="/ja/images/og-720w.jpg 720w, /ja/og.jpg 1200w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" alt="中国制覇レベル：行った都市を塗った中国地図の例" width="1200" height="630">
 
-  <h2>使い方</h2>
+  <h2 id="usage">使い方</h2>
 
-  <h3>都市をマークする</h3>
+  <h3 id="mark">都市をマークする</h3>
   <ol>
     <li><strong>省を選ぶ</strong>：全国地図で省をタップすると、その省が拡大されてすべての都市が表示されます。</li>
     <li><strong>都市をマークする</strong>：都市をタップして、どれくらい行ったかを選びます。</li>
@@ -144,7 +187,7 @@
   </ol>
   <p>都市が見つからないときは、上の検索欄に都市名を入力すればすぐに移動できます（例：「深圳」「ハルビン」「広東」）。中国語の簡体字やピンインでも検索できます。</p>
 
-  <h3>レベルの決まり方</h3>
+  <h3 id="levels">レベルの決まり方</h3>
   <p>都市ごとに 5 段階のレベルがあり、それぞれ色と点数が決まっています：</p>
   <table>
     <thead><tr><th>レベル</th><th>意味</th><th>点数</th></tr></thead>
@@ -158,7 +201,18 @@
   </table>
   <p>全都市の点数の合計があなたのレベルです。レベル、行った都市の数、段階ごとの都市数はマークするたびに自動で更新され、省ごとに何都市を塗ったかも表示されます。理論上の最高は 370 × 5 = レベル 1850。ただし満点を取るには全都市に住む必要があるので、まずは 370 歳まで生きるところから。</p>
 
-  <h3>画像を保存する</h3>
+  <h3 id="import">移動履歴をインポートする</h3>
+  <p>ほかのサイトやアプリに移動の記録があるなら、そのまま取り込めます。統計パネルの「インポート」から、スマホや腕時計、運動・位置記録アプリが書き出したファイルを選ぶかドラッグしてください。各都市で泊まった夜の数や滞在時間から、レベルを自動で判定します。対応ファイル：</p>
+  <ul>
+    <li><strong>軌跡ファイル</strong>：GPX、KML / KMZ、TCX、FIT、GeoJSON、NMEA、IGC、位置記録アプリの CSV</li>
+    <li><strong>Google マップのタイムライン</strong>：スマホから書き出した Timeline.json、または Google Takeout のロケーション履歴</li>
+    <li><strong>Fog of World</strong>：書き出したスナップショット（.fwss）や Sync フォルダ</li>
+    <li>圧縮ファイル（.zip、.gz）もそのまま読み込め、複数のファイルをまとめて選べます</li>
+  </ul>
+  <p>取り込む前にプレビューが表示されます。判定基準を「ゆるめ」「標準」「厳しめ」から選んだり、都市ごとにレベルを変えたりしてから、今のマークと「統合」するか「上書き」するかを選びます。</p>
+  <p>もっと細かく調整したいときは、プレビューの「詳細設定」<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h8M16 6h4M4 12h2M10 12h10M4 18h10M18 18h2"/><circle cx="14" cy="6" r="2" fill="#fff"/><circle cx="8" cy="12" r="2" fill="#fff"/><circle cx="16" cy="18" r="2" fill="#fff"/></svg></span>を開いてください。何泊で「住居」「宿泊」とするか、どれだけ滞在すれば数えるか、夜の時間帯、飛行機の中や誤差の大きい点の除外、座標系（中国の地図用の GCJ-02 や百度の座標）、タイムゾーンなどを変えられます。設定は次回のインポートでもそのまま使われます。インポート画面右上の「?」で、判定ルールの詳細を確認できます。</p>
+
+  <h3 id="save-image">画像を保存する</h3>
   <p>右上の保存ボタン<span class="ico dark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19h14"/></svg></span>を押すと、いま見ている画面に応じて画像を作ります：</p>
   <div class="shots">
     <figure>
@@ -172,15 +226,15 @@
   </div>
   <p>画像は PNG ファイルとしてダウンロードされ、プレビューも表示されます。アプリ内ブラウザなどでダウンロードできない場合は、プレビューを長押しして写真に保存してください。</p>
 
-  <h3>友だちにシェアする</h3>
+  <h3 id="share">友だちにシェアする</h3>
   <p>右上のシェアボタン<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 3.5 21 10.5 13 17.5V13.6c-5 0-8.1 2-10 6.4.5-7.5 4-11.6 10-12.1z"/></svg></span>を押し、ニックネームを入れて（任意）リンクをコピーして送りましょう。友だちはリンクを開くとあなたの制覇マップと実績を見られます（見るだけで、友だち自身のデータは変わりません）。ワンタップで自分のマップも作れます。リンクはシェアした時点の記録なので、あとで塗った都市を見せるには新しいリンクを送ってください。</p>
 
-  <h3>実績を集める</h3>
+  <h3 id="achievements">実績を集める</h3>
   <p>右上のトロフィーボタン<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 14v4M8 20h8"/></svg></span>で実績ページが開きます。足あと・省・訪れ方・地理・レベルの 5 種類、全 33 個の実績があり、「百都市踏破」「省都コンプリート」「最果て紀行（東西南北の果ての都市を訪れる）」などをブロンズ・シルバー・ゴールド・レジェンドの 4 段階のカードで表示します。マークに応じて自動で解除され、新しいカードには NEW が付きます。カードをタップすると大きく表示できます。</p>
 
-  <h2>よくある質問</h2>
+  <h2 id="faq">よくある質問</h2>
 
-  <h3>370 都市はどう数えていますか？</h3>
+  <h3 id="cities">370 都市はどう数えていますか？</h3>
   <p>ここでいう「都市」は<strong>地級行政区</strong>と、それと同じく 1 つの「地域」として扱う単位のことで、中国の行政区画に基づいて合計 370 あります：</p>
   <table>
     <thead><tr><th>種類</th><th>数</th><th>説明</th></tr></thead>
@@ -198,10 +252,13 @@
   <p>県級市は別に数えません。昆山は蘇州、義烏は金華に属するので、所属する地級市をマークしてください。直轄市も区には分けず、北京のどの区に行っても「北京に行った」になります。</p>
   <p>都市の一覧は中国の行政区画にもとづいていますが、名前は日本語でなじみのある表記にしています（例：チベット、内モンゴル、ハルビン）。中国語の簡体字やピンインでも検索できます。</p>
 
-  <h3>データはどこに保存されますか？</h3>
+  <h3 id="data">データはどこに保存されますか？</h3>
   <p>あなたのブラウザにだけ保存され、サーバーには送信されません。端末を変える前やブラウザのデータを消す前に、統計パネルの「エクスポート」で JSON ファイルに保存し、新しい端末で「インポート」すれば復元できます。言語版をまたいでも使えます。</p>
 
-  <h3>スマホでアプリのように使えますか？</h3>
+  <h3 id="import-apps">ほかのサイトやアプリから移動履歴を取り込めますか？</h3>
+  <p>はい。統計パネルの「インポート」から、GPX、KML、FIT、CSV などの軌跡ファイル、Google マップのタイムライン、Fog of World の書き出しを選ぶと、宿泊と滞在の時間から都市ごとのレベルを自動で判定します。取り込む前に 1 都市ずつ変更できます。ファイルはブラウザの中だけで読み込んで計算し、アップロードしません。保存するのは都市とレベルだけで、軌跡は保存しません。</p>
+
+  <h3 id="app">スマホでアプリのように使えますか？</h3>
   <p>ホーム画面に追加すれば、アイコンから全画面で開けてアプリのように使えます：</p>
   <ul>
     <li><strong>iPhone / iPad</strong>：Safari でサイトを開き、共有ボタンから「ホーム画面に追加」を選びます。</li>
@@ -209,10 +266,10 @@
   </ul>
   <p>注意：iPhone ではホーム画面から開いたサイトと Safari のサイトで<strong>データが共有されません</strong>。Safari ですでにマークしている場合は、Safari で「エクスポート」してから、ホーム画面のほうで「インポート」してください。</p>
 
-  <h3>登録や料金は必要ですか？</h3>
+  <h3 id="free">登録や料金は必要ですか？</h3>
   <p>いいえ。中国制覇レベルは完全無料で、登録も不要です。</p>
 
-  <h3>バグを見つけた・要望がある</h3>
+  <h3 id="feedback">バグを見つけた・要望がある</h3>
   <p><a href="https://github.com/IdealistYu/china-ex-city/issues">GitHub</a> で issue を作成するか、<a href="mailto:info@loveyou.moe">info@loveyou.moe</a> までメールしてください。</p>
 
   <p><a class="cta" href="./">さっそく塗ってみる →</a></p>
@@ -222,5 +279,58 @@
     <p>itorr/china-ex にインスパイアされました。地図の境界データは Alibaba DataV GeoAtlas、行政区画はデータ取得時点のものです。</p>
   </footer>
 </main>
+<nav class="toc" id="toc" aria-label="目次">
+    <p class="toc-title">目次</p>
+    <ul>
+      <li><a href="#top">ページの先頭へ</a></li>
+      <li class="toc-h2"><a href="#usage">使い方</a><ul><li><a href="#mark">都市をマーク</a></li><li><a href="#levels">レベル</a></li><li><a href="#import">移動履歴のインポート</a></li><li><a href="#save-image">画像を保存</a></li><li><a href="#share">シェア</a></li><li><a href="#achievements">実績</a></li></ul></li>
+      <li class="toc-h2"><a href="#faq">よくある質問</a><ul><li><a href="#cities">370 都市の数え方</a></li><li><a href="#data">データの保存先</a></li><li><a href="#import-apps">アプリから取り込む</a></li><li><a href="#app">アプリのように使う</a></li><li><a href="#free">登録・料金</a></li><li><a href="#feedback">不具合・要望</a></li></ul></li>
+    </ul>
+  </nav>
+  <button type="button" class="toc-btn" aria-controls="toc" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>目次</button>
+<script>
+  // 浮动目录：窄屏点按钮展开 / 收起；滚动时高亮当前小节
+  (() => {
+    document.documentElement.classList.add('js');
+    const nav = document.querySelector('.toc'), btn = document.querySelector('.toc-btn');
+    const links = [...nav.querySelectorAll('a[href^="#"]')];
+    const targets = links.map(a => document.getElementById(a.hash.slice(1))).filter(Boolean);
+    const isOpen = () => document.body.classList.contains('toc-open');
+    const setOpen = open => { document.body.classList.toggle('toc-open', open); btn.setAttribute('aria-expanded', String(open)); };
+    btn.addEventListener('click', () => setOpen(!isOpen()));
+    nav.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('click', e => { if (isOpen() && !nav.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) { setOpen(false); btn.focus(); } });
+    const mark = id => {
+      for (const a of links) {
+        const on = a.hash === '#' + id;
+        a.classList.toggle('on', on);
+        if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+      }
+    };
+    // 点目录（或带 #锚点 打开）后锁定高亮点到的那一节：短小节跳过去时，下一节的标题也在判定线以内，
+    // 按位置算会高亮错。用户自己滚动（滚轮、触摸、键盘）时再解锁，按位置判断
+    let locked = null, ticking = false;
+    const update = () => {
+      ticking = false;
+      if (locked) return mark(locked);
+      const line = innerHeight * 0.3;
+      let cur = null;
+      for (const t of targets) if (t.getBoundingClientRect().top <= line) cur = t;
+      mark(cur ? cur.id : '');
+    };
+    const lock = id => { locked = id && document.getElementById(id) ? id : null; update(); };
+    const unlock = () => { if (locked) { locked = null; update(); } };
+    nav.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a) lock(a.hash.slice(1)); });
+    addEventListener('hashchange', () => lock(decodeURIComponent(location.hash.slice(1))));
+    for (const type of ['wheel', 'touchstart']) addEventListener(type, unlock, { passive: true });
+    addEventListener('keydown', e => { if (/^(Arrow(Up|Down)|Page(Up|Down)|Home|End| )$/.test(e.key)) unlock(); });
+    addEventListener('mousedown', e => { if (e.clientX >= document.documentElement.clientWidth) unlock(); }); // 拖滚动条
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    if (location.hash) lock(decodeURIComponent(location.hash.slice(1))); else update();
+    addEventListener('load', () => requestAnimationFrame(() => document.documentElement.classList.add('smooth')));
+  })();
+</script>
+
 </body>
 </html>

@@ -69,6 +69,16 @@ Your friends open the link in **view mode**: they see your map, Lv, level counts
   </tr>
 </table>
 
+### Import your travel history
+
+If your travels are already recorded in another website or app, tap “Import” in the stats panel and choose or drop the exported files. Each city’s level is worked out from how many nights and how long you spent there:
+
+- Track files: GPX, KML / KMZ, TCX, FIT, GeoJSON, NMEA, IGC, and CSV from location-logging apps
+- Google Maps Timeline (Timeline.json from your phone, or Location History from Google Takeout) and Fog of World (.fwss snapshots or the Sync folder)
+- Archives (.zip, .gz) and several files at once
+
+You get a preview first: switch between Relaxed / Standard / Strict rules, change any city’s level, tune thresholds and the coordinate system under “Custom settings”, then merge or replace. Tracks are processed only in your browser and never uploaded; only cities and levels are saved.
+
 ### Your data stays with you
 
 Your marks are saved only in your own browser and never uploaded. Before switching devices or clearing browser data, export a JSON backup, then import it to restore. All four language versions share the same data, links and backups.

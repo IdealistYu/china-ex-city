@@ -127,9 +127,8 @@
       <div class="backup">
         <span>数据只保存在本浏览器</span>
         <button id="export-data" type="button" title="导出为 JSON 文件，可在本地编辑后再导入">导出</button>
-        <button id="import-data" type="button" title="从 JSON 文件导入">导入</button>
+        <button id="import-data" type="button" title="导入备份，或从足迹轨迹自动识别">导入</button>
         <button id="clear-data" type="button" title="清空全部标记">清空</button>
-        <input id="import-file" type="file" accept=".json,application/json,text/plain" hidden>
       </div>
       <!-- 独立访客数（src/visits.js）：随首屏显示，数字先放占位符，数据到了再滚出数字 -->
       <div class="panel-foot">
@@ -198,12 +197,33 @@
     </form>
   </dialog>
 
-  <!-- 导入：本机已有数据时选择合并或替换 -->
-  <dialog id="import-dialog" aria-labelledby="import-title">
+  <!-- 导入（src/backup-ui.js）：选文件（pick）→ 足迹分析中（busy）→ 备份确认（confirm）或足迹预览（preview，src/track-ui.js）→ 合并 / 替换 -->
+  <dialog id="import-dialog" aria-labelledby="import-title" data-step="pick">
     <form method="dialog">
-      <h2 id="import-title">导入数据</h2>
-      <p class="summary"></p>
-      <p class="skipped" hidden></p>
+      <div class="imp-head">
+        <h2 id="import-title">导入数据</h2>
+        <button type="button" class="imp-help-toggle" aria-expanded="false" aria-controls="imp-help" title="本站如何处理你的数据">?</button>
+      </div>
+      <div id="imp-help" class="imp-help" hidden></div>
+      <div class="imp-step" data-step="pick">
+        <label class="drop">
+          <input id="import-file" type="file" multiple accept=".json,.gpx,.kml,.kmz,.tcx,.fit,.geojson,.csv,.tsv,.txt,.nmea,.igc,.rec,.xml,.fwss,.zip,.gz,application/json,application/gpx+xml,application/vnd.google-earth.kml+xml,application/vnd.google-earth.kmz,application/geo+json,application/xml,text/xml,text/csv,text/tab-separated-values,text/plain,application/zip,application/gzip">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 14v4.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V14"/></svg>
+          <b>拖入文件，或点击选择</b>
+          <span class="formats">本站备份 .json<i>·</i>轨迹 GPX / KML / FIT / CSV 等<i>·</i>Google 时间轴<i>·</i>世界迷雾</span>
+        </label>
+        <p class="imp-note">文件只在你的浏览器里处理，不会上传</p>
+        <p class="imp-error" role="alert" hidden></p>
+      </div>
+      <div class="imp-step" data-step="busy" hidden>
+        <p class="busy-text" role="status"></p>
+        <div class="bar"><i></i></div>
+      </div>
+      <div class="imp-step" data-step="confirm" hidden>
+        <p class="summary"></p>
+        <p class="skipped" hidden></p>
+      </div>
+      <div class="imp-step" data-step="preview" hidden></div>
       <ul class="modes">
         <li><b>合并</b>保留现有标记，同一城市取较高的等级</li>
         <li><b>替换</b>清空现有标记，只保留文件里的</li>
@@ -211,7 +231,7 @@
       <div class="actions">
         <button value="cancel" class="btn">取消</button>
         <button value="replace" class="btn">替换</button>
-        <button value="merge" class="btn primary" autofocus>合并</button>
+        <button value="merge" class="btn primary">合并</button>
       </div>
     </form>
   </dialog>
