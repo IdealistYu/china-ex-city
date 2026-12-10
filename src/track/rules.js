@@ -101,7 +101,7 @@ export const classify = (scheme, cities, p) => {
   const out = new Map();
   for (const c of cities) {
     const nights = c.nights.filter(h => h >= p.nightHours).length;
-    const stay = c.days.length ? Math.max(...c.days) : 0;
+    const stay = c.days.reduce((m, d) => Math.max(m, d), 0); // 不用 Math.max(...)：数组很长时会栈溢出
     let level = 0, why = null;
     const set = (lv, w) => { if (lv > level) { level = lv; why = w; } };
     // 有时间的轨迹
