@@ -41,7 +41,7 @@ const provincesLit = codes => ctx => codes.filter(p => ctx.litProvinces.has(p)).
 const DEFS = [
   // 足迹：去过的城市数
   { id: 'c1', cat: 'count', tier: 'bronze', name: t('迈出第一步'), desc: t('点亮第一座城市'), goal: 1, of: c => c.visited },
-  { id: 'c10', cat: 'count', tier: 'bronze', name: t('小有足迹'), desc: t('去过 10 座城市'), goal: 10, of: c => c.visited },
+  { id: 'c10', cat: 'count', tier: 'bronze', name: t('初出茅庐'), desc: t('去过 10 座城市'), goal: 10, of: c => c.visited },
   { id: 'c30', cat: 'count', tier: 'silver', name: t('走南闯北'), desc: t('去过 30 座城市'), goal: 30, of: c => c.visited },
   { id: 'c50', cat: 'count', tier: 'silver', name: t('见多识广'), desc: t('去过 50 座城市'), goal: 50, of: c => c.visited },
   { id: 'c100', cat: 'count', tier: 'gold', name: t('百城之旅'), desc: t('去过 100 座城市'), goal: 100, of: c => c.visited },
@@ -62,7 +62,7 @@ const DEFS = [
   { id: 'l5b', cat: 'level', tier: 'silver', name: t('四海为家'), desc: t('在 3 座城市居住过'), goal: 3, of: c => c.counts[5] },
   { id: 'l4', cat: 'level', tier: 'silver', name: t('候鸟'), desc: t('在 5 座城市短居过'), goal: 5, of: c => c.counts[4] },
   { id: 'l3a', cat: 'level', tier: 'silver', name: t('旅行家'), desc: t('游玩过 30 座城市'), goal: 30, of: c => c.counts[3] },
-  { id: 'l3b', cat: 'level', tier: 'gold', name: t('职业游客'), desc: t('游玩过 100 座城市'), goal: 100, of: c => c.counts[3] },
+  { id: 'l3b', cat: 'level', tier: 'gold', name: t('徐霞客'), desc: t('游玩过 100 座城市'), goal: 100, of: c => c.counts[3] },
   { id: 'l2', cat: 'level', tier: 'silver', name: t('空中飞人'), desc: t('出差去过 20 座城市'), goal: 20, of: c => c.counts[2] },
   { id: 'l1', cat: 'level', tier: 'silver', name: t('匆匆过客'), desc: t('路过 30 座城市'), goal: 30, of: c => c.counts[1] },
 
@@ -70,8 +70,8 @@ const DEFS = [
   { id: 'g-muni', cat: 'geo', tier: 'silver', name: t('直辖市巡礼'), desc: t('去过北京、天津、上海、重庆'), goal: 4, of: count(MUNICIPALITIES) },
   { id: 'g-hmt', cat: 'geo', tier: 'gold', name: t('港澳台之旅'), desc: t('去过香港、澳门、台湾'), goal: 3, of: count(HMT) },
   { id: 'g-cap10', cat: 'geo', tier: 'bronze', name: t('省会打卡'), desc: t('去过 10 个省会城市'), goal: 10, of: count(CAPITALS) },
-  { id: 'g-cap', cat: 'geo', tier: 'gold', name: t('省会全收集'), desc: t('去过全部 27 个省会城市'), goal: 27, of: count(CAPITALS) },
-  { id: 'g-ext', cat: 'geo', tier: 'gold', name: t('东西南北'), desc: t('去过四极所在的城市：佳木斯、克孜勒苏、三沙、大兴安岭'), goal: 4, of: count(EXTREMES) },
+  { id: 'g-cap', cat: 'geo', tier: 'gold', name: t('代天巡狩'), desc: t('去过全部 27 个省会城市'), goal: 27, of: count(CAPITALS) },
+  { id: 'g-ext', cat: 'geo', tier: 'gold', name: t('八荒四极'), desc: t('去过四极所在的城市：佳木斯、克孜勒苏、三沙、大兴安岭'), goal: 4, of: count(EXTREMES) },
   { id: 'g-region', cat: 'geo', tier: 'silver', name: t('大区巡游'), desc: t('华北、东北、华东、中南、西南、西北、港澳台各去过至少一座城市'), goal: REGIONS.length,
     of: c => REGIONS.filter(r => [...c.litProvinces].some(p => r.includes(p[0]))).length },
   { id: 'g-nw', cat: 'geo', tier: 'silver', name: t('丝绸之路'), desc: t('西北五省区（陕、甘、宁、青、新）都留下足迹'), goal: 5, of: provincesLit(NORTHWEST) },
