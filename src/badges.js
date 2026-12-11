@@ -23,6 +23,7 @@ const DISCS = {
   count: ['#a8d4ff', '#5b9ee6'],
   province: ['#ffb4a6', '#e3665a'],
   geo: ['#a2e8cb', '#3fae88'],
+  nature: ['#9fe3e8', '#2a9aa6'],
   score: ['#dbc0ff', '#9a6ee6'],
   l5: ['#ffa3a3', '#e45d5d'],
   l4: ['#ffcfa6', '#ee914a'],
@@ -38,8 +39,17 @@ export const BADGE_DEFS = `<svg width="0" height="0" style="position:absolute" a
 ${Object.entries(RIMS).map(([k, c]) => linear(`bdg-rim-${k}`, c)).join('')}
 ${Object.entries(DISCS).map(([k, [a, b]]) => radial(`bdg-disc-${k}`, a, b)).join('')}
 ${linear('bdg-rainbow', RIMS.legend, 1, 0)}
+<linearGradient id="bdg-bevel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
+<clipPath id="bdg-half"><rect x="0" y="0" width="50" height="100"/></clipPath>
 <linearGradient id="bdg-gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
 </defs></svg>`;
+
+// 底盘的放射光：16 道光束（奖章的光芒感）
+const RAYS = Array.from({ length: 16 }, (_, i) => {
+  const a0 = (i * 22.5 - 4.5) * Math.PI / 180, a1 = (i * 22.5 + 4.5) * Math.PI / 180;
+  const p = a => `${(50 + 38 * Math.cos(a)).toFixed(1)} ${(50 + 38 * Math.sin(a)).toFixed(1)}`;
+  return `M50 50L${p(a0)}L${p(a1)}z`;
+}).join('');
 
 // ---------- 图案用的小工具 ----------
 const star = (cx, cy, r, fill = YELLOW, inner = 0.45) => {
@@ -58,6 +68,14 @@ const laurel = side => Array.from({ length: 5 }, (_, i) => {
   const a = deg * Math.PI / 180, x = (50 + 23 * Math.cos(a)).toFixed(1), y = (46 + 23 * Math.sin(a)).toFixed(1);
   return `<ellipse cx="${x}" cy="${y}" rx="3.2" ry="6.2" fill="${GREEN}" transform="rotate(${deg} ${x} ${y})"/>`;
 }).join('');
+// 云朵（中心在 x, y）
+const cloud = (x, y, s, fill = '#fff') => `<path transform="translate(${x} ${y}) scale(${s})" d="M-13 7a6 6 0 0 1 1-12a9 9 0 0 1 16-3a7 7 0 0 1 11 6a5 5 0 0 1-1 9z" fill="${fill}"/>`;
+// 底部水面：从 x0 到 x1 的波浪，下沿到 bottom
+const water = (y, bottom, x0 = 18, x1 = 82) => {
+  let d = `M${x0} ${y}`;
+  for (let x = x0, i = 0; x + 15 <= x1; x += 15, i++) d += `c5 ${i % 2 ? 3 : -3} 10 ${i % 2 ? 3 : -3} 15 0`;
+  return `<path d="${d}L${x1} ${y}V${bottom}H${x0}z" fill="${BLUE}"/>`;
+};
 const road = d => `<path d="${d}" fill="none" stroke="${INK}" stroke-width="12.5"/><path d="${d}" fill="none" stroke="#fff" stroke-width="8"/><path d="${d}" fill="none" stroke="${YELLOW}" stroke-width="1.8" stroke-dasharray="3 3"/>`;
 const pie = n => {
   const colors = [RED, ORANGE, YELLOW, GREEN, BLUE, '#d7a8ff', '#fff'];
@@ -78,16 +96,16 @@ const PICS = {
   // 足迹
   c1: `<g transform="rotate(-14 40 50)"><ellipse cx="40" cy="53" rx="6.2" ry="9.5"/><circle cx="34.8" cy="40" r="2.3"/><circle cx="39.6" cy="38.3" r="2.3"/><circle cx="44.2" cy="39.4" r="2.1"/></g>
 <g transform="rotate(14 60 36)"><ellipse cx="60" cy="38" rx="6.2" ry="9.5"/><circle cx="54.8" cy="25" r="2.3"/><circle cx="59.6" cy="23.3" r="2.3"/><circle cx="64.2" cy="24.4" r="2.1"/></g>`,
-  c10: `<path d="M42 31a8 8 0 0 1 16 0" fill="none"/><rect x="33" y="30" width="34" height="36" rx="9"/><path d="M33 43h34" fill="none"/><rect x="41" y="49" width="18" height="11" rx="3" fill="${YELLOW}"/><path d="M50 49v4" fill="none"/>`,
+  c10: `<path d="M30 66V46h40v20z"/><path d="M45 66V56a5 5 0 0 1 10 0v10z" fill="${ORANGE}"/><rect x="58" y="51" width="7" height="6" fill="${BLUE}" stroke-width="1.6"/><path d="M23 48L50 25l27 23q-3.4 3-6.8 0q-3.4 3-6.8 0q-3.4 3-6.8 0q-3.4 3-6.8 0q-3.4 3-6.8 0q-3.4 3-6.8 0q-3.4 3-6.8 0q-3.4 3-6.8 0z" fill="${YELLOW}"/><path d="M40 34l-5 10M50 30v15M60 34l5 10" fill="none" stroke-width="1.6"/>`,
   c30: `<rect x="47.5" y="23" width="5" height="44" rx="1.5"/><path d="M30 27h28l6 5.5-6 5.5H30z" fill="${RED}"/><path d="M70 42H42l-6 5.5 6 5.5h28z" fill="${BLUE}"/>`,
   c50: `<rect x="30" y="27" width="14" height="14" rx="3"/><rect x="56" y="27" width="14" height="14" rx="3"/><rect x="43" y="32" width="14" height="7" rx="2"/><circle cx="37" cy="50" r="11.5"/><circle cx="63" cy="50" r="11.5"/><circle cx="37" cy="50" r="6" fill="${BLUE}"/><circle cx="63" cy="50" r="6" fill="${BLUE}"/><circle cx="34.5" cy="47.5" r="1.6" fill="#fff" stroke="none"/><circle cx="60.5" cy="47.5" r="1.6" fill="#fff" stroke="none"/>`,
-  c100: `<g transform="rotate(38 50 44)"><path d="M50 18c3 0 4.6 3 4.6 7.5v11l17 9.5v5.5l-17-4.3v10.3l5.3 4v4.2l-9.9-2.2-9.9 2.2v-4.2l5.3-4V52.2l-17 4.3V51l17-9.5v-11C45.4 21 47 18 50 18z"/></g><path d="M22 60c6 2 12 2 18-1" fill="none" stroke-dasharray="3 3"/>`,
+  c100: `${cloud(30, 56, .75)}${cloud(72, 30, .6)}<g transform="rotate(38 50 44)"><path d="M50 18c3 0 4.6 3 4.6 7.5v11l17 9.5v5.5l-17-4.3v10.3l5.3 4v4.2l-9.9-2.2-9.9 2.2v-4.2l5.3-4V52.2l-17 4.3V51l17-9.5v-11C45.4 21 47 18 50 18z"/><path d="M47.5 26h5" fill="none" stroke="${BLUE}" stroke-width="3"/></g>`,
   c200: `${road('M30 66C42 54 34 46 46 38s18-9 24-17')}<path d="M56 30l6-10 6 10z" fill="${GREEN}"/><circle cx="30" cy="30" r="5" fill="${YELLOW}"/>`,
   c300: `<path d="M42 30v-5h16v5" fill="none"/><rect x="26" y="30" width="48" height="35" rx="6"/><circle cx="38" cy="43" r="5.5" fill="${RED}"/><rect x="48" y="37" width="15" height="9" rx="2" fill="${BLUE}" transform="rotate(10 55.5 41.5)"/><circle cx="60" cy="55" r="4.5" fill="${GREEN}"/>${star(41, 56, 5.5)}`,
   c370: CHINA('url(#bdg-rainbow)'),
   // 省份
-  p10: `<path d="M26 54v-7l7-11h27l9 11h5v7z"/><path d="M36 38.5h10v8.5H31z M49.5 38.5h9.5l6.5 8.5h-16z" fill="${BLUE}"/><circle cx="37" cy="56" r="6"/><circle cx="63" cy="56" r="6"/><circle cx="37" cy="56" r="2.2" fill="${INK}"/><circle cx="63" cy="56" r="2.2" fill="${INK}"/>`,
-  p20: `<circle cx="66" cy="28" r="6" fill="${YELLOW}"/><path d="M24 66l17-28 8 11 9-17 18 34z"/><path d="M36.5 45.2l4.5-7.2 4 5.6-3.4 2.8zM53.3 40.8l4.7-8.8 5 9.4-4.8-1.9z" fill="${BLUE}"/>`,
+  p10: `<path d="M18 62h32v4H18z" fill="${GREEN}"/><path d="M50 62h32v4H50z" fill="${YELLOW}"/><path d="M50 22v44" fill="none" stroke-dasharray="3 3"/><g transform="translate(0 2)"><path d="M26 54v-7l7-11h27l9 11h5v7z" fill="${RED}"/><path d="M36 38.5h10v8.5H31z M49.5 38.5h9.5l6.5 8.5h-16z" fill="${BLUE}"/><circle cx="37" cy="56" r="6"/><circle cx="63" cy="56" r="6"/><circle cx="37" cy="56" r="2.2" fill="${INK}"/><circle cx="63" cy="56" r="2.2" fill="${INK}"/></g>`,
+  p20: `${CHINA('#fff')}<g clip-path="url(#bdg-half)">${CHINA(RED)}</g><path d="M50 22v42" fill="none" stroke-dasharray="2.5 2.5" stroke-width="1.6"/>`,
   p34: CHINA('#fff', pin(40, 44, 0.62) + pin(60, 36, 0.62, BLUE) + pin(56, 56, 0.62, YELLOW) + pin(30, 34, 0.62, GREEN)),
   f1: `<path d="M22 66c8-11 18-15 28-15s20 4 28 15z" fill="${GREEN}"/><path d="M47 52V21" fill="none"/><path d="M47 22h20l-5.5 6.5L67 35H47z" fill="${RED}"/>`,
   f5: `<path d="M27 58l-3.5-25 14 11 12.5-17 12.5 17 14-11L73 58z" fill="${YELLOW}"/><rect x="27" y="57" width="46" height="8" rx="2" fill="${YELLOW}"/><circle cx="50" cy="47" r="3.5" fill="${RED}"/><circle cx="37" cy="50" r="2.5" fill="${BLUE}"/><circle cx="63" cy="50" r="2.5" fill="${BLUE}"/>`,
@@ -97,15 +115,14 @@ const PICS = {
   l5b: `${house(32, 52, 1)}${house(68, 52, 1, BLUE)}${house(50, 36, 1.15, YELLOW)}`,
   l4: `${bird(40, 44, 1.25)}${bird(62, 30, 0.95)}${bird(64, 54, 0.75)}<path d="M24 62c10-6 20-8 32-6" fill="none" stroke-dasharray="3 3"/>`,
   l3a: `<path d="M38 34l4-6.5h16l4 6.5" /><rect x="25" y="34" width="50" height="31" rx="6"/><circle cx="50" cy="49.5" r="11" fill="${BLUE}"/><circle cx="50" cy="49.5" r="5" fill="#fff"/><rect x="63" y="38" width="7" height="4.5" rx="1" fill="${YELLOW}"/>`,
-  l3b: `<path d="M25 30l17-5 16 5 17-5v36l-17 5-16-5-17 5z"/><path d="M42 25v36M58 30v36" fill="none"/><path d="M31 53c7-11 14 3 21-8s10-5 15-11" fill="none" stroke="${RED}" stroke-dasharray="3 2.5"/><path d="M63.5 29.5l5 5m0-5l-5 5" fill="none" stroke="${RED}"/>`,
-  l2: `<path d="M42 34v-5a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v5" fill="none"/><rect x="25" y="34" width="50" height="31" rx="5"/><path d="M25 47h50" fill="none"/><rect x="45.5" y="43.5" width="9" height="8" rx="1.5" fill="${YELLOW}"/>`,
+  l3b: `<path d="M28 66L70 20" fill="none" stroke="${INK}" stroke-width="6"/><path d="M28 66L70 20" fill="none" stroke="${ORANGE}" stroke-width="2.6"/><circle cx="33" cy="52" r="3.6" fill="${YELLOW}"/><circle cx="33" cy="58.5" r="5" fill="${YELLOW}"/><path d="M33 48.4l3-3.4" fill="none" stroke-width="1.6"/><path d="M22 45L50 27l28 18c-8 3-18 4.5-28 4.5S30 48 22 45z" fill="${YELLOW}"/><path d="M50 27l-9 21M50 27l9 21M50 27v22" fill="none" stroke-width="1.5"/><circle cx="50" cy="27" r="2.4" fill="${RED}"/>`,
+  l2: `<g><path d="M27 37c-7-1-12-4-14-9 6 1 10 1 14 2zM27 44c-7 0-12-2-15-6 6 0 10 0 15 1zM27 51c-6 1-10 0-13-3 5-1 9-1 13-1z"/></g><g transform="translate(100 0) scale(-1 1)"><path d="M27 37c-7-1-12-4-14-9 6 1 10 1 14 2zM27 44c-7 0-12-2-15-6 6 0 10 0 15 1zM27 51c-6 1-10 0-13-3 5-1 9-1 13-1z"/></g><path d="M43 34v-5a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v5" fill="none"/><rect x="27" y="34" width="46" height="30" rx="5" fill="${ORANGE}"/><path d="M27 47h46" fill="none"/><rect x="45.5" y="43.5" width="9" height="8" rx="1.5" fill="${YELLOW}"/>`,
   l1: `<path d="M22 59V43c0-5 4-8.5 9-8.5h23c10.5 0 19 8 22 19l1 5.5z"/><path d="M58 38.5h3c5.5 0 10 4 12 10.5H58z" fill="${BLUE}"/><rect x="29" y="41" width="9" height="7" rx="1.5" fill="${BLUE}"/><rect x="42" y="41" width="9" height="7" rx="1.5" fill="${BLUE}"/><path d="M22 53h54" fill="none" stroke="${RED}" stroke-width="3"/><path d="M19 65h62M13 44h6M11 50h7" fill="none"/>`,
   // 地理
-  'g-muni': `<rect x="25" y="41" width="12" height="25"/><rect x="37" y="27" width="12" height="39"/><rect x="49" y="35" width="12" height="31"/><rect x="61" y="45" width="13" height="21"/><path d="M43 27v-7" fill="none"/>${
-    [[29, 46], [29, 54], [41, 33], [41, 41], [41, 49], [53, 41], [53, 49], [65, 50]].map(([x, y]) => `<rect x="${x}" y="${y}" width="4" height="4" fill="${BLUE}" stroke-width="1.2"/>`).join('')}`,
-  'g-hmt': `<path d="M50 21v35" fill="none"/><path d="M52.5 23l18 29h-18z"/><path d="M47.5 30L33 52h14.5z" fill="${RED}"/><path d="M27 56h46l-6.5 8.5H33.5z" fill="${YELLOW}"/><path d="M22 69c4-3 8-3 12 0s8 3 12 0 8-3 12 0 8 3 12 0 4-1.5 6-1" fill="none" stroke="${BLUE}"/>`,
-  'g-cap10': `${pin(50, 45, 1.75)}${star(50, 36.5, 5.5)}`,
-  'g-cap': `<path d="M30 56c8-10 14-4 20-14s14-6 20-16" fill="none" stroke-dasharray="3 3"/>${pin(30, 55, 1.05)}${pin(50, 42, 1.05, BLUE)}${pin(70, 29, 1.05, YELLOW)}`,
+  'g-muni': `<path d="M16 66h68" fill="none"/><path d="M19 66V52h16v14z"/><path d="M24 66v-6a3 3 0 0 1 6 0v6" fill="${INK}"/><path d="M15 52l4-6h16l4 6z" fill="${RED}"/><path d="M20 46l3-4h10l3 4" fill="${RED}"/><path d="M43 66l1.6-26h2.8l1.6 26z"/><circle cx="46" cy="54" r="4.6" fill="${RED}"/><circle cx="46" cy="38" r="3.4" fill="${RED}"/><path d="M46 34.6V20" fill="none"/><path d="M55 66l2-28h4l2 28z"/><ellipse cx="59" cy="38" rx="6" ry="2.6" fill="${BLUE}"/><path d="M59 35.4V24" fill="none"/><path d="M66 66V40h14v26z"/><path d="M69 44h3v3h-3zM74 44h3v3h-3zM69 50h3v3h-3zM74 50h3v3h-3zM69 56h3v3h-3zM74 56h3v3h-3z" fill="${BLUE}" stroke-width="1.1"/>`,
+  'g-hmt': `<path d="M35 56V36c5 2 9 10 9 20zM48 56V24c8 3 13 16 13 32zM63 56V36c5 2 8 10 8 20z" fill="${RED}"/><path d="M35 43h5M35 50h7M48 32h8M48 40h11M48 48h12M63 43h4M63 50h6" fill="none" stroke-width="1.4"/><path d="M26 56h50l-6 8H32z" fill="${ORANGE}"/>${water(63, 68, 20, 80)}`,
+  'g-cap10': `${pin(50, 45, 1.75)}<path d="M44.5 37l4 4 7-7.5" fill="none" stroke="${RED}" stroke-width="3.2"/>`,
+  'g-cap': `<rect x="21" y="28" width="7" height="34" rx="2" fill="${ORANGE}"/><rect x="72" y="28" width="7" height="34" rx="2" fill="${ORANGE}"/><path d="M28 31h44v28H28z" fill="${YELLOW}"/><path d="M33 38h18M33 44h24M33 50h14" fill="none" stroke-width="1.6"/><rect x="58" y="45" width="9" height="9" rx="1" fill="${RED}"/><path d="M60.5 47.5h4v4h-4z" fill="none" stroke="#fff" stroke-width="1.1"/>`,
   'g-ext': `<circle cx="50" cy="45" r="21" fill="none" stroke-dasharray="2 3"/><path d="M50 19l6.5 19.5L76 45l-19.5 6.5L50 71l-6.5-19.5L24 45l19.5-6.5z"/><path d="M50 19l6.5 19.5H43.5zM50 71l-6.5-19.5h13z" fill="${RED}"/><circle cx="50" cy="45" r="3" fill="${INK}"/>`,
   'g-region': `${pie(7)}<circle cx="50" cy="44" r="20" fill="none"/>`,
   'g-nw': `<circle cx="30" cy="28" r="5.5" fill="${YELLOW}"/><path d="M16 66c10-7 20-9 34-6s22 2 34-2v8H16z" fill="${YELLOW}"/>
@@ -114,6 +131,43 @@ const PICS = {
 <circle cx="68.6" cy="30.8" r=".9" fill="${INK}" stroke="none"/>`,
   'g-ne': `<g transform="translate(50 44)">${[0, 60, 120].map(a => `<g transform="rotate(${a})"><path d="M0-22V22M-6-16l6 5 6-5M-6 16l6-5 6 5" fill="none" stroke="${INK}" stroke-width="6.5"/><path d="M0-22V22M-6-16l6 5 6-5M-6 16l6-5 6 5" fill="none" stroke="#fff" stroke-width="3"/></g>`).join('')}<circle r="4.5"/></g>`,
   'g-jn': `<path d="M16 58Q50 28 84 58v7H68a18 15 0 0 0-36 0H16z"/><path d="M16 51Q50 21 84 51" fill="none"/><path d="M26 44.5v6M38 38.5v6.5M50 36v6.5M62 38.5v6.5M74 44.5v6" fill="none" stroke-width="1.8"/><path d="M22 69c4-3 8-3 12 0s8 3 12 0 8-3 12 0 8 3 12 0 8-3 12 0" fill="none" stroke="${BLUE}"/><path d="M30 22l-2 5M44 17l-2 5M58 18l-2 5M72 24l-2 5" fill="none" stroke="${BLUE}"/>`,
+  'g-yrd': `<path d="M20 50c8-9 22-9 30 0-8 9-22 9-30 0z" fill="${BLUE}"/><path d="M50 50l9-7v14z" fill="${BLUE}"/><circle cx="27" cy="48.5" r="1.5" fill="${INK}" stroke="none"/>
+<path d="M66 64c0-14 1-26 6-38" fill="none"/>${[0, 1, 2, 3].map(i => {
+    const y = 30 + i * 6.5, x = 70.5 - i * 1.2;
+    return `<ellipse cx="${(x - 3.6).toFixed(1)}" cy="${y}" rx="2.4" ry="4.4" fill="${YELLOW}" transform="rotate(-32 ${(x - 3.6).toFixed(1)} ${y})"/><ellipse cx="${(x + 3.6).toFixed(1)}" cy="${y}" rx="2.4" ry="4.4" fill="${YELLOW}" transform="rotate(32 ${(x + 3.6).toFixed(1)} ${y})"/>`;
+  }).join('')}<ellipse cx="72.5" cy="23" rx="2.4" ry="4.4" fill="${YELLOW}"/>`,
+  'g-gba': `<path d="${['M33 27L17 50M33 31L23 50M33 27L49 50M33 31L43 50', 'M67 27L51 50M67 31L57 50M67 27L83 50M67 31L77 50'].join('')}" fill="none" stroke-width="1.3"/><path d="M30 52V22h6v30zM64 52V22h6v30z" fill="${RED}"/><path d="M30 30h6M64 30h6" fill="none" stroke-width="1.6"/><path d="M14 48h72v4H14z" fill="${YELLOW}"/>${water(56, 66)}`,
+  'g-bohai': `<circle cx="63" cy="44" r="10" fill="${RED}"/><path d="M24 59l3-17 6-7 7 3 3 7 3 14z"/><path d="M30 44l4 2" fill="none" stroke-width="1.6"/>${water(57, 66)}`,
+  'g-chengdu': `<circle cx="34" cy="30" r="6.5" fill="${INK}"/><circle cx="66" cy="30" r="6.5" fill="${INK}"/><ellipse cx="50" cy="46" rx="21" ry="18"/>
+<ellipse cx="41.5" cy="45" rx="5" ry="7" fill="${INK}" transform="rotate(35 41.5 45)"/><ellipse cx="58.5" cy="45" rx="5" ry="7" fill="${INK}" transform="rotate(-35 58.5 45)"/>
+<circle cx="42.5" cy="44" r="1.7" stroke="none"/><circle cx="57.5" cy="44" r="1.7" stroke="none"/><ellipse cx="50" cy="53" rx="3.2" ry="2.2" fill="${INK}"/><path d="M46 57.5q4 3 8 0" fill="none" stroke-width="1.8"/>`,
+  'g-henan': `<path d="M33 36v-9a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v9M58 36v-9a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v9" fill="none" stroke-width="3"/>
+<path d="M35 50c0 6-2 10-5 15h7c2-4 4-8 5-12zM65 50c0 6 2 10 5 15h-7c-2-4-4-8-5-12zM46.5 55v10h7V55z" fill="${YELLOW}"/>
+<path d="M27 36h46c0 13-10 21-23 21s-23-8-23-21z" fill="${YELLOW}"/><path d="M25 36h50" fill="none"/><path d="M31 43c4 2 8-2 12 0s8 2 14 0 8-2 12 0" fill="none" stroke-width="1.6"/>`,
+  'g-guanzhong': `${Array.from({ length: 7 }, (_, i) => {
+    const w = 30 - i * 3, y = 60 - i * 6, x = 50 - w / 2;
+    return `<rect x="${x}" y="${y}" width="${w}" height="6"/><path d="M${x - 2} ${y}h${w + 4}" fill="none"/>`;
+  }).join('')}<path d="M50 24v-6" fill="none"/><circle cx="50" cy="17" r="2" fill="${YELLOW}"/><path d="M47 66v-4a3 3 0 0 1 6 0v4z" fill="${YELLOW}" stroke-width="1.6"/>`,
+  'g-lingnan': `<path d="M50 27c2-7 9-11 17-10-1 7-9 11-17 10z" fill="${GREEN}"/><path d="M50 30v-5" fill="none"/>
+${[[39, 52], [61, 52], [50, 37]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="11" fill="${RED}"/>${
+    [[-4, -3], [3, -5], [5, 2], [-2, 4], [-6, 3], [1, -1]].map(([dx, dy]) => `<circle cx="${x + dx}" cy="${y + dy}" r=".9" fill="${INK}" stroke="none"/>`).join('')}`).join('')}`,
+  'g-yunnan': `${cloud(60, 30, 1.05, YELLOW)}${cloud(38, 41, 1, RED)}${cloud(60, 53, .95, BLUE)}`,
+  // 山河
+  'n-yangtze': `<circle cx="70" cy="28" r="6" fill="${YELLOW}"/><path d="M18 62V38c3-5 8-6 11-2 3-3 7-1 8 3l3 23z" fill="${RED}"/><path d="M24 44l4 3M30 52l3 2" fill="none" stroke-width="1.5"/><path d="M60 52V34" fill="none"/><path d="M61.5 36l9 13h-9z"/><path d="M50 52h20l-3 4H53z" fill="${ORANGE}"/>${water(56, 66)}`,
+  'n-yellow': `<path d="M48 30C46 35 50.5 38 51 41S30 46 28.5 52 30 61 30 66H70C70 61 54 58 55.5 52S67 45 66 41 54 34 52.5 30z" fill="${ORANGE}"/><path d="M36 58c4-2 6 1 10-1M54 50c3-1.5 5 1 8-.5" fill="none" stroke-width="1.5"/>${cloud(50, 27, 1)}`,
+  'n-coast': `<path d="M44 62l3-30h6l3 30z"/><path d="M46.2 40h7.6l.6 6h-8.8zM45 52h10l.6 6H44.4z" fill="${RED}" stroke-width="1.6"/>
+<rect x="45" y="24" width="10" height="8" fill="${YELLOW}"/><path d="M43 24l7-6 7 6z" fill="${RED}"/><path d="M40 27l-8-3M60 27l8-3M40 31h-8M60 31h8" fill="none" stroke-width="1.8"/>${water(60, 66)}`,
+  'n-yue': `<circle cx="73" cy="27" r="5" fill="${YELLOW}"/><path d="M18 64L24 48l6 6 6-16 6 8 8-22 8 22 6-8 6 16 6-6 6 16z" fill="${GREEN}"/><path d="M46.5 33.6L50 24l3.5 9.6-1.7-1.2-1.8 1.6-1.8-1.6z" stroke-width="1.6"/>`,
+  'n-hexi': `<path d="M22 66V50h56v16z"/><path d="M22 50v-4h5v4h5v-4h5v4M63 50v-4h5v4h5v-4h5v4" fill="none"/>
+<rect x="38" y="38" width="24" height="12"/><path d="M33 38l6-8h22l6 8z" fill="${RED}"/><path d="M40 30l4-6h12l4 6" fill="${RED}"/><path d="M45 66v-7a5 5 0 0 1 10 0v7z" fill="${YELLOW}"/>`,
+  'n-buddha': `<path d="M46 30v-6h8v6" fill="none"/><path d="M36 58c0-4 3-6 3-14 0-9 5-15 11-15s11 6 11 15c0 8 3 10 3 14z" fill="${YELLOW}"/>
+<path d="M39.5 42h21M39 48h22" fill="none" stroke-width="1.6"/><rect x="33" y="58" width="34" height="5" rx="1.5" fill="${YELLOW}"/><rect x="14" y="44" width="17" height="6" rx="3" fill="${ORANGE}"/>`,
+  'n-desert': `<circle cx="64" cy="36" r="10" fill="${RED}"/><path d="M40 66c8-13 22-17 42-10v10z" fill="${ORANGE}"/><path d="M18 66c8-10 20-12 34-6s20 2 30 4v2z" fill="${YELLOW}"/>
+<path d="M34 50V22" fill="none" stroke-width="2.6"/><path d="M30 57l1.5-7h5l1.5 7z"/>`,
+  'n-grass': `<path d="M24 30c6-3 12 3 18 0M30 37c6-3 12 3 18 0" fill="none" stroke-width="1.8"/><path d="M41 55v8M47 55v8M53 55v8" fill="none" stroke-width="3"/>
+<path d="M34 50a6 6 0 0 1 6-8 7 7 0 0 1 12-1 6 6 0 0 1 8 6 5 5 0 0 1-2 9H38a5 5 0 0 1-4-6z"/><ellipse cx="64" cy="46" rx="4.5" ry="5.5" fill="${INK}"/>
+<path d="M18 66c2-6 3-11 3-15 1.5 4 3 9 4 15zM25 66c1-5 3-9 6-12-1 4-1 8 0 12zM72 66c1-6 3-10 6-13-1 4-1 9 0 13zM79 66c0-4 1-8 3-11 0 4 1 8 1 11z" fill="${GREEN}"/>`,
+  'n-tianshan': `<path d="M16 60l14-18 8 8 12-24 14 22 6-6 14 18z" fill="${BLUE}"/><path d="M45 36l5-10 6.4 10-3-2-3 2.5-2.5-2.5z" stroke-width="1.6"/><path d="M25.8 48L30 42l6 6-2-1.2-2 1.5-2-1.5z" stroke-width="1.6"/><path d="M66 46l4-4 2.8 4-1.4-.8-1.4 1-1.4-1z" stroke-width="1.6"/><ellipse cx="50" cy="62" rx="20" ry="4" fill="#cdeeff"/>`,
   // 分数
   s100: `${star(50, 43, 21)}`,
   s500: `<path d="M34 31h32l9 11-25 25-25-25z" fill="${BLUE}"/><path d="M25 42h50M41 31l-4 11 13 25 13-25-4-11" fill="none" stroke-width="1.8"/><path d="M37 42l4-11M63 42l-4-11" fill="none" stroke-width="1.8"/>`,
@@ -128,7 +182,8 @@ const RIBBON_TEXT = {
   c1: '1', c10: '10', c30: '30', c50: '50', c100: '100', c200: '200', c300: '300', c370: '370',
   p10: '10', p20: '20', p34: '34', f1: '1', f5: '5', f10: '10',
   l5b: '3', l4: '5', l3a: '30', l3b: '100', l2: '20', l1: '30',
-  'g-cap10': '10', 'g-cap': '27', 'g-region': '7',
+  'g-cap10': '10', 'g-cap': '27', 'g-region': '7', 'g-yrd': '27', 'g-henan': '10', 'g-yunnan': '8',
+  'n-grass': '5', 'n-tianshan': '5',
   s100: '100', s500: '500', s1000: '1000', s1850: '1850',
 };
 const DISC_OF = { l5a: 'l5', l5b: 'l5', l4: 'l4', l3a: 'l3', l3b: 'l3', l2: 'l2', l1: 'l1', s1850: 'egg' };
@@ -143,9 +198,10 @@ export const badge = (a, mystery = false) => {
   return `<svg class="badge" viewBox="0 0 100 100" aria-hidden="true">
 <circle cx="50" cy="50" r="47" fill="url(#bdg-rim-${a.tier})" stroke="${INK}" stroke-width="2.6"/>
 <circle cx="50" cy="50" r="43" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="3" stroke-dasharray="1.1 1.9"/>
+<circle cx="50" cy="50" r="45.2" fill="none" stroke="url(#bdg-bevel)" stroke-width="1.6"/>
 <circle cx="50" cy="50" r="38" fill="url(#bdg-disc-${disc})" stroke="${INK}" stroke-width="2.2"/>
-<circle cx="50" cy="50" r="31" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1"/>
-<circle cx="50" cy="50" r="24" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1"/>
+<path d="${RAYS}" fill="#fff" opacity=".13"/>
+<circle cx="50" cy="50" r="35.6" fill="none" stroke="url(#bdg-bevel)" stroke-width="2.6"/>
 <g transform="translate(0 ${text ? 0 : 4})">${body}</g>
 <path d="M18 38a33 26 0 0 1 64 0c-12-7-24-9-32-9s-20 2-32 9z" fill="url(#bdg-gloss)"/>
 ${text ? `<path d="M17 68h66l-5.5 8 5.5 8H17l5.5-8z" fill="${RIBBONS[a.tier]}" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/>
