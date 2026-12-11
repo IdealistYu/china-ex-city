@@ -16,7 +16,7 @@ export default {
     operatingSystem: 'Any',
     inLanguage: 'en',
     image: 'https://china.loveyou.moe/og.jpg',
-    featureList: ['Mark 370 Chinese cities on a country and province map', 'Five levels that add up to your Lv', 'Export a China map or a province map as an image', '33 collectible achievements', 'Share your map with a link', 'Data stays in your browser, with JSON backup'],
+    featureList: ['Mark 370 Chinese cities on a country and province map', 'Five levels that add up to your Lv', 'Export a China map or a province map as an image', '50 collectible achievements', 'Share your map with a link', 'Data stays in your browser, with JSON backup'],
     isAccessibleForFree: true,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   },

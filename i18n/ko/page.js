@@ -16,7 +16,7 @@ export default {
     operatingSystem: 'Any',
     inLanguage: 'ko',
     image: 'https://china.loveyou.moe/og.jpg',
-    featureList: ['전국·성 2단계 지도에서 370개 도시 표시', '5단계 등급과 레벨 자동 계산', '전국 지도·성 지도를 이미지로 저장', '업적 33개', '링크로 지도 공유', '데이터는 브라우저에만 저장, JSON 백업'],
+    featureList: ['전국·성 2단계 지도에서 370개 도시 표시', '5단계 등급과 레벨 자동 계산', '전국 지도·성 지도를 이미지로 저장', '업적 50개', '링크로 지도 공유', '데이터는 브라우저에만 저장, JSON 백업'],
     isAccessibleForFree: true,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'KRW' },
   },

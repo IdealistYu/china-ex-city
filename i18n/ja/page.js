@@ -16,7 +16,7 @@ export default {
     operatingSystem: 'Any',
     inLanguage: 'ja',
     image: 'https://china.loveyou.moe/og.jpg',
-    featureList: ['全国・省の 2 段階マップで 370 都市をマーク', '5 段階の色分けとレベル自動計算', '全国マップ・省マップを画像で保存', '33 個の実績', 'リンクで制覇マップをシェア', 'データはブラウザ内に保存、JSON でバックアップ'],
+    featureList: ['全国・省の 2 段階マップで 370 都市をマーク', '5 段階の色分けとレベル自動計算', '全国マップ・省マップを画像で保存', '50 個の実績', 'リンクで制覇マップをシェア', 'データはブラウザ内に保存、JSON でバックアップ'],
     isAccessibleForFree: true,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'JPY' },
   },

@@ -48,7 +48,7 @@ Each city is colored by its level, and the points of all your cities add up to y
 
 ### Achievements
 
-The trophy button at the top right opens the achievements page. There are 33 achievements in five categories, shown as cards in four rarities: bronze, silver, gold and legend. They unlock automatically as you mark cities. Newly unlocked cards carry a NEW tag, and you can tap a card to see it up close.
+The trophy button at the top right opens the achievements page. There are 50 achievements in six categories, shown as cards in four rarities: bronze, silver, gold and legend. They unlock automatically as you mark cities. Newly unlocked cards carry a NEW tag, and you can tap a card to see it up close.
 
 <p align="center"><img src="docs/readme/en/achievements.jpg" alt="Achievements page: unlocked cards in bronze, silver and other rarities; locked ones show progress" width="600"></p>
 
