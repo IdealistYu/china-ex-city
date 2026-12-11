@@ -31,7 +31,24 @@ button.addEventListener('click', e => {
     if (e.detail === 0) menu.querySelector('[aria-current]')?.focus(); // 键盘打开时焦点进菜单
   } else close();
 });
-document.addEventListener('click', e => { if (!menu.contains(e.target)) close(); });
+// 点菜单以外任何地方都关。地图、搜索框等会在冒泡阶段 stopPropagation，所以在捕获阶段听 pointerdown
+// （拖地图也算）；按钮本身交给上面的 click 开合，这里跳过，否则会先关再被重新打开。
+// 与搜索菜单一致：点在地图上的这一下只关菜单，不选城市 / 省份（其他按钮照常生效）
+const map = $('#map');
+let swallow = false;
+document.addEventListener('pointerdown', e => {
+  swallow = !menu.hidden && map.contains(e.target);
+  if (!menu.contains(e.target) && !button.contains(e.target)) close();
+}, true);
+document.addEventListener('click', e => {
+  if (!swallow || e.detail === 0) return; // detail 为 0 是键盘触发的 click，不拦
+  swallow = false;
+  e.stopImmediatePropagation();
+}, true);
+// 键盘 Tab 离开菜单时也关
+menu.addEventListener('focusout', e => {
+  if (!menu.contains(e.relatedTarget) && e.relatedTarget !== button) close();
+});
 addEventListener('resize', () => close());
 // 菜单开着时 Esc 只关菜单，不触发地图的"返回全国"（焦点可能在按钮上，所以在捕获阶段拦截）
 addEventListener('keydown', e => {
