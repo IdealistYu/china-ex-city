@@ -80,14 +80,16 @@ export const createLocator = ({ box, panel, onCity, onProvince, getActiveProvinc
     else renderProvinces();
   };
 
-  // 高度限制在可见区域内：手机弹出键盘后 visualViewport 变矮，列表不能被键盘挡住。
-  // 窄屏只占可见区域的七成，下方露出一截地图，点它就能关掉搜索（否则键盘 + 列表把屏幕占满，无处可点）
+  // 高度限制在可见区域内：窗口变矮时列表不能超出可见区域。
+  // 触屏手机不跟键盘走：高度由 CSS 固定为屏幕的 30%（键盘之上还露出一截地图，点它关掉搜索），
+  // 网页在键盘弹出前拿不到键盘高度，跟着算就免不了先撑满再缩回的抽动
+  const phone = matchMedia('(max-width: 700px) and (pointer: coarse)');
   const fitHeight = () => {
     if (panel.hidden) return;
+    if (phone.matches) { panel.style.maxHeight = ''; return; }
     const vv = window.visualViewport;
     const bottom = vv ? vv.offsetTop + vv.height : innerHeight;
-    const room = bottom - panel.getBoundingClientRect().top - 8;
-    panel.style.maxHeight = `${Math.max(160, Math.min(640, narrowScreen.matches ? room * 0.7 : room))}px`;
+    panel.style.maxHeight = `${Math.max(160, Math.min(640, bottom - panel.getBoundingClientRect().top - 8))}px`;
   };
   window.visualViewport?.addEventListener('resize', fitHeight);
 
