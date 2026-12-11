@@ -632,6 +632,8 @@ dialog[open], dialog[open]::backdrop { animation: fade-in .18s ease-out; }
   #brush .options { padding: 4px 20px 4px 4px; margin: -4px 0; }
 
   #locator { left: 8px !important; right: 8px; width: auto; max-height: 72vh; }
+  /* 触屏手机：固定为屏幕的 30%（lvh 不随键盘、地址栏变化），打开搜索、键盘升起时高度不动，键盘上方露出地图可点关闭 */
+  @media (pointer: coarse) { #locator { max-height: 30vh; max-height: 30lvh; } }
 
   /* 底部面板：顶部把手，点击或上下拖动收起 / 展开；收起后只保留一行摘要 */
   /* 把手是扁平的箭头：收起时朝上（点击展开），展开时朝下（点击收起）；整行都可点 */
