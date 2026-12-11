@@ -153,7 +153,7 @@
     .toc .toc-h2 > a { color: var(--ink); font-weight: 700; }
     .toc .toc-h2 ul a { padding-left: 16px; }
     .toc-btn {
-      position: fixed; z-index: 21; right: max(16px, calc(env(safe-area-inset-right) + 12px)); bottom: max(16px, calc(env(safe-area-inset-bottom) + 12px));
+      position: fixed; z-index: 21; right: max(16px, calc(env(safe-area-inset-right) + 12px)); bottom: max(32px, calc(env(safe-area-inset-bottom) + 24px));
       display: none; align-items: center; gap: 6px; padding: 9px 14px; border: 2px solid var(--ink); border-radius: 22px;
       background: var(--card); color: var(--ink); font: inherit; font-size: 15px; font-weight: 700; line-height: 1; cursor: pointer; box-shadow: 3px 4px 0 rgba(0,0,0,.14);
     }
@@ -164,9 +164,10 @@
     }
     @media (max-width: 1259px) {
       .js .toc-btn { display: inline-flex; }
-      .toc { display: none; right: max(16px, calc(env(safe-area-inset-right) + 12px)); bottom: calc(max(16px, calc(env(safe-area-inset-bottom) + 12px)) + 52px); width: min(280px, calc(100vw - 32px)); max-height: min(70vh, 560px); }
+      .toc { display: none; right: max(16px, calc(env(safe-area-inset-right) + 12px)); bottom: calc(max(32px, calc(env(safe-area-inset-bottom) + 24px)) + 52px); width: min(280px, calc(100vw - 32px)); max-height: min(70vh, 560px); }
       .toc-open .toc { display: block; }
-      footer { padding-bottom: 56px; } /* 别让按钮挡住页脚最后一行 */
+      footer { padding-bottom: 72px; } /* 别让按钮挡住页脚最后一行 */
+      html { scroll-padding-top: 72px; } /* 手机顶部常有状态栏、刘海或浏览器虚化遮挡：跳到小节时标题留在下面一点 */
     }
     @media print { .toc, .toc-btn { display: none !important; } }
   </style>
