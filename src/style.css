@@ -132,7 +132,8 @@ dialog .actions { display: flex; justify-content: flex-end; gap: 8px; }
 .imp-help .help-levels i { flex: none; width: 10px; height: 10px; border: 1.5px solid var(--ink); border-radius: 3px; background: var(--c); }
 .imp-help .help-levels b { flex: none; color: var(--ink); }
 .imp-help .help-note { margin-top: 8px; font-size: 12px; }
-.help-close { display: block; margin: 10px auto 0; padding: 4px 14px; border: 1.5px solid var(--ink); border-radius: 6px; background: #fff; font-size: 13px; }
+/* 收起说明：与主按钮同款（深底 + 硬投影），朝上的箭头表示收回去 */
+.help-close { display: flex; margin: 14px auto 2px; padding: 5px 14px 5px 10px; gap: 4px; font-size: 13px; font-weight: bold; }
 /* 「调参数」图标 */
 .i-tune { flex: none; width: 1.15em; height: 1.15em; fill: #fff; stroke: currentColor; stroke-width: 2; stroke-linecap: round; vertical-align: -.2em; }
 /* 说明里提到「自定义参数」的地方：和入口长得一样 */

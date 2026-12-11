@@ -481,7 +481,7 @@ export const renderHelp = el => {
       t('中国以外的点'),
     ])}</ul>
     <p class="help-note">${t('城市边界是简化过的，边界附近一两公里内的点可能算到隔壁城市。以上标准都可以在预览的 {0} 里调整。', advRef())}</p>
-    <button type="button" class="help-close">${t('收起说明')}</button>`;
+    <button type="button" class="btn primary help-close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>${t('收起说明')}</button>`;
   el.onclick = e => {
     if (e.target.closest('.help-close')) el.closest('dialog')?.querySelector('.imp-help-toggle')?.click();
     else if (e.target.closest('button.adv-ref')) {
