@@ -11,5 +11,8 @@ export const LANGUAGES = [
   { code: 'ko', dir: 'ko/', html: 'ko', og: 'ko_KR', label: '한국어', hint: ['한국어판도 있어요', '전환', '닫기'] },
 ];
 
+// 语言提示「不再出现」的记录（i18n/hint.js 的内联脚本与 src/lang-switch.js 共用）
+export const HINT_KEY = 'china-ex-city:lang-hint';
+
 // 外文版本（不含中文）
-export const FOREIGN = LANGUAGES.filter(l => l.code !== 'zh').map(l => l.code);
+export const FOREIGN = /* @__PURE__ */ LANGUAGES.filter(l => l.code !== 'zh').map(l => l.code);
