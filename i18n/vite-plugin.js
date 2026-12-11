@@ -14,6 +14,7 @@ import { pathToFileURL } from 'node:url';
 import { FOREIGN } from './languages.js';
 import { translateHtml } from './html.js';
 import { prerenderStats } from './prerender.js';
+import { injectHint } from './hint.js';
 
 const VIRTUAL = 'virtual:locale';
 const RESOLVED = '\0virtual:locale';
@@ -71,12 +72,12 @@ export default lang ? (await packs[lang]()).default : null;`;
         },
       };
     },
-    // 所有语言（含中文版）：侧栏统计预渲染进 HTML，首帧即最终高度（见 prerender.js）
+    // 所有语言（含中文版）：侧栏统计预渲染进 HTML，首帧即最终高度（见 prerender.js）；语言提示的内联脚本（见 hint.js）
     transformIndexHtml: {
       order: 'pre',
       handler: (html, ctx) => {
         const l = command === 'build' ? lang : ctx.path.match(new RegExp(`^/(${FOREIGN.join('|')})/`))?.[1] ?? 'zh';
-        return prerenderStats(html, root, l);
+        return prerenderStats(html, root, l).then(injectHint);
       },
     },
     configureServer(server) {
