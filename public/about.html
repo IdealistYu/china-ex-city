@@ -40,6 +40,11 @@
       },
       {
         "@type": "Question",
+        "name": "台湾为什么不细分到县市？",
+        "acceptedAnswer": { "@type": "Answer", "text": "本站按民政部公布的行政区划统计，台湾在国家行政区划代码表里只有一个省级代码、没有下级区划，所以和香港、澳门一样整体算一个。想按县市标记台湾，可以使用 TaiwanEx 制縣等級（zhung.com.tw/taiwanex）等其他网站（非本站作者开发），也欢迎基于本站开源代码二次开发。" }
+      },
+      {
+        "@type": "Question",
         "name": "城市制霸和“中国制霸”有什么不同？",
         "acceptedAnswer": { "@type": "Answer", "text": "常见的“中国制霸”以省为单位标记；城市制霸细化到 370 座城市，并且可以放大到每个省逐个标记城市、导出单省足迹图。" }
       },
@@ -99,6 +104,7 @@
     h3 { font-size: 18px; margin: 28px 0 8px; }
     h2 + h3 { margin-top: 12px; }
     p, li { margin: 6px 0; }
+    .note { font-size: 14px; color: var(--muted); }
     img { display: block; width: 100%; height: auto; border: 3px solid var(--ink); border-radius: 14px; box-shadow: 5px 7px 0 rgba(0,0,0,.12); margin: 20px 0; }
     table { width: 100%; border-collapse: collapse; background: var(--card); border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; margin: 12px 0; font-size: 15px; }
     th, td { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
@@ -245,6 +251,11 @@
   </table>
   <p>县级市不单独计算：昆山、张家港属于苏州，义乌属于金华，标记所在的地级市即可。直辖市也不细分区县，去过北京任何一个区都算去过北京。</p>
 
+  <h3 id="taiwan">台湾为什么不细分到县市？</h3>
+  <p>本站按民政部公布的行政区划统计，地图上的每个单位都对应国家标准 <a href="https://openstd.samr.gov.cn/bzgk/gb/newGbInfo?hcno=C9C488FD717AFDCD52157F41C3302C6D">GB/T 2260《中华人民共和国行政区划代码》</a>里的一个代码。台湾在这份代码表里只有一个省级代码、没有下级区划，所以和香港、澳门一样整体算一个。岛内现行的县市划分并非经国务院批准的行政区划，部分称谓两岸说法也不一致，因此本站不采用。</p>
+  <p>如果想按县市逐个标记台湾，可以试试 <a href="https://zhung.com.tw/taiwanex/" rel="nofollow noopener">TaiwanEx 制縣等級</a>，这是一个专门标记台湾县市的网站。本站源码以 MIT 协议在 <a href="https://github.com/IdealistYu/china-ex-city">GitHub</a> 开源，有其他需求也欢迎基于本站源码二次开发。</p>
+  <p class="note">注：TaiwanEx 及基于本站源码二次开发的项目均非本站作者开发，与本站无关，本站不对其内容负责。</p>
+
   <h3 id="vs-china-ex">和"中国制霸"有什么不同？</h3>
   <p>常见的"中国制霸"以省为单位标记；城市制霸细化到 370 座城市，并且可以放大到每个省逐个标记城市、导出单省足迹图。</p>
 
@@ -287,7 +298,7 @@
     <ul>
       <li><a href="#top">回到顶部</a></li>
       <li class="toc-h2"><a href="#usage">怎么用</a><ul><li><a href="#mark">标记城市</a></li><li><a href="#levels">等级与分数</a></li><li><a href="#import">导入足迹</a></li><li><a href="#save-image">保存分享图</a></li><li><a href="#share">分享给朋友</a></li><li><a href="#achievements">收集成就</a></li></ul></li>
-      <li class="toc-h2"><a href="#faq">常见问题</a><ul><li><a href="#cities">370 座城市怎么算</a></li><li><a href="#vs-china-ex">和"中国制霸"的区别</a></li><li><a href="#data">数据保存在哪里</a></li><li><a href="#import-apps">从其他 App 导入</a></li><li><a href="#app">像 App 一样使用</a></li><li><a href="#wechat">微信里打不开</a></li><li><a href="#free">注册与付费</a></li><li><a href="#feedback">反馈与建议</a></li><li><a href="#donate">支持作者</a></li></ul></li>
+      <li class="toc-h2"><a href="#faq">常见问题</a><ul><li><a href="#cities">370 座城市怎么算</a></li><li><a href="#taiwan">台湾为什么不细分</a></li><li><a href="#vs-china-ex">和"中国制霸"的区别</a></li><li><a href="#data">数据保存在哪里</a></li><li><a href="#import-apps">从其他 App 导入</a></li><li><a href="#app">像 App 一样使用</a></li><li><a href="#wechat">微信里打不开</a></li><li><a href="#free">注册与付费</a></li><li><a href="#feedback">反馈与建议</a></li><li><a href="#donate">支持作者</a></li></ul></li>
     </ul>
   </nav>
   <button type="button" class="toc-btn" aria-controls="toc" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>目录</button>

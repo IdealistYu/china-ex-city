@@ -47,6 +47,11 @@
       },
       {
         "@type": "Question",
+        "name": "Why isn’t Taiwan divided into counties and cities?",
+        "acceptedAnswer": { "@type": "Answer", "text": "This site counts places by China’s official administrative division codes. In that standard Taiwan has a single provincial-level code with no subdivisions, so — like Hong Kong and Macao — it counts as one place. To mark Taiwan county by county, try other sites such as TaiwanEx (zhung.com.tw/taiwanex), which is not made by the author of this site — or build your own version on top of this site’s open-source code." }
+      },
+      {
+        "@type": "Question",
         "name": "Where is my data stored?",
         "acceptedAnswer": {
           "@type": "Answer",
@@ -110,6 +115,7 @@
     h3 { font-size: 18px; margin: 28px 0 8px; }
     h2 + h3 { margin-top: 12px; }
     p, li { margin: 6px 0; }
+    .note { font-size: 14px; color: var(--muted); }
     img { display: block; width: 100%; height: auto; border: 3px solid var(--ink); border-radius: 14px; box-shadow: 5px 7px 0 rgba(0,0,0,.12); margin: 20px 0; }
     table { width: 100%; border-collapse: collapse; background: var(--card); border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; margin: 12px 0; font-size: 15px; }
     th, td { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
@@ -252,6 +258,11 @@
   <p>County-level cities aren’t counted separately: Kunshan belongs to Suzhou and Yiwu to Jinhua, so mark the prefecture-level city they belong to. Municipalities aren’t divided either — any district of Beijing counts as Beijing.</p>
   <p>The list follows China’s official administrative divisions, while the names follow English usage — for example, Tibet and Inner Mongolia rather than the pinyin Xizang and Nei Mongol. Official pinyin names, historical spellings such as Peking or Canton, and the Chinese names all work in the search box too.</p>
 
+  <h3 id="taiwan">Why isn’t Taiwan divided into counties and cities?</h3>
+  <p>This site counts places by China’s official administrative division codes (national standard <a href="https://openstd.samr.gov.cn/bzgk/gb/newGbInfo?hcno=C9C488FD717AFDCD52157F41C3302C6D">GB/T 2260</a>), and every unit on the map has one. In that standard Taiwan has a single provincial-level code with no subdivisions, so — like Hong Kong and Macao — it counts as one place. The county and city divisions used in Taiwan itself aren’t part of it, and the terms for them differ between mainland China and Taiwan, so this site doesn’t use them.</p>
+  <p>If you’d like to mark Taiwan county by county, try <a href="https://zhung.com.tw/taiwanex/" rel="nofollow noopener">TaiwanEx</a>, a site made for marking Taiwan’s counties and cities. This site is open source under the MIT license on <a href="https://github.com/IdealistYu/china-ex-city">GitHub</a>, so you’re also welcome to build your own version on top of it.</p>
+  <p class="note">Note: TaiwanEx and projects built on this site’s source code are not made by the author of this site and are not affiliated with it. This site is not responsible for their content.</p>
+
   <h3 id="data">Where is my data stored?</h3>
   <p>Only in your own browser — nothing is uploaded to any server. Before switching devices or clearing browser data, tap “Export” in the stats panel to save a JSON file, then tap “Import” on the new device. Backups work across language versions.</p>
 
@@ -284,7 +295,7 @@
     <ul>
       <li><a href="#top">Back to top</a></li>
       <li class="toc-h2"><a href="#usage">How to use</a><ul><li><a href="#mark">Mark cities</a></li><li><a href="#levels">Levels and Lv</a></li><li><a href="#import">Import travel history</a></li><li><a href="#save-image">Save an image</a></li><li><a href="#share">Share with friends</a></li><li><a href="#achievements">Achievements</a></li></ul></li>
-      <li class="toc-h2"><a href="#faq">FAQ</a><ul><li><a href="#cities">The 370 cities</a></li><li><a href="#data">Where data is stored</a></li><li><a href="#import-apps">Importing from apps</a></li><li><a href="#app">Use it like an app</a></li><li><a href="#free">Sign-up and cost</a></li><li><a href="#feedback">Bugs and ideas</a></li></ul></li>
+      <li class="toc-h2"><a href="#faq">FAQ</a><ul><li><a href="#cities">The 370 cities</a></li><li><a href="#taiwan">Why Taiwan is one place</a></li><li><a href="#data">Where data is stored</a></li><li><a href="#import-apps">Importing from apps</a></li><li><a href="#app">Use it like an app</a></li><li><a href="#free">Sign-up and cost</a></li><li><a href="#feedback">Bugs and ideas</a></li></ul></li>
     </ul>
   </nav>
   <button type="button" class="toc-btn" aria-controls="toc" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Contents</button>
