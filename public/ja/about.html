@@ -47,6 +47,11 @@
       },
       {
         "@type": "Question",
+        "name": "台湾はなぜ県・市に分けていないのですか？",
+        "acceptedAnswer": { "@type": "Answer", "text": "本サイトは中国の行政区画コードにもとづいて数えています。このコード表では台湾は省レベルのコードが一つだけで下位の区分がないため、香港・マカオと同じく一つとして数えています。台湾を県・市ごとに記録したい場合は、TaiwanEx 制縣等級（zhung.com.tw/taiwanex）などのサイト（本サイトの作者が開発したものではありません）をご利用いただくか、本サイトのオープンソースコードをもとに独自に開発してください。" }
+      },
+      {
+        "@type": "Question",
         "name": "データはどこに保存されますか？",
         "acceptedAnswer": {
           "@type": "Answer",
@@ -110,6 +115,7 @@
     h3 { font-size: 18px; margin: 28px 0 8px; }
     h2 + h3 { margin-top: 12px; }
     p, li { margin: 6px 0; }
+    .note { font-size: 14px; color: var(--muted); }
     img { display: block; width: 100%; height: auto; border: 3px solid var(--ink); border-radius: 14px; box-shadow: 5px 7px 0 rgba(0,0,0,.12); margin: 20px 0; }
     table { width: 100%; border-collapse: collapse; background: var(--card); border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; margin: 12px 0; font-size: 15px; }
     th, td { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
@@ -252,6 +258,11 @@
   <p>県級市は別に数えません。昆山は蘇州、義烏は金華に属するので、所属する地級市をマークしてください。直轄市も区には分けず、北京のどの区に行っても「北京に行った」になります。</p>
   <p>都市の一覧は中国の行政区画にもとづいていますが、名前は日本語でなじみのある表記にしています（例：チベット、内モンゴル、ハルビン）。中国語の簡体字やピンインでも検索できます。</p>
 
+  <h3 id="taiwan">台湾はなぜ県・市に分けていないのですか？</h3>
+  <p>本サイトは中国の行政区画コード（国家標準 <a href="https://openstd.samr.gov.cn/bzgk/gb/newGbInfo?hcno=C9C488FD717AFDCD52157F41C3302C6D">GB/T 2260</a>）にもとづいて数えており、地図上の単位はすべてこのコードに対応しています。このコード表では台湾は省レベルのコードが一つあるだけで下位の区分がないため、香港・マカオと同じく一つとして数えています。台湾で実際に使われている県・市の区分はこの表に含まれず、呼び方も中国大陸と台湾で異なるため、本サイトでは採用していません。</p>
+  <p>台湾を県・市ごとに記録したい場合は、台湾の県・市を記録できるサイト <a href="https://zhung.com.tw/taiwanex/" rel="nofollow noopener">TaiwanEx 制縣等級</a> をお試しください。本サイトのソースコードは MIT ライセンスで <a href="https://github.com/IdealistYu/china-ex-city">GitHub</a> に公開しているので、本サイトをもとに独自に開発していただくのも歓迎です。</p>
+  <p class="note">注：TaiwanEx や本サイトのソースコードをもとにしたプロジェクトは本サイトの作者が開発したものではなく、本サイトとは関係ありません。これらの内容について本サイトは責任を負いません。</p>
+
   <h3 id="data">データはどこに保存されますか？</h3>
   <p>あなたのブラウザにだけ保存され、サーバーには送信されません。端末を変える前やブラウザのデータを消す前に、統計パネルの「エクスポート」で JSON ファイルに保存し、新しい端末で「インポート」すれば復元できます。言語版をまたいでも使えます。</p>
 
@@ -284,7 +295,7 @@
     <ul>
       <li><a href="#top">ページの先頭へ</a></li>
       <li class="toc-h2"><a href="#usage">使い方</a><ul><li><a href="#mark">都市をマーク</a></li><li><a href="#levels">レベル</a></li><li><a href="#import">移動履歴のインポート</a></li><li><a href="#save-image">画像を保存</a></li><li><a href="#share">シェア</a></li><li><a href="#achievements">実績</a></li></ul></li>
-      <li class="toc-h2"><a href="#faq">よくある質問</a><ul><li><a href="#cities">370 都市の数え方</a></li><li><a href="#data">データの保存先</a></li><li><a href="#import-apps">アプリから取り込む</a></li><li><a href="#app">アプリのように使う</a></li><li><a href="#free">登録・料金</a></li><li><a href="#feedback">不具合・要望</a></li></ul></li>
+      <li class="toc-h2"><a href="#faq">よくある質問</a><ul><li><a href="#cities">370 都市の数え方</a></li><li><a href="#taiwan">台湾の数え方</a></li><li><a href="#data">データの保存先</a></li><li><a href="#import-apps">アプリから取り込む</a></li><li><a href="#app">アプリのように使う</a></li><li><a href="#free">登録・料金</a></li><li><a href="#feedback">不具合・要望</a></li></ul></li>
     </ul>
   </nav>
   <button type="button" class="toc-btn" aria-controls="toc" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>目次</button>

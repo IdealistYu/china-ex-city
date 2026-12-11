@@ -47,6 +47,11 @@
       },
       {
         "@type": "Question",
+        "name": "대만은 왜 현·시로 나누지 않나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "이 사이트는 중국의 행정구역 코드를 기준으로 셉니다. 이 코드표에서 대만은 성급 코드 하나만 있고 하위 구분이 없어, 홍콩·마카오와 마찬가지로 하나로 셉니다. 대만을 현·시별로 기록하려면 TaiwanEx 制縣等級(zhung.com.tw/taiwanex) 등 다른 사이트(이 사이트의 제작자가 개발한 것이 아닙니다)를 이용하거나, 이 사이트의 오픈 소스 코드를 바탕으로 직접 개발해 보세요." }
+      },
+      {
+        "@type": "Question",
         "name": "데이터는 어디에 저장되나요?",
         "acceptedAnswer": {
           "@type": "Answer",
@@ -110,6 +115,7 @@
     h3 { font-size: 18px; margin: 28px 0 8px; }
     h2 + h3 { margin-top: 12px; }
     p, li { margin: 6px 0; }
+    .note { font-size: 14px; color: var(--muted); }
     img { display: block; width: 100%; height: auto; border: 3px solid var(--ink); border-radius: 14px; box-shadow: 5px 7px 0 rgba(0,0,0,.12); margin: 20px 0; }
     table { width: 100%; border-collapse: collapse; background: var(--card); border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; margin: 12px 0; font-size: 15px; }
     th, td { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
@@ -252,6 +258,11 @@
   <p>현급시는 따로 세지 않습니다. 쿤산은 쑤저우, 이우는 진화에 속하니 소속 지급시를 표시하세요. 직할시도 구로 나누지 않아서, 베이징의 어느 구에 가도 베이징에 간 것으로 칩니다.</p>
   <p>도시 목록은 중국의 행정구역 구분을 따르지만, 이름은 한국어에서 익숙한 표기를 썼습니다(예: 티베트, 내몽골). 표준 표기(시짱), 한자음(북경·상해·장가계 등), 중국어 간체자와 병음으로도 검색할 수 있습니다.</p>
 
+  <h3 id="taiwan">대만은 왜 현·시로 나누지 않나요?</h3>
+  <p>이 사이트는 중국의 행정구역 코드(국가표준 <a href="https://openstd.samr.gov.cn/bzgk/gb/newGbInfo?hcno=C9C488FD717AFDCD52157F41C3302C6D">GB/T 2260</a>)를 기준으로 세며, 지도의 모든 단위가 이 코드에 대응합니다. 이 코드표에서 대만은 성급 코드 하나만 있고 하위 구분이 없어, 홍콩·마카오와 마찬가지로 하나로 셉니다. 대만에서 실제로 쓰는 현·시 구분은 이 표에 없고 명칭도 중국 대륙과 대만에서 서로 달라, 이 사이트에서는 쓰지 않습니다.</p>
+  <p>대만을 현·시별로 기록하고 싶다면 대만의 현·시를 기록할 수 있는 사이트 <a href="https://zhung.com.tw/taiwanex/" rel="nofollow noopener">TaiwanEx 制縣等級</a>를 이용해 보세요. 이 사이트의 소스 코드는 MIT 라이선스로 <a href="https://github.com/IdealistYu/china-ex-city">GitHub</a>에 공개되어 있으니, 이를 바탕으로 직접 개발하셔도 좋습니다.</p>
+  <p class="note">※ TaiwanEx와 이 사이트의 소스 코드를 바탕으로 한 프로젝트는 이 사이트의 제작자가 개발한 것이 아니며, 이 사이트와 관련이 없습니다. 이 사이트는 그 내용에 대해 책임지지 않습니다.</p>
+
   <h3 id="data">데이터는 어디에 저장되나요?</h3>
   <p>내 브라우저에만 저장되며 서버로 보내지 않습니다. 기기를 바꾸거나 브라우저 데이터를 지우기 전에 통계 패널의 ‘내보내기’로 JSON 파일을 저장하고, 새 기기에서 ‘가져오기’를 누르면 복원됩니다. 다른 언어판 사이에서도 쓸 수 있어요.</p>
 
@@ -284,7 +295,7 @@
     <ul>
       <li><a href="#top">맨 위로</a></li>
       <li class="toc-h2"><a href="#usage">사용법</a><ul><li><a href="#mark">도시 표시</a></li><li><a href="#levels">등급과 레벨</a></li><li><a href="#import">이동 기록 가져오기</a></li><li><a href="#save-image">이미지 저장</a></li><li><a href="#share">공유</a></li><li><a href="#achievements">업적</a></li></ul></li>
-      <li class="toc-h2"><a href="#faq">자주 묻는 질문</a><ul><li><a href="#cities">370개 도시</a></li><li><a href="#data">데이터 저장</a></li><li><a href="#import-apps">앱에서 가져오기</a></li><li><a href="#app">앱처럼 쓰기</a></li><li><a href="#free">가입·요금</a></li><li><a href="#feedback">버그·제안</a></li></ul></li>
+      <li class="toc-h2"><a href="#faq">자주 묻는 질문</a><ul><li><a href="#cities">370개 도시</a></li><li><a href="#taiwan">대만을 세는 방법</a></li><li><a href="#data">데이터 저장</a></li><li><a href="#import-apps">앱에서 가져오기</a></li><li><a href="#app">앱처럼 쓰기</a></li><li><a href="#free">가입·요금</a></li><li><a href="#feedback">버그·제안</a></li></ul></li>
     </ul>
   </nav>
   <button type="button" class="toc-btn" aria-controls="toc" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>목차</button>
