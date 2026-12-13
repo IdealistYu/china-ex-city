@@ -716,6 +716,7 @@ dialog[open], dialog[open]::backdrop { animation: fade-in .18s ease-out; }
 .share-part + .share-part { margin-top: 14px; }
 .share-part:last-of-type { margin-bottom: 14px; }
 #share-dialog .moments { display: flex; justify-content: center; width: 100%; } /* 白底同「复制链接」：彩色只留给代表 App 的微信 / QQ 按钮 */
+#share-dialog .moments svg { width: 20px; height: 20px; stroke-width: 1.6; } /* 光圈图标（自绘，非微信官方图形）：线条多，细一点才看得清 */
 .share-apps { display: flex; gap: 8px; margin-bottom: 12px; }
 .share-apps .btn { flex: 1; justify-content: center; padding-left: 6px; padding-right: 6px; }
 .share-apps .wechat { background: #a8ffbe; }
