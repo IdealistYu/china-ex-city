@@ -40,9 +40,9 @@ const measure = (text, size) => {
 
 // 成就一行：奖杯、成就数，后面接各稀有度数量的小标签（金 2、银 8 …）
 const achievementRow = (got, total, x, y) => {
-  const label = `成就 ${got.length} / ${total}`;
-  let out = `${cup(x, y - 19)}<text x="${x + 30}" y="${y}" font-size="16" font-weight="bold">${label}</text>`;
-  let cx = x + 30 + measure(label, 16) + 10;
+  // 同查看模式：解锁数大号加黑，「/ 50」浅色
+  let out = `${cup(x, y - 19)}<text x="${x + 30}" y="${y}" font-size="16">成就 <tspan font-size="26" font-weight="bold">${got.length}</tspan><tspan style="fill:${MUTED}"> / ${total}</tspan></text>`;
+  let cx = x + 30 + measure('成就 ', 16) + measure(String(got.length), 26) + measure(` / ${total}`, 16) + 10;
   for (const t of TIER_ORDER) {
     const n = got.filter(a => a.tier === t).length;
     if (!n) continue;
@@ -121,7 +121,7 @@ export const momentsImage = async (levels, name, url) => {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
 <style>${STYLE}${CARD_STYLE}${BADGE_STYLE}</style>${BADGE_DEFS.match(/<defs>[\s\S]*<\/defs>/)[0]}${DEFS}
 ${titleSvg}
-<text x="${M + 1}" y="94" font-size="17" style="fill:${MUTED}">已去 ${visited} / ${units.length} 城 · ${score} 分</text>
+<text x="${M + 1}" y="96" font-size="17" style="fill:${MUTED}">已去 <tspan font-size="22" font-weight="bold" style="fill:${INK}">${visited}</tspan> / ${units.length} 城 · <tspan font-size="22" font-weight="bold" style="fill:${INK}">${score}</tspan> 分</text>
 <g transform="translate(${mapX} ${mapY}) scale(${s})" style="--k:${1 / (s * SCALE)}">${map.innerHTML}</g>
 ${legend}
 <path d="M${M} ${top}H${W - M}" stroke="${INK}" stroke-opacity=".25" stroke-width="1.5" stroke-dasharray="5 5"/>
