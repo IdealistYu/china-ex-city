@@ -21,7 +21,7 @@
     "operatingSystem": "Any",
     "inLanguage": "zh-CN",
     "image": "https://china.loveyou.moe/og.jpg",
-    "featureList": ["全国与省两级地图标记 370 座城市", "五个等级上色并自动计分", "导出全国足迹图与单省制霸图", "33 个收集成就", "链接分享足迹地图", "数据只存本机，支持 JSON 备份"],
+    "featureList": ["全国与省两级地图标记 370 座城市", "五个等级上色并自动计分", "导出全国足迹图与单省制霸图", "50 个收集成就", "链接分享足迹地图", "数据只存本机，支持 JSON 备份"],
     "isAccessibleForFree": true,
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
   }
@@ -173,13 +173,20 @@
       <h2 id="share-title">分享我的城市制霸图</h2>
       <p class="share-sum"></p>
       <label class="share-name"><span>昵称<small>（可选，最多 12 个字）</small></span><input type="text" maxlength="12" placeholder="例如：小明" autocomplete="nickname" enterkeyhint="done"></label>
-      <div class="share-link"><input type="text" readonly aria-label="分享链接"><button type="button" class="btn copy">复制链接</button></div>
-      <!-- 手机上：复制链接后直接打开微信 / QQ，由用户粘贴发送（网页无法直接发给好友） -->
-      <div class="share-apps" hidden>
-        <button type="button" class="btn wechat">复制链接并打开微信</button>
-        <button type="button" class="btn qq">复制链接并打开 QQ</button>
-      </div>
-      <p class="share-hint">提示：点击复制链接，分享给好友吧~</p>
+      <!-- 两种分享方式分两块：链接（发给好友）、图片（发朋友圈，只有中文版，外文版由 i18n/page-common.js 删掉这一块与小标题） -->
+      <section class="share-part">
+        <h3>分享链接</h3>
+        <div class="share-link"><input type="text" readonly aria-label="分享链接"><button type="button" class="btn copy">复制链接</button></div>
+        <!-- 手机上：复制链接后直接打开微信 / QQ，由用户粘贴发送（网页无法直接发给好友） -->
+        <div class="share-apps" hidden>
+          <button type="button" class="btn wechat">复制链接并打开微信</button>
+          <button type="button" class="btn qq">复制链接并打开 QQ</button>
+        </div>
+      </section>
+      <section class="share-part share-image">
+        <h3>分享图片</h3>
+        <button type="button" class="btn moments"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17.5l5-5 4 4 2.5-2.5 4.5 4"/></svg><span>生成朋友圈分享图</span></button>
+      </section>
       <div class="actions"><button value="close" class="btn">关闭</button></div>
     </form>
   </dialog>

@@ -1,6 +1,6 @@
 {
   "name": "china-ex-city",
-  "version": "1.5.4",
+  "version": "1.6.0",
   "private": true,
   "type": "module",
   "description": "中国城市制霸：省→市两级缩放的城市足迹标记工具",
@@ -31,6 +31,7 @@
     "wawoff2": "^2.0.1"
   },
   "dependencies": {
-    "@vercel/analytics": "^2.0.1"
+    "@vercel/analytics": "^2.0.1",
+    "qrcode-generator": "^2.0.4"
   }
 }

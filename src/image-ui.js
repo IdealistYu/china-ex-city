@@ -21,6 +21,15 @@ export const setExportTarget = code => {
 };
 
 
+// 显示生成的图片（保存图片、朋友圈分享图共用）
+export const showImage = url => {
+  if (outputUrl) URL.revokeObjectURL(outputUrl); // 释放上一次导出的图片
+  outputUrl = url;
+  output.querySelector('img').src = url;
+  openLayer({ el: output, hide: () => { output.hidden = true; } });
+  closeButton.focus();
+};
+
 saveButton.addEventListener('click', async () => {
   if (saveButton.disabled) return; // 生成中，防止重复点击
   saveButton.disabled = true;
@@ -30,11 +39,7 @@ saveButton.addEventListener('click', async () => {
     const url = target
       ? await (await import('./export-province.js')).exportProvinceImage(target, allLevels())
       : await (await import('./export.js')).exportImage(allLevels());
-    if (outputUrl) URL.revokeObjectURL(outputUrl); // 释放上一次导出的图片
-    outputUrl = url;
-    output.querySelector('img').src = url;
-    openLayer({ el: output, hide: () => { output.hidden = true; } }); // 返回键、Esc 也能关闭，关闭后焦点回到保存按钮
-    closeButton.focus();
+    showImage(url); // 返回键、Esc 也能关闭，关闭后焦点回到保存按钮
   } catch (err) {
     console.error(err);
     alert(t('图片生成失败，请重试'));

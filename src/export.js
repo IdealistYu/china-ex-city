@@ -15,7 +15,7 @@ export const BG = '#f3efe6';
 // 外框：图片整体做成一张卡片（深色描边、圆角、硬投影），外面留一圈白色底，放在浅色界面里几乎看不出来
 const FRAME = { outer: '#fff', ink: '#222', shadow: 'rgba(0,0,0,.13)', margin: 22, radius: 22, border: 4, dx: 5, dy: 7 };
 
-const STYLE = `
+export const STYLE = `
 .sea{fill:${BG}}
 .unit{fill:#fff;stroke:#fff;stroke-width:.35;stroke-linejoin:round}
 ${LEVELS.filter(l => l.value).map(l => `.unit[data-level="${l.value}"]{fill:${l.color};stroke:${l.color}}`).join('')}

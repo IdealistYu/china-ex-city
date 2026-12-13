@@ -5,7 +5,7 @@ import { commonReplace } from '../page-common.js';
 
 export default {
   preload: ['cityex-en.woff2', 'cityex-en-bold.woff2'], // 粗体用于首屏的站名与等级数字：一起预加载，免得晚到后换字体时面板跳动
-  replace: commonReplace({ share: 'Share…' }),
+  replace: commonReplace({ share: 'Share…', hint: 'Tip: copy the link and send it to your friends!' }),
   jsonld: {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
@@ -76,7 +76,6 @@ export default {
     '例如：小明': 'e.g. Alex',
     '分享链接': 'Share link',
     '复制链接': 'Copy link',
-    '提示：点击复制链接，分享给好友吧~': 'Tip: copy the link and send it to your friends!',
     '导入数据': 'Import data',
     '导入备份，或从足迹轨迹自动识别': 'Import a backup, or detect cities from your tracks',
     '本站如何处理你的数据': 'How we handle your data',

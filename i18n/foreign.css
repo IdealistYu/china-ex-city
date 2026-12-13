@@ -45,3 +45,6 @@ dialog .actions { flex-wrap: wrap; }
 :is(#view-title b, .share-name input)[lang="zh-Hans"] { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif; }
 :is(#view-title b, .share-name input)[lang="ja"] { font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', Meiryo, 'Noto Sans JP', sans-serif; }
 :is(#view-title b, .share-name input)[lang="ko"] { font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif; }
+
+/* 分享弹窗：外文版只有分享链接一块（没有朋友圈分享图），不要中文版昵称下面的虚线 */
+.share-part { padding-top: 0; border-top: 0; }
