@@ -13,6 +13,8 @@ own terms:
   Authors (Morisawa), renamed to "CityEx JA". SIL OFL 1.1; see public/fonts/OFL-BIZ-UDPGothic.txt.
 - i18n/ko/fonts/*.woff2: subsets of Gothic A1 by HanYang I&C, renamed to
   "CityEx KO". SIL OFL 1.1; see public/fonts/OFL-Gothic-A1.txt.
+- qrcode-generator by Kazuhiko Arase (https://github.com/kazuhikoarase/qrcode-generator),
+  bundled into the built site for the WeChat Moments share image. MIT License.
 - src/map-data.json, src/map-fine.json: derived from boundary data published by
   Alibaba DataV GeoAtlas (https://datav.aliyun.com/portal/school/atlas/area_selector),
   which remains subject to its provider's terms.

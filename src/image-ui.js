@@ -8,6 +8,8 @@ import { t } from './i18n.js';
 const output = $('#output');
 const saveButton = $('#save');
 const closeButton = output.querySelector('button');
+const caption = output.querySelector('p');
+const DEFAULT_CAPTION = caption.textContent; // 手机端可长按图片保存
 let outputUrl = null;
 let target = null; // 当前省视图的省份代码；null 为全国
 
@@ -21,6 +23,16 @@ export const setExportTarget = code => {
 };
 
 
+// 显示生成的图片（保存图片、朋友圈分享图共用）。text：图片下方的提示
+export const showImage = (url, text = DEFAULT_CAPTION) => {
+  if (outputUrl) URL.revokeObjectURL(outputUrl); // 释放上一次导出的图片
+  outputUrl = url;
+  output.querySelector('img').src = url;
+  caption.textContent = text;
+  openLayer({ el: output, hide: () => { output.hidden = true; } });
+  closeButton.focus();
+};
+
 saveButton.addEventListener('click', async () => {
   if (saveButton.disabled) return; // 生成中，防止重复点击
   saveButton.disabled = true;
@@ -30,11 +42,7 @@ saveButton.addEventListener('click', async () => {
     const url = target
       ? await (await import('./export-province.js')).exportProvinceImage(target, allLevels())
       : await (await import('./export.js')).exportImage(allLevels());
-    if (outputUrl) URL.revokeObjectURL(outputUrl); // 释放上一次导出的图片
-    outputUrl = url;
-    output.querySelector('img').src = url;
-    openLayer({ el: output, hide: () => { output.hidden = true; } }); // 返回键、Esc 也能关闭，关闭后焦点回到保存按钮
-    closeButton.focus();
+    showImage(url); // 返回键、Esc 也能关闭，关闭后焦点回到保存按钮
   } catch (err) {
     console.error(err);
     alert(t('图片生成失败，请重试'));
