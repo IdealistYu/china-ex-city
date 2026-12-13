@@ -715,7 +715,6 @@ dialog[open], dialog[open]::backdrop { animation: fade-in .18s ease-out; }
 .share-part h3 { margin: 0 0 -4px !important; font-size: 15px; }
 .share-part + .share-part { margin-top: 14px; }
 .share-part:last-of-type { margin-bottom: 14px; }
-#share-dialog .share-note { color: var(--muted); font-size: 13px; }
 #share-dialog .moments { display: flex; justify-content: center; width: 100%; background: var(--l3); }
 .share-apps { display: flex; gap: 8px; margin-bottom: 12px; }
 .share-apps .btn { flex: 1; justify-content: center; padding-left: 6px; padding-right: 6px; }
