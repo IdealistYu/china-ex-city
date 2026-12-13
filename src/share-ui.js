@@ -85,8 +85,7 @@ if (viewing) {
       if (ok) setTimeout(() => { location.href = scheme; }, 400);
     });
   }
-  // 朋友圈分享图：生成后关掉分享弹窗，在图片弹层里按所在环境提示怎么发
-  const inWechat = /MicroMessenger/i.test(navigator.userAgent);
+  // 朋友圈分享图：生成后关掉分享弹窗，在图片弹层里显示（提示与「保存图片」相同）
   momentsButton?.addEventListener('click', async () => {
     if (momentsButton.dataset.busy) return; // 生成中，防止重复点击
     refresh();
@@ -97,9 +96,7 @@ if (viewing) {
       const { momentsImage } = await import('./moments.js');
       const url = await momentsImage(allLevels(), cleanName(nameInput.value), linkInput.value);
       dialog.close();
-      showImage(url, inWechat ? '长按图片保存到手机，再发到朋友圈'
-        : isMobile ? '长按图片保存到相册，再打开微信发朋友圈'
-          : '图片已下载，传到手机后即可发朋友圈');
+      showImage(url);
     } catch (err) {
       console.error(err);
       toast('图片生成失败，请重试');
