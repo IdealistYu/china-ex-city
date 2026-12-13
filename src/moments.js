@@ -110,7 +110,7 @@ export const momentsImage = async (levels, name, url) => {
   const legend = LEVELS.filter(l => l.value).map((l, i) => {
     const x = M + i * step;
     return `<rect x="${x}" y="${legendY - 13}" width="24" height="15" rx="3" fill="${l.color}" stroke="${INK}" stroke-width="1.2"/>
-<text x="${x + 31}" y="${legendY}" font-size="15">${l.name} ${counts[l.value]}</text>`;
+<text x="${x + 31}" y="${legendY}" font-size="15">${l.name} <tspan font-size="19" font-weight="bold">${counts[l.value]}</tspan></text>`;
   }).join('');
 
   // 底部：左边成就与提示文字，右边二维码
