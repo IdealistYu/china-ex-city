@@ -5,7 +5,7 @@ import { commonReplace } from '../page-common.js';
 
 export default {
   preload: ['cityex-ko.woff2', 'cityex-ko-bold.woff2'], // 粗体用于首屏的站名与等级数字：一起预加载，免得晚到后换字体时面板跳动
-  replace: commonReplace({ share: '공유…' }),
+  replace: commonReplace({ share: '공유…', hint: '링크를 복사해서 친구에게 공유해 보세요' }),
   jsonld: {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
@@ -76,7 +76,6 @@ export default {
     '例如：小明': '예: 민준',
     '分享链接': '공유 링크',
     '复制链接': '링크 복사',
-    '提示：点击复制链接，分享给好友吧~': '링크를 복사해서 친구에게 공유해 보세요',
     '导入数据': '데이터 가져오기',
     '导入备份，或从足迹轨迹自动识别': '백업을 가져오거나 발자취 경로에서 자동 인식',
     '本站如何处理你的数据': '데이터 처리 방식',

@@ -710,10 +710,10 @@ dialog[open], dialog[open]::backdrop { animation: fade-in .18s ease-out; }
 .share-link input { flex: 1; font-size: 13px; color: var(--muted); background: var(--soft); text-overflow: ellipsis; }
 .share-link .copy { flex: none; }
 /* 昵称（两块共用）下面、分享链接 / 分享图片之间都用虚线隔开（外文版只有链接一块，不要虚线，见 i18n/foreign.css） */
-.share-part h3 { margin: 0 0 8px; font-size: 15px; }
-.share-part { padding-top: 14px; border-top: 2px dashed rgba(0, 0, 0, .14); }
+.share-part { display: flex; flex-direction: column; gap: 12px; padding-top: 14px; border-top: 2px dashed rgba(0, 0, 0, .14); }
+.share-part > * { margin: 0 !important; } /* 间距统一由 gap 管，隐藏的元素（电脑上的 share-apps）不占位 */
+.share-part h3 { margin: 0 0 -4px !important; font-size: 15px; }
 .share-part + .share-part { margin-top: 14px; }
-.share-part .share-hint { margin-bottom: 0; }
 .share-part:last-of-type { margin-bottom: 14px; }
 #share-dialog .share-note { color: var(--muted); font-size: 13px; }
 #share-dialog .moments { display: flex; justify-content: center; width: 100%; background: var(--l3); }
