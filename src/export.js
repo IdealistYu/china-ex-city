@@ -109,7 +109,8 @@ const roundRect = (ctx, x, y, w, h, r) => {
 
 // 把 SVG 文本栅格化为 PNG，返回 blob URL；能下载时顺便触发下载。
 // padding：卡片内侧留白（SVG 单位）。图片总尺寸保持 W×H，内容按比例缩小放进卡片
-export const rasterize = async (text, W, H, scale, filename, { padding = 0 } = {}) => {
+// frame=false：不画外框卡片，整张图铺底色（朋友圈分享图自带面板卡片，见 moments.js）
+export const rasterize = async (text, W, H, scale, filename, { padding = 0, frame = true } = {}) => {
   const { svg, ops, chars } = extractText(text);
   await document.fonts.load(`16px '${FAMILY}'`, chars); // 确保页面字体已就绪
   if (L?.font.bold) await document.fonts.load(`bold 16px '${FAMILY}'`, chars);
@@ -125,29 +126,36 @@ export const rasterize = async (text, W, H, scale, filename, { padding = 0 } = {
   const cw = canvas.width = W * scale;
   const ch = canvas.height = H * scale;
   const ctx = canvas.getContext('2d');
-  const [m, r, dx, dy, pad] = [FRAME.margin, FRAME.radius, FRAME.dx, FRAME.dy, padding].map(v => v * scale);
-  // 卡片：扣掉外圈留白和投影偏移；内容等比缩放后居中
-  const bw = cw - m * 2 - dx, bh = ch - m * 2 - dy;
-  const k = Math.min((bw - pad * 2) / cw, (bh - pad * 2) / ch);
-  const ox = m + (bw - cw * k) / 2, oy = m + (bh - ch * k) / 2;
+  if (!frame) {
+    ctx.fillStyle = BG;
+    ctx.fillRect(0, 0, cw, ch);
+    ctx.drawImage(img, 0, 0, cw, ch);
+    drawText(ctx, ops, scale);
+  } else {
+    const [m, r, dx, dy, pad] = [FRAME.margin, FRAME.radius, FRAME.dx, FRAME.dy, padding].map(v => v * scale);
+    // 卡片：扣掉外圈留白和投影偏移；内容等比缩放后居中
+    const bw = cw - m * 2 - dx, bh = ch - m * 2 - dy;
+    const k = Math.min((bw - pad * 2) / cw, (bh - pad * 2) / ch);
+    const ox = m + (bw - cw * k) / 2, oy = m + (bh - ch * k) / 2;
 
-  ctx.fillStyle = FRAME.outer;
-  ctx.fillRect(0, 0, cw, ch);
-  ctx.fillStyle = FRAME.shadow;
-  roundRect(ctx, m + dx, m + dy, bw, bh, r);
-  ctx.fill();
-  ctx.save();
-  roundRect(ctx, m, m, bw, bh, r);
-  ctx.clip();
-  ctx.fillStyle = BG;
-  ctx.fillRect(m, m, bw, bh);
-  ctx.drawImage(img, ox, oy, cw * k, ch * k);
-  drawText(ctx, ops, scale * k, ox, oy);
-  ctx.restore();
-  ctx.lineWidth = FRAME.border * scale;
-  ctx.strokeStyle = FRAME.ink;
-  roundRect(ctx, m, m, bw, bh, r);
-  ctx.stroke();
+    ctx.fillStyle = FRAME.outer;
+    ctx.fillRect(0, 0, cw, ch);
+    ctx.fillStyle = FRAME.shadow;
+    roundRect(ctx, m + dx, m + dy, bw, bh, r);
+    ctx.fill();
+    ctx.save();
+    roundRect(ctx, m, m, bw, bh, r);
+    ctx.clip();
+    ctx.fillStyle = BG;
+    ctx.fillRect(m, m, bw, bh);
+    ctx.drawImage(img, ox, oy, cw * k, ch * k);
+    drawText(ctx, ops, scale * k, ox, oy);
+    ctx.restore();
+    ctx.lineWidth = FRAME.border * scale;
+    ctx.strokeStyle = FRAME.ink;
+    roundRect(ctx, m, m, bw, bh, r);
+    ctx.stroke();
+  }
   URL.revokeObjectURL(svgUrl);
 
   const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
