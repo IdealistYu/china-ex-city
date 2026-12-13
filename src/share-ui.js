@@ -17,6 +17,7 @@ const nameInput = dialog.querySelector('.share-name input');
 const linkInput = dialog.querySelector('.share-link input');
 const copyButton = dialog.querySelector('.copy');
 const momentsButton = dialog.querySelector('.moments'); // 朋友圈分享图（只有中文版）
+const momentsLabel = momentsButton?.querySelector('span');
 const apps = dialog.querySelector('.share-apps');
 const native = apps.querySelector('.native'); // 外文版：系统分享面板（代替微信 / QQ 按钮）
 const isMobile = matchMedia('(hover: none) and (pointer: coarse)').matches || /android|iphone|ipad|mobile/i.test(navigator.userAgent);
@@ -90,7 +91,7 @@ if (viewing) {
     if (momentsButton.dataset.busy) return; // 生成中，防止重复点击
     refresh();
     momentsButton.dataset.busy = '';
-    momentsButton.textContent = '正在生成…';
+    momentsLabel.textContent = '正在生成…';
     document.documentElement.dataset.busy = '';
     try {
       const { momentsImage } = await import('./moments.js');
@@ -104,7 +105,7 @@ if (viewing) {
       toast('图片生成失败，请重试');
     } finally {
       delete momentsButton.dataset.busy;
-      momentsButton.textContent = '生成朋友圈分享图';
+      momentsLabel.textContent = '生成朋友圈分享图';
       delete document.documentElement.dataset.busy;
     }
   });
